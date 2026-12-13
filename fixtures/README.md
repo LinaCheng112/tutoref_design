@@ -1,0 +1,14 @@
+# 受控 fixtures
+
+`scenarios.json` 是設計/驗證用假資料，不是後端 seed schema。固定 ID 讓不同人與 AI 能重現同一情境；姓名、email、內容全是虛構，不從 dev/prod 複製。
+
+## 使用規則
+
+- 修改既有 fixture 會影響回歸；優先新增 scenario，不偷改預期語意。
+- fixture 只描述資料，不替 Open decision 指定結果。
+- 多家、多角色、零角色、待認領、已改派、未送出與錯誤狀態都要有代表。
+- 真實資料只能用匿名化衍生特徵，不提交原值。
+
+先從 [scenario matrix](../docs/validation/scenario-matrix.md) 選情境，用 ID 對照 `scenarios.json` 的 `scenarios`。依 `actors` 找操作者，依 `focus` 找本次要用的成員、教案或指派。驗收輪次可從指派的 `round` 確認。
+
+F02 試行使用 `S02-04A`（無既有指派）與 `S02-04B`（有未完成指派）。JSON 可直接用於文字走查。若在 HTML prototype 裡實測，先確認或建立相同前置條件，再記錄使用的版本與資料。

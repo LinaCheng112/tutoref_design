@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype & UI Designer"
+  short_description: "Design a sourced Tutoref working prototype safely"
+  default_prompt: "Use $prototype-ui-designer to create a scoped working proposal without changing the master baseline."

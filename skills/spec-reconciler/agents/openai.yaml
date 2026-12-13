@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec Reconciler"
+  short_description: "Reconcile product sources while preserving conflicts"
+  default_prompt: "Use $spec-reconciler to compare these Tutoref sources and preserve unresolved conflicts."
