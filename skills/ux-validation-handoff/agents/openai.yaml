@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX Validation & Handoff"
+  short_description: "Validate scenarios and prepare a concise handoff"
+  default_prompt: "Use $ux-validation-handoff to test this Tutoref change and prepare its development handoff."

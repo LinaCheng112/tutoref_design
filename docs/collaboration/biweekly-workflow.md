@@ -1,0 +1,32 @@
+# 雙週 workflow（每人每週 2–3 小時）
+
+## Week 1：釐清與提案
+
+**30 分鐘共同 kickoff**：只選 1 個 Fxx、1–2 個 scenario；確認本輪成功條件與 owner。
+
+**各自 60–90 分鐘**：
+
+- UI/UX A 用 Feature Refinement Mentor 整理已知/Open 與方案。
+- UI/UX B 用 Prototype & UI Designer 做 working proposal 與狀態。
+- Product owner 非同步只回答 blocking questions；開發補可行性/現況，不需參與所有細節。
+
+**30 分鐘 synthesis**：Spec Reconciler 對齊來源、prototype、程式現況；產出 decision queue（最多 3 題）。
+
+## Week 2：決策、驗證、交付
+
+**45 分鐘決策會**：每題先看推薦方案與取捨；記錄決定、owner、適用範圍，不在會中共同修畫面。
+
+**60–90 分鐘修正與驗證**：更新 working/spec/fixtures；UX Validation & Handoff 走 scenario matrix/test cases。
+
+**30 分鐘 handoff**：開發確認 change package；只解釋 Confirmed change 與 blocking Open。通過門檻後 promotion 到 master。
+
+## 非同步訊息最小格式
+
+`[Fxx / Change ID] 需要誰在何時前做什麼｜1 句背景｜連結｜若未回覆的影響`
+
+## 控制工時
+
+- 每輪只做一個功能，不順手清全 repo。
+- Decision queue 最多三題；其餘排下輪或標 non-blocking。
+- 文件只更新變更的規則/情境，不重新寫整份。
+- 同一內容只留一個 authority，其他地方只連結。

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "notice": "Synthetic UI/UX fixtures only. Open decisions are not encoded as truth.",
+  "cycles": [
+    {"id": "cycle-current", "name": "27 冬（測試）", "status": "active"},
+    {"id": "cycle-previous", "name": "27 夏（測試）", "status": "readOnlyBaseline"}
+  ],
+  "houses": [
+    {"id": "house-sun", "name": "日光家"},
+    {"id": "house-river", "name": "河谷家"}
+  ],
+  "members": [
+    {"id": "member-lead", "name": "測試組長", "email": "lead@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": null, "roles": ["教案組長"]}]},
+    {"id": "member-multi", "name": "測試多家成員", "email": "multi@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": ["撰寫者", "驗收者"]}, {"cycleId": "cycle-current", "houseId": "house-river", "roles": ["撰寫者"]}]},
+    {"id": "member-parent", "name": "測試家長", "email": "parent@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": ["家長"]}]},
+    {"id": "member-reviewer", "name": "測試驗收者", "email": "reviewer@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-river", "roles": ["驗收者"]}]},
+    {"id": "member-pending", "name": "測試待認領", "email": "pending@example.test", "accountStatus": "pendingClaim", "memberships": [{"cycleId": "cycle-current", "houseId": "house-river", "roles": ["撰寫者"]}]},
+    {"id": "member-no-role", "name": "測試零角色", "email": "norole@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": []}]}
+  ],
+  "lessonPlans": [
+    {"id": "lesson-ready", "title": "測試教案：完整送件", "cycleId": "cycle-current", "houseId": "house-sun", "authorIds": ["member-multi"], "submissionState": "readyBaseline"},
+    {"id": "lesson-excluded", "title": "測試教案：不納入", "cycleId": "cycle-current", "houseId": "house-sun", "authorIds": ["member-multi"], "submissionState": "excludedBaseline"},
+    {"id": "lesson-late", "title": "測試教案：初驗後新增", "cycleId": "cycle-current", "houseId": "house-sun", "authorIds": ["member-multi"], "submissionState": "lateBaseline"}
+  ],
+  "assignments": [
+    {"id": "assignment-open", "lessonPlanId": "lesson-ready", "reviewerId": "member-reviewer", "round": "initial", "status": "assignedBaseline"}
+  ],
+  "scenarios": [
+    {"id": "S02-02", "actors": ["member-lead"], "focus": ["member-multi"]},
+    {"id": "S02-04", "actors": ["member-lead"], "focus": ["member-reviewer", "assignment-open"], "openDecision": "DQ-005"},
+    {"id": "S04-01", "actors": ["member-parent"], "focus": ["lesson-ready", "lesson-excluded"]},
+    {"id": "S05-01", "actors": ["member-lead"], "focus": ["lesson-ready", "member-multi", "member-reviewer"]}
+  ]
+}

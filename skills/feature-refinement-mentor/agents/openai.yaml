@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Refinement Mentor"
+  short_description: "Turn rough features into testable, sourced proposals"
+  default_prompt: "Use $feature-refinement-mentor to clarify this Tutoref feature without treating open rules as decided."

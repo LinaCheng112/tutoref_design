@@ -1,0 +1,50 @@
+# Test cases
+
+## Core
+
+### TC-F02-04A — 移除最後角色後不可再分配
+
+- Given：成員在本期唯一角色為驗收者，且沒有未完成分配。
+- When：教案組長清空本期角色並儲存。
+- Then：成員仍可在歷史/帳號資料被辨識，但不可出現在新驗收分配候選人。
+- Evidence：DEC-001；「歷史仍存在」部分待 DQ-001/F09 確認。
+
+### TC-F02-04B — 移除角色但仍有未完成分配
+
+- Given：同上，另有未完成 assignment。
+- When：嘗試清空角色。
+- Then：依 DQ-005 最終決定執行；決定前此 case 為 `Blocked`，prototype 必須清楚標 proposal。
+
+### TC-F05-01 — 不合法分配
+
+- Given：候選人是作者本人、同家成員、無有效本期驗收者角色或跨期角色。
+- When：管理者儲存分配。
+- Then：v15 與 initial milestone 對「同家」多數描述為禁止，但 HTML 註解另出現「同家只警告可指派」；此 case 必須先過 Spec Reconciler，不能宣稱 expected 已確認。
+
+### TC-F06-01 — 草稿與提交
+
+- Given：驗收者有已發布的有效 assignment 與鎖定 rubric version。
+- When：填寫、離開/返回、提交、再次開啟。
+- Then：草稿可恢復；提交前確認；提交後唯讀；取消/改派後不可再寫入。以上為 v15 + historical baseline，需現行確認。
+
+### TC-F07-01 — 結果可見性
+
+- Given：仍有驗收者未提交，或結果尚未公告。
+- When：管理者/作者查看。
+- Then：不能設定最終結果（前者）；作者/家長不能看通過/補驗（後者）。`Baseline · SRC-CHANGELOG-V15`
+
+### TC-G-ERROR-01 — 寫入失敗
+
+- Given：任何會改資料的 dialog 已填有效內容。
+- When：儲存失敗或連線中斷。
+- Then：不顯示成功、不丟失可恢復輸入、說明影響與重試方式；重複點擊不建立重複資料。
+
+## v15 regression candidates
+
+- 開新期：舊期唯讀、全站切新期、成員/標準依 D20 baseline 處理（D20 仍待確認）。
+- 家長送件：納入 0 份按鈕停用；送出快照、納入項目鎖定，不參與者不鎖。
+- 標準：新版本不改已分配任務使用的版本。
+- 結果：未鎖定不發布；發布與公告一致、重試不重複。
+- 搜尋：多條 filter 是交集，empty 與 no permission 分開。
+
+每次執行追加到 change package 或 PR 描述，不在此文件堆積執行紀錄。
