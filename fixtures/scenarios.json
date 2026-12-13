@@ -14,6 +14,7 @@
     {"id": "member-multi", "name": "測試多家成員", "email": "multi@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": ["撰寫者", "驗收者"]}, {"cycleId": "cycle-current", "houseId": "house-river", "roles": ["撰寫者"]}]},
     {"id": "member-parent", "name": "測試家長", "email": "parent@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": ["家長"]}]},
     {"id": "member-reviewer", "name": "測試驗收者", "email": "reviewer@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-river", "roles": ["驗收者"]}]},
+    {"id": "member-reviewer-unassigned", "name": "測試未分配驗收者", "email": "reviewer-unassigned@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-river", "roles": ["驗收者"]}]},
     {"id": "member-pending", "name": "測試待認領", "email": "pending@example.test", "accountStatus": "pendingClaim", "memberships": [{"cycleId": "cycle-current", "houseId": "house-river", "roles": ["撰寫者"]}]},
     {"id": "member-no-role", "name": "測試零角色", "email": "norole@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": []}]}
   ],
@@ -27,7 +28,8 @@
   ],
   "scenarios": [
     {"id": "S02-02", "actors": ["member-lead"], "focus": ["member-multi"]},
-    {"id": "S02-04", "actors": ["member-lead"], "focus": ["member-reviewer", "assignment-open"], "openDecision": "DQ-005"},
+    {"id": "S02-04A", "actors": ["member-lead"], "focus": ["member-reviewer-unassigned", "lesson-ready"]},
+    {"id": "S02-04B", "actors": ["member-lead"], "focus": ["member-reviewer", "lesson-ready", "assignment-open"], "openDecision": "DQ-005"},
     {"id": "S04-01", "actors": ["member-parent"], "focus": ["lesson-ready", "lesson-excluded"]},
     {"id": "S05-01", "actors": ["member-lead"], "focus": ["lesson-ready", "member-multi", "member-reviewer"]}
   ]

@@ -4,16 +4,16 @@
 
 ### TC-F02-04A — 移除最後角色後不可再分配
 
-- Given：成員在本期唯一角色為驗收者，且沒有未完成分配。
-- When：教案組長清空本期角色並儲存。
-- Then：成員仍可在歷史/帳號資料被辨識，但不可出現在新驗收分配候選人。
-- Evidence：DEC-001；「歷史仍存在」部分待 DQ-001/F09 確認。
+- Given：載入 [S02-04A](../../fixtures/scenarios.json)。`member-reviewer-unassigned` 的本期唯一角色是驗收者，沒有既有指派或名下教案。先確認該成員可被指派驗收 `lesson-ready`，不儲存指派。
+- When：以 `member-lead` 清空該成員本期角色並儲存，回到同一教案的新驗收者候選名單。
+- Then：原本可選的成員已無法被新增為本期驗收者。
+- Evidence：DEC-001。帳號狀態、歷史保存與可見性不在本案例驗收範圍。
 
 ### TC-F02-04B — 移除角色但仍有未完成分配
 
-- Given：同上，另有未完成 assignment。
-- When：嘗試清空角色。
-- Then：依 DQ-005 最終決定執行；決定前此 case 為 `Blocked`，prototype 必須清楚標 proposal。
+- Given：載入 [S02-04B](../../fixtures/scenarios.json)。`member-reviewer` 的本期唯一角色是驗收者，已有 `lesson-ready` 的未完成指派 `assignment-open`。
+- When：以 `member-lead` 走查清空角色前如何呈現受影響指派，比較阻擋、移轉或取消等候選處置。可用文字或標記為 `proposal` 的畫面模擬，無需儲存變更。
+- Then：產品預期仍待 [DQ-005](../collaboration/decision-queue.md#dq-005) 定案。在測試紀錄標 `Blocked · DQ-005`，另記走查結果、候選處置及待決問題。定案後再補正式預期與執行結果。
 
 ### TC-F05-01 — 不合法分配
 

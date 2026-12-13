@@ -6,7 +6,8 @@
 | S02-01 | F02 | 教案組長 | 單家/單角色 | 搜尋、檢視、編輯姓名 | 基本可用 | Baseline |
 | S02-02 | F02 | 教案組長 | 同人同期兩家 | 篩選並檢視身份 | 重複計數、錯改 | Baseline/Open |
 | S02-03 | F02 | 教案組長 | 待認領、重複 email | 新增/匯入成員 | 合併、認領 | Baseline/Open |
-| S02-04 | F02/F05 | 教案組長 | 有未完成分配的驗收者 | 移除最後角色 | orphan assignment | DEC-001 + Open |
+| S02-04A | F02/F05 | 教案組長 | `member-reviewer-unassigned` 只有驗收者角色，無既有指派或名下教案 | 移除最後角色並確認無法再指派 | 失去角色後仍出現在候選名單 | Confirmed · DEC-001 · [TC-F02-04A](test-cases.md#tc-f02-04a--移除最後角色後不可再分配) |
+| S02-04B | F02/F05 | 教案組長 | `member-reviewer` 只有驗收者角色，已有未完成指派 `assignment-open` | 走查移除最後角色時的候選處置 | 未完成的指派失去負責人或意外變更 | Open · [DQ-005](../collaboration/decision-queue.md#dq-005) · [TC-F02-04B](test-cases.md#tc-f02-04b--移除角色但仍有未完成分配) |
 | S03-01 | F03 | 管理者 | 已有採用中的標準 | 建立/採用新版本 | 進行中任務版本 | Baseline/Open |
 | S04-01 | F04 | 家長 | 有納入/不納入教案 | 送出初驗 | 快照、鎖定、0 份 | v15 Baseline |
 | S04-02 | F04 | 撰寫者 | 初驗送出後新增教案 | 上傳本期教案 | 總驗資格 | v15 Baseline/Open |

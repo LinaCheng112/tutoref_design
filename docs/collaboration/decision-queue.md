@@ -17,6 +17,10 @@
 | DQ-011 | 每份教案需要幾位驗收者？ | 固定 2／至少 1 無上限／依輪次設定 | F05、F07 | Product + Dev | Open conflict：change log vs HTML 註解 |
 | DQ-012 | 缺交功能是否保留？ | 不做／家長登記+管理總覽／只從狀態推算 | F04 | Product | Open conflict：v15 vs initial Milestone |
 
+### DQ-005
+
+**狀態：Open。** Product Decision owner 與開發討論後確認名下教案、未完成指派及已完成紀錄各自如何處理。會議前可用 [S02-04B](../validation/scenario-matrix.md) 走查候選方案。決策前，B 的產品驗收及相關實作交付維持 `Blocked`，A 的已確認路徑可以獨立試行。定案時，一併更新 F02、F05 和 TC-F02-04B。
+
 ## 已確認決策
 
 | Decision | 決定 | 日期 | 來源 |

@@ -12,24 +12,23 @@
 
 ## 2. Confirmed change
 
-- 最後角色移除成功後，該成員不可再被新增為本期驗收者。`DEC-001`
-- 姓名/歷史不因移除角色而刪除。後半句僅為安全 proposal，仍需確認保存規則。
+- 中途退團以移除本期角色處理。最後角色移除成功後，該成員不能參與本期驗收，也不能被新增為本期驗收者。`DEC-001`
 
 ## 3. Prototype proposal
 
-在 `prototype/working/F02-role-removal-v1/` 呈現：編輯成員 → 移除最後角色 → 若有未完成分配則顯示具體數量與下一步。不得直接更新 master。
+從 [working copy 說明](../../prototype/working/F02-role-removal-v1/CHANGE.md) 開始。A 情境可用文字或 working prototype 示範已確認路徑。B 情境可用提案畫面顯示未完成指派的數量及候選處置，實際儲存與分配變更等 DQ-005 定案後再設計與驗收。
 
 ## 4. Data & edge cases
 
-- 0 個既有分配：可繼續確認。
-- 有未完成分配：`Open`，候選為阻擋並先移轉（推薦）、自動取消、或允許保留。
-- 已完成分配：保留歷史 `Open`。
+- A 的測試資料沒有既有指派或名下教案，可單獨驗證移除角色後的新指派資格。
+- B 的測試資料有未完成指派。候選處置見 [DQ-005](../collaboration/decision-queue.md#dq-005)，狀態為 `Open`。
+- 名下教案、既有指派及已完成紀錄的處置仍待確認。帳號狀態及歷史資料的保存與可見性也不列入這次驗收。
 - 儲存部分失敗：角色與分配不可落在不一致狀態。
 
 ## 5. Acceptance
 
-- `S02-04` / `TC-F02-04A`：最後角色移除後不可再分配。
-- `TC-F02-04B`：有未完成分配時依 DQ-005 的最終決定處理。
+- [S02-04A](../validation/scenario-matrix.md) / [TC-F02-04A](../validation/test-cases.md#tc-f02-04a--移除最後角色後不可再分配)：驗證移除角色前後的新指派資格。
+- [S02-04B](../validation/scenario-matrix.md) / [TC-F02-04B](../validation/test-cases.md#tc-f02-04b--移除角色但仍有未完成分配)：設計走查可先做，產品驗收記為 `Blocked · DQ-005`。
 - `TC-G-ERROR-01`：失敗時保留原狀並提供下一步。
 
 ## 6. Open / handoff

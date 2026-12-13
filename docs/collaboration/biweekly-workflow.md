@@ -20,6 +20,8 @@
 
 **30 分鐘 handoff**：開發確認 change package；只解釋 Confirmed change 與 blocking Open。通過門檻後 promotion 到 master。
 
+若有 blocking Open，會議仍可交付已走查的情境、候選方案與阻擋紀錄供討論。受影響的行為等定案後再進實作與驗收。F02 如何拆開兩條路徑，見 [試行指南](trial-guide.md)。
+
 ## 非同步訊息最小格式
 
 `[Fxx / Change ID] 需要誰在何時前做什麼｜1 句背景｜連結｜若未回覆的影響`

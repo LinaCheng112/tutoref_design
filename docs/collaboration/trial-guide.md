@@ -6,13 +6,17 @@
 
 ## 第 0 天（owner 約 45 分鐘）
 
-- 把原始 prototype 放入 `prototype/source/` 並記錄 checksum。
+- 確認 [現有 prototype 基準](../../prototype/README.md) 的版本與 checksum。畫面提案放在 working copy。
 - 指定本輪 change owner 與 decision owner。
-- 選 scenario `S02-04`，不要先擴到匯入帳號。
+- 開啟 [F02 change package 範例](../examples/change-package-F02.md)，用 [情境矩陣](../validation/scenario-matrix.md) 和 [假資料](../../fixtures/scenarios.json) 定位 `S02-04A`、`S02-04B`。
 
 ## 第 1–2 週
 
-依 [雙週 workflow](biweekly-workflow.md) 完成 working proposal、F02 更新、test case 與 change package。記錄實際耗時與來回次數。
+依 [雙週 workflow](biweekly-workflow.md) 進行，並記錄實際耗時與來回次數。
+
+1. **A：無既有指派。** 用假資料走查移除最後角色前後的新指派資格，交付文字流程或 working 畫面。若有可操作的版本，依 `TC-F02-04A` 實測並記錄結果。只有文字走查時，記為設計走查，執行驗收留待實測。
+2. **B：有未完成指派。** 走查系統要先向組長說明哪些影響，記錄候選處置與待決問題。可交付文字或標 `proposal` 的畫面。產品驗收記為 `Blocked · DQ-005`。
+3. **整理首輪交付。** 把 A 的走查或實測紀錄、B 的方案和阻擋原因放入 change package，開會時決策。若 [DQ-005](decision-queue.md#dq-005) 仍為 Open，首輪可完成設計走查並分享結果給開發討論。B 的實作交付、驗收與 promotion 等定案後再進行。
 
 ## 第 3–4 週
 

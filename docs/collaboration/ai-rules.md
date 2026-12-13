@@ -31,9 +31,22 @@ AI 開始前應回述：目標、範圍、使用的來源、哪些是 Confirmed/
 ## Claude 實際載入
 
 1. 以 repository 根目錄開啟 Claude 專案；`CLAUDE.md` 是入口。
-2. 說「請讀 `skills/prototype-ui-designer/SKILL.md`，以 F02 和 scenario S02-04 為範圍…」。
-3. 若用聊天介面而非專案，附上 `CLAUDE.md`、相關 Fxx spec 與該 skill；不用一次貼整個 repo。
+2. 說「請讀 `skills/prototype-ui-designer/SKILL.md`，以 F02 的 S02-04A 和 S02-04B 為範圍」。
+3. 若聊天無法讀取 repo，先依下方清單附上本次資料。
 4. 同樣要求只改 working copy，並回報來源/狀態與 diff。
+
+## 純聊天載入（無 repo 存取）
+
+附上 [START-HERE](../../START-HERE.md)、[產品脈絡](../product/context.md)、本頁、[F02](../features/F02-member-management.md) 和 [DQ-005 的目前狀態](decision-queue.md#dq-005)。涉及指派資格時也附 [F05](../features/F05-review-assignment.md)。每次挑一個 skill，再附表中對應的 `SKILL.md` 和資料。可以貼相關段落，保留檔名、ID 與狀態。
+
+| 本次要用的 skill | F02 要加附的資料 |
+|---|---|
+| [Feature Refinement Mentor](../../skills/feature-refinement-mentor/SKILL.md) | [全域規則](../product/global-rules.md)、[資料關係](../product/data-relationships.md)。需要對照衝突時，補[來源登記](../sources/README.md)及原始段落。 |
+| [Prototype & UI Designer](../../skills/prototype-ui-designer/SKILL.md) | [F02 change package](../examples/change-package-F02.md)、[元件](../ui/components.md)、[互動指引](../ui/patterns.md)、[情境矩陣](../validation/scenario-matrix.md)、[假資料](../../fixtures/scenarios.json)、[prototype 基準與 working 規則](../../prototype/README.md)。改現有畫面時加附相關截圖或 HTML。 |
+| [UX Validation & Handoff](../../skills/ux-validation-handoff/SKILL.md) | [F02 change package](../examples/change-package-F02.md)、本次提案或畫面及版本、[情境矩陣](../validation/scenario-matrix.md)、[測試案例](../validation/test-cases.md)、[驗證策略](../validation/strategy.md)、[假資料與使用方式](../../fixtures/README.md)、[假資料 JSON](../../fixtures/scenarios.json)、[UX 審查指引](../ui/critique-guide.md)和[交付格式](version-and-handoff.md)。 |
+| [Spec Reconciler](../../skills/spec-reconciler/SKILL.md) | [狀態與來源規則](status-and-sources.md)、[來源登記](../sources/README.md)、[詞彙表](../product/glossary.md)，以及要比對的兩方原始段落、日期或版本。原文缺失時請一併註明。 |
+
+提示範例：「請依附上的 UX Validation & Handoff，先走查 S02-04A，再把 S02-04B 的產品驗收標為 Blocked · DQ-005。回傳可貼回 change package 的紀錄，註明哪些步驟實際跑過。」只有聊天材料時，可以交付文字或畫面提案。要宣稱檔案已修改或互動已驗證，需在有檔案或可操作原型的環境完成相應步驟。
 
 ## 硬性規則
 
