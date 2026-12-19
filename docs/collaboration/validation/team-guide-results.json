@@ -1,47 +1,71 @@
 {
   "checks": [
     {
-      "name": "seven workflow steps are available",
+      "name": "nine linked role handoff steps exist",
       "result": "Pass"
     },
     {
-      "name": "F01 real example is collapsed by default",
+      "name": "ux sees owned steps and other handoffs remain visible",
       "result": "Pass"
     },
     {
-      "name": "real example expands",
+      "name": "lead sees owned steps and other handoffs remain visible",
       "result": "Pass"
     },
     {
-      "name": "real example collapses",
+      "name": "dev sees owned steps and other handoffs remain visible",
       "result": "Pass"
     },
     {
-      "name": "flow highlights current step",
+      "name": "all role view resets highlighting",
       "result": "Pass"
     },
     {
-      "name": "every copy control has a prompt",
+      "name": "flow selection opens matching instructions",
       "result": "Pass"
     },
     {
-      "name": "generic opening keeps variable input blank",
+      "name": "real F01 example is initially collapsed",
       "result": "Pass"
     },
     {
-      "name": "copy button uses its complete prompt",
+      "name": "example can expand",
       "result": "Pass"
     },
     {
-      "name": "blocked clipboard offers selected text fallback",
+      "name": "example can collapse",
       "result": "Pass"
     },
     {
-      "name": "principle wiki and working prototype are linked",
+      "name": "all nine role prompts are available",
       "result": "Pass"
     },
     {
-      "name": "no page runtime errors",
+      "name": "copy prompt works without touching real clipboard",
+      "result": "Pass"
+    },
+    {
+      "name": "clipboard denial selects complete prompt for manual copy",
+      "result": "Pass"
+    },
+    {
+      "name": "wiki starts unloaded in same hub",
+      "result": "Pass"
+    },
+    {
+      "name": "step keyword opens embedded wiki at correct anchor",
+      "result": "Pass"
+    },
+    {
+      "name": "current prototype is a direct actionable link",
+      "result": "Pass"
+    },
+    {
+      "name": "implementation rework and rule return paths are explicit",
+      "result": "Pass"
+    },
+    {
+      "name": "no hub runtime errors",
       "result": "Pass"
     }
   ],

@@ -1,11 +1,13 @@
 # Collaboration
 
-- [團隊圖文教學：步驟、填空提示與完整範例](team-guide.html)
-- [本輪 F01／團本／文案與 skills 交付](release-20261219-f01-trial.md)
+**人類只開 [團隊工作台](../../index.html)**：角色流程、交接、目前原型、小百科在同頁。以下是維護文件，不是額外入口。
 
-- [AI 協作與實際載入](ai-rules.md)
-- [狀態、來源與衝突](status-and-sources.md)
-- [版本、working copy 與交付](version-and-handoff.md)
+- [角色 Mermaid／交接表](team-workflow.md)
+- [AI 協作與載入](ai-rules.md)
+- [狀態／來源與授權](status-and-sources.md)
+- [版本、升版與交付](version-and-handoff.md)
 - [Decision queue](decision-queue.md)
-- [雙週 workflow](biweekly-workflow.md)
-- [四週試行指南](trial-guide.md)
+- [雙週時間安排](biweekly-workflow.md)
+- [完整循環試用](end-to-end-trial.md)
+- [本輪交付紀錄](release-20261220-team-hub.md)
+- [歷次審查](repo-review-20261219.md)

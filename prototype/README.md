@@ -1,23 +1,25 @@
-# Prototype
+# Prototype：團隊只需要記住這個入口
 
-## 結構
+## [現在該開哪份？打開團隊工作台](../index.html)
 
-- `source/prototype_1123.html`：使用者提供的原始檔，完全不修改。
-- `master/prototype_1123.html`：v1 啟動時的可執行基準；目前與 source byte-for-byte 相同。
-- `working/<change-id>/`：每次變更的實驗版本，不直接蓋 master。
+根目錄工作台清楚標示目前推薦的可操作版本、內容來源 commit、範圍、狀態與設計基準。一般討論／試用從第一個大按鈕開始；不依檔名或檔案日期猜最新。
 
-## 目前 baseline
+舊 prototype/index.html 只轉向工作台，沒有另一套選擇頁。
 
-- HTML title：`Tutoref Prototype v15`
-- SHA-256：`45c7ee2dbd4e96151867468724e68d4a2a5c0620748670cc9d431789b1f72ad5`
-- 原始位置：使用者提供的 `/Users/zhengyuling/Downloads/prototype_1123.html`
-- 匯入日期：2026-12-13（Asia/Taipei）
-- 狀態：`Baseline`，不是全體產品規則的 Confirmed source
+AI 查版本先讀小份 [current.json](current.json)，需要畫面再開指定 HTML；不必讀整份入口 HTML。它是目前推薦版本的權威索引，可能與 Git HEAD 不同：更新文件／skills 不一定更動原型。
 
-Prototype 內含示範角色、示範進度與許多以註解標示的 D 編號/決議。這些有助於重現，但 promotion 前仍需依 [來源規則](../docs/collaboration/status-and-sources.md) 對應到正式決策紀錄。
+## 結構與目前接受狀態
 
-## 開 working copy
+- source：原始附件，不修改。
+- master：設計基準；目前保留 v15 Baseline，未因 F01 功能測試通過就升版。是否接受哪些範圍，要看接受紀錄。
+- working：提案與試用版本。最新不等於已接受；多個工作副本不會全部自動變成最新。
 
-目前 F01 討論版本：[F01 working v1](working/F01-cycle-management-v1/CHANGE.md)／[可操作 HTML](working/F01-cycle-management-v1/prototype.html)。它包含本輪 F01 規則與 UI 提案，仍非已接受的 master；日期規則與兩處文案已依本輪回答確認，內嵌教學已移除，工程整合與實際試用接受仍待驗證，見 CHANGE。只說「優化 F01」時先辨識這份 working，勿把 v15 master 當成最新提案。
+目前 source/master 均為原始 `prototype_1123.html`，SHA-256：`45c7ee2dbd4e96151867468724e68d4a2a5c0620748670cc9d431789b1f72ad5`，原始來源為使用者附件，2026-12-13 匯入。其註解不自動代表產品定案。
 
-複製 master 到 `working/<Fxx-topic>/`，並在同目錄新增 `CHANGE.md`（範圍、來源、Open、scenario/test IDs）。完成驗證前只分享 working 連結；通過 [promotion 門檻](../docs/collaboration/version-and-handoff.md) 才更新 master。
+## 維護入口（由 AI 處理，不要求成員寫程式）
+
+每次新 working 完成、推薦版本更換或 master promotion 後，更新 current.json 的路徑／版本／範圍／狀態／內容 hash，再執行根目錄 `python3 build-team-hub.py`（舊 `prototype/build-index.py` 指令仍相容）。工作台、Mermaid 與舊入口會一併更新。內容來源 commit 只填真的包含該份原型內容的 commit，未提交就留空；不把文件的新 commit 當原型新版。
+
+建置會核對路徑與 working hash，避免入口悄悄指到已變動但未重新標示的檔案。這不驗證產品可用性，也不自動升版。
+
+升版時機與記錄：[版本與交付規則](../docs/collaboration/version-and-handoff.md#prototype-master-升版)。Prototype master、Git main 與正式環境是三件事，各有授權與接受步驟。

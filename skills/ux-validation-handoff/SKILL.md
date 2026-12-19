@@ -3,31 +3,31 @@ name: ux-validation-handoff
 description: Validate a Tutoref change through controlled role-and-state scenarios, critique the UX, and assemble a concise development handoff. Use after a proposal exists; not for inventing expected behavior when product decisions remain open.
 ---
 
-# UX Validation & Handoff
+# UX Validation & Handoff：確認做對，整理工程接手資料
 
-Make the change reproducible for UI/UX, product, and development within the team's limited time.
+使用時機：已有畫面提案或 working，準備驗證／交付。已有交付包就更新；沒有就從 spec、CHANGE 與實際畫面建立，**不要求先有交付包才能驗證**。
 
-## Prepare
+## 驗證
 
-Read the change package, relevant Fxx spec, `docs/validation/`, `fixtures/README.md`, and `docs/ui/critique-guide.md`. Choose the smallest scenario set: one main path, one permission/eligibility case, one empty/error case, and one relevant complex-data case. Add duplicate/partial failure/recovery for consequential writes.
+讀本輪 scope、相關 spec／案例／假資料與 [審查指引](../../docs/ui/critique-guide.md)。先提出有證據的 UX 問題、建議與理由，不只要求使用者找錯。需要原則時讀 [精簡索引](../feature-refinement-mentor/references/uiux/index.md) 和相關 Markdown，不預載百科。
 
-Review the design rationale from requirement discussion, or independently identify likely UX issues before asking the user to test. Explain evidence, likely difficulty, recommendation, reason and tradeoff; use tests or user feedback to examine those hypotheses. Do not delegate initial diagnosis to the user or substitute a tutorial for a critique.
+選與改動相關的主要任務、權限、缺項／失敗及複雜資料情境；涉及寫入再看取消／重複／回復。每個 test case 記 **版本與環境、角色、前置資料、操作步驟、預期、實際結果／證據**。產品預期只取有來源的規則；Open 記 Blocked 或 Question，不由測試腳本反推定案。
 
-## Validate
+區分三件事：可觀察的功能結果、專業設計判斷、真正使用者任務證據。13 個頁面能 render 不是 13 個任務完成，本機假資料 Pass 不代表 dev／正式站／後端交易通過。歷史結果不替代目前版本。根據來源核對新增文案與共用樣式，檢查相鄰畫面有無重複後果；團本等局部範圍不能污染其他模型。
 
-1. Record artifact/environment, version or commit, date, role, fixture/scenario, and precondition.
-2. Walk the scenario from entry to observable outcome. Do not merely confirm that pages open.
-3. Compare behavior against the stated rule and maturity. Mark `Pass`, `Fail`, `Blocked`, or `Question`; an Open expected result cannot Pass as a confirmed rule.
-4. Critique task clarity, context, status, permission, error recovery, accessibility, and responsive/long-data behavior.
-5. Assign P0–P3 only when an issue has evidence and user/data impact. P0/P1 and blocking Open decisions stop promotion.
-6. Check prototype/spec/fixture/test/change-package consistency and working/master boundaries. Identify which results describe the current artifact and which are historical. Route/role/stage rendering coverage is different from completed task flows; neither alone proves usability. For scoped options such as a cross-family member role, verify both valid combinations and that unrelated lesson/family data is unaffected.
+## 產出與交付
 
-Check content restraint: did internal logic, AI reasoning or teaching material become product UI? Trace new explanatory copy to the user's approved wording and placement. Flag unapproved additions; propose a shorter wording or a move to conversation/spec/wiki, not another unapproved banner. Check adjacent screens for repeated effects and shared tokens/styles; trial teaching belongs in chat or the guide, not a coaching panel. Start with the [small reference index](../feature-refinement-mentor/references/uiux/index.md) and read only relevant Markdown. Use its concrete comparison when explaining a finding, and link the human [illustrated wiki](../../docs/ui/uiux-wiki.html). Do not preload full HTML/JSON/PDF; inspect the relevant rendered example if visual evidence is needed. Distinguish a principle-based prediction from a tested user finding.
+1. 更新 [測試案例](../../docs/validation/test-cases.md) 的預期；本輪執行結果留一份紀錄，不在每份文件重貼同一結果。
+2. 完成 **一份 change package**：目的／範圍、Confirmed 規則與來源、working 版本／路徑、資料與例外、test cases／實際結果、Open／工程限制與下一步。規則全文指向 spec，畫面指向 working，避免複製三份。
+3. 告訴使用者工程師實際收到哪些檔案、哪些可開始實作、哪些只能先討論，以及待誰決定。可以先交付已確認部分，不必等整個 Fxx 全部定案。
+4. commit／push 依已有授權；merge 與 master promotion 需各自符合授權和接受門檻。不得自行發送訊息給開發。
 
-## Handoff
+具體格式見 [F01 交付包](../../docs/examples/change-package-F01.md) 與 [可照做的 test cases](../../docs/validation/F01-test-case-examples.md)。正式環境未測就明寫未測；已知產品阻擋不可用通過數掩蓋。
 
-Produce the six fields in `docs/collaboration/version-and-handoff.md`: Why/Scope, Confirmed changes, Prototype, Data & edge cases, Acceptance, Open/non-blocking. Add test IDs and exact working/master paths. Keep implementation suggestions separate from product requirements.
+驗證與交付結束後，只有本輪規則／文件／案例一致、檢查通過且 Product/UIUX 明確接受畫面並授權，才升 prototype master；不用等工程完成。依 [升版規則](../../docs/collaboration/version-and-handoff.md#prototype-master-升版) 記接受人／日期、來源版本、接受範圍、證據與保留未決，更新入口；無法隔離的本輪阻擋先解決。不把整份 Baseline/Open 升為 Confirmed，不把 promotion 當 Git main 合併或正式部署。
 
-Report what was not tested, environment blockers, and residual risk. Never claim dev or production verification from prototype-only testing.
+## 協作角色與交接
 
-Distinguish functional correctness, expert UX assessment and actual user-test findings. A functional Pass does not mean a proposed layout or flow is usable; untested usability concerns remain explicitly unverified.
+完整角色流程第 4–5 步由組員／AI 走查並交包、組長接受；第 7 步也可協助測試成員整理 dev 結果。工程成員可按案例測試而不用此 skill。交付包要寫交給誰、接受範圍、測試版本和回報路徑：程式缺陷→開發第 6 步，UX→組員第 3 步，規則→組員第 2 步；修正後複測。UX 接受不替代工程部署權責，也不宣稱流程 6–9 已完成。 人類入口：[團隊工作台](../../index.html)。
+
+已接受後若 UX／規則改動，回原設計／決策步驟，同步 spec／案例、重新驗證並接受新範圍；不能直接把修正中的 working 覆蓋已接受 master。單純程式缺陷依原預期修復並複測，不要求重新走完整產品決策。交接紀錄只標目前待誰／下一動作，不另建一套任務管理系統。

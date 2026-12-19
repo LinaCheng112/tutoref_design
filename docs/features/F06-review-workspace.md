@@ -4,12 +4,16 @@
 
 > 現已取得 v15 與最初 Milestone 的 baseline；兩者仍可能與現況不同，不視為 Confirmed。
 
-## Open model
+## F01 聯動（Confirmed，僅列明範圍）
+
+四項時程未完整儲存前不得驗收；到達該輪驗收截止分鐘時，草稿儲存與正式送出皆停止，每次寫入檢查最新時程。切期後舊頁面拒絕寫入，已存草稿留舊期，當前未存輸入留頁面供複製，不保證重整保存。這不等於自動儲存已定案。 來源：[F01-R3–R20](F01-cycle-management.md)；團本見 [F02-R13](F02-member-management.md)。其餘仍保留以下 Baseline/Open。
+
+## 其餘 Open model
 
 - Actor 與入口：誰能開始、是否只能處理被分配教案？
 - Input：教案版本、驗收標準版本、附件/連結。
 - Output：通過、需修改、分數、逐項結果、留言或其他？
-- Save：草稿、自動儲存、送出、撤回、逾期。
+- Save：是否自動儲存、送出後如何更新、撤回仍 Open；截止與切期拒絕規則見上節。
 - Collaboration：多人驗收如何合併或裁決？
 
 ## Source-derived baseline
@@ -31,3 +35,7 @@
 ## Open decisions
 
 現行表單是否仍同 v15、自動儲存/提交/退回、private note、結果狀態機、多人驗收、改派與舊判定、修改後版本關係。
+
+## 原型差異待決
+
+change log 描述自動儲存、提交後唯讀；目前 HTML 以 `saveDraftWs` 手動暫存，已完成驗收在結果鎖定前仍可更新（F01 截止／切期規則優先）。兩種說法皆不自行升級 Confirmed，見 DQ-013。

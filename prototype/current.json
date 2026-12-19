@@ -1,0 +1,16 @@
+{
+  "current": {
+    "title": "目前團隊試用：F01、團本與文案精簡",
+    "version": "F01 試用版 1",
+    "contentCommit": "42f0c15",
+    "path": "working/F01-cycle-management-v1/prototype.html",
+    "sha256": "433d8b558da7c5fda91ec8a1cd6cbfca289b937fd4e67307c41c6616b18b999f",
+    "scope": "完整產品原型；本輪主要修改 F01、團本身分與介面文案。其餘功能仍可能是 Baseline／Open。",
+    "status": "working，尚未升為 prototype master"
+  },
+  "baseline": {
+    "title": "保留的舊基準：v15",
+    "path": "master/prototype_1123.html",
+    "status": "Baseline；不是本輪已接受設計"
+  }
+}

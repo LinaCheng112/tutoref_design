@@ -1,6 +1,6 @@
 # Decision queue
 
-會議只處理「沒有決定就會影響下一步」的項目；背景研究與 UI polishing 不放進來。每題預設 5 分鐘，會前要有推薦選項與影響。
+會議只處理「沒有決定就會影響下一步」的項目；背景研究與 UI polishing 不放進來。每題預設 5 分鐘，會前要有推薦選項與影響。表內 Product 指決策職責，目前第 2 步由 UIUX 組員獲授權處理，不需組長介入；不代表 Open 已解決。
 
 | ID | 問題 | 選項摘要 | 阻擋 | Owner | 狀態/來源 |
 |---|---|---|---|---|---|
@@ -16,10 +16,11 @@
 | DQ-010 | 同家驗收是禁止還是警告可繼續？ | 硬擋／警告可覆寫 | F05、F06 | Product | Open conflict：change log/Milestone vs HTML 註解 |
 | DQ-011 | 每份教案需要幾位驗收者？ | 固定 2／至少 1 無上限／依輪次設定 | F05、F07 | Product + Dev | Open conflict：change log vs HTML 註解 |
 | DQ-012 | 缺交功能是否保留？ | 不做／家長登記+管理總覽／只從狀態推算 | F04 | Product | Open conflict：v15 vs initial Milestone |
+| DQ-013 | 驗收是自動儲存或手動暫存？完成後能否更新？ | change log 自動儲存／提交唯讀；HTML 手動暫存／鎖定前可更新；F01 截止與切期優先 | F06 儲存與更新模型的產品驗收 | Product + Dev | Open；見 F06 原型差異 |
 
 ### DQ-005
 
-**狀態：Open。** Product Decision owner 與開發討論後確認名下教案、未完成指派及已完成紀錄各自如何處理。會議前可用 [S02-04B](../validation/scenario-matrix.md) 走查候選方案。決策前，B 的產品驗收及相關實作交付維持 `Blocked`，A 的已確認路徑可以獨立試行。定案時，一併更新 F02、F05 和 TC-F02-04B。
+**狀態：Open。** 本輪獲授權的 UIUX 組員於第 2 步與開發討論後確認名下教案、未完成指派及已完成紀錄各自如何處理。會議前可用 [S02-04B](../validation/scenario-matrix.md) 走查候選方案。決策前，B 的產品驗收及相關實作交付維持 `Blocked`，A 的已確認路徑可以獨立試行。定案時，一併更新 F02、F05 和 TC-F02-04B。
 
 ## 已確認決策
 

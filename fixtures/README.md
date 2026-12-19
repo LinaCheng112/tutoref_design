@@ -14,3 +14,5 @@
 F02 試行使用 `S02-04A`（無既有指派）與 `S02-04B`（有未完成指派）。JSON 可直接用於文字走查。若在 HTML prototype 裡實測，先確認或建立相同前置條件，再記錄使用的版本與資料。
 
 F01 working 的團本案例沿用 master 的合成名單，在工作副本中將組長阿凱改為團本身分；不修改 master seed、不把團本加入真實教學家別。新增同人團本／電光雙身分與不合法角色案例在 [polish-checks.js](../prototype/working/F01-cycle-management-v1/validation/polish-checks.js)；這些是新增情境，不改 F02-B 未決的預期。
+
+本次對齊：previous cycle 名稱修正為 26 夏（current 為 27 冬）；組長保留 houseId=null，另註 scope=團本，不新增教學家別、不改既有 scenario ID。這是設計 fixture 的可讀標記，不是後端 schema 定案。

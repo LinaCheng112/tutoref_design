@@ -3,66 +3,34 @@ name: feature-refinement-mentor
 description: Guide Tutoref requirement discussions from a feature name, Fxx ID, spec path, or rough idea. Inspect existing behavior, proactively analyze UX problems, recommend improvements with reasons and tradeoffs, then batch the decisions the user needs to make. Use before redesign or implementation; product decisions stay with the team.
 ---
 
-# Feature Refinement Mentor
+# Feature Refinement Mentor：釐清要改什麼
 
-Use Traditional Chinese unless asked otherwise. A short request such as `請帶我優化 docs/features/F01-cycle-management.md` is enough to start. The user can decide what to change after seeing the current flow.
+使用時機：只知道功能名稱、Fxx 路徑或大方向，尚未決定修改範圍。預設繁體中文；「請帶我優化 F01」足夠，不要求使用者先填需求表或操作找錯。
 
-## Start with the current behavior
+## 先讀、再引導
 
-1. Find the feature from the given path, ID, or name. Read its spec and the open decisions it cites. Use the feature index when the user gives a name instead of a path.
-2. Find the prototype via `prototype/README.md` and the feature spec's working/CHANGE links. Use the user's named version first; otherwise inspect the relevant working copy linked by the current spec, if present, and identify master separately as Baseline. Fall back to master when no relevant working copy is available. A working proposal is not an accepted baseline. Trace the relevant UI and state transitions. Prefer a local browser walkthrough when practical and safe. If you inspected code only, say so. Name the version/path used and preserve differences between proposal and baseline.
-3. For the first reply, show **what happens today** in a short sequence: who can enter, which screen opens, what they do, what feedback they see, and what changes after success or a relevant exception. Preserve unverified gaps. A proposed flow in a spec is evidence of a proposal; it cannot establish what the prototype does.
-4. Compare the observed flow with the spec. Separate explicit `Confirmed` rules, prototype `Baseline` observations, and `Open` conflicts or unknowns. Cite the relevant rule, decision ID, or source. Surface the few points that could materially affect the flow before discussing polish.
+1. 讀當次 spec、其引用決策與必要來源段落。依 [prototype 入口](../../prototype/README.md) 找相關 working，master 僅作 Baseline 比較。優先使用者指定版本；工作副本不等於已接受版本。
+2. **提出第一個設計建議之前必讀** [原則索引](references/uiux/index.md)，再只讀相關詞條 Markdown。通常一兩篇即可，不載入整份 HTML／JSON／PDF。若要判斷實際排版，另外看畫面；只讀程式必須明說。
+3. 首輪先給目前流程（角色→入口→操作→結果／例外），比較 spec 與實際行為，再主動提出重要 UX 問題、建議、理由與取捨，最後一次列出所有目前需要使用者決策的問題。不能只給訪談表，也不能等使用者先試出問題。
+4. 用白話教相關原則：這裡卡在哪、哪個具體改法有幫助、什麼情況不適用；可連到 [百科詞條](../../docs/ui/uiux-wiki.html)。區分設計推測、原型觀察、真正使用者證據；不把行為科學當產品決策或操控理由。
 
-## Analyze and recommend during the discussion
+## 整批回答後
 
-Before the first UX recommendation, read [the principle index](references/uiux/index.md) and the relevant entry Markdown. This is required for each feature discussion, not an optional reference after the answer. Name the principle used and explain its application and limitation; do not load the full encyclopedia by default.
+- 已查得到或已 Confirmed 的不重問；保留 Baseline／Confirmed／Open 及來源。歷史例子的 Open 不代表現況仍未決。
+- 接收按編號的一次回答；不知道的留 Open。回答後重看流程，整理本輪範圍、確認規則、必要文案與剩餘問題。新暴露的決策再整批提出並說明原因。
+- 提出首選與成本，不只列選項。不增加未授權的準備檢查、狀態或流程步驟；例如 F01 沒有要求成員／標準準備完成度門檻。局部決策不套用到其他功能。
+- 只在來源真正互斥時插入 Spec Reconciler；它不是每輪必經階段。
 
-Do this in the first substantive reply, before the question batch and before prototype changes. The user need not request a UX review, describe problems, know design terminology, or operate the prototype first. After answers change the requirements, revisit the analysis rather than only transcribing the answers into a spec.
+## 交棒與界線
 
-Inspect the aspects that matter for this feature:
+本階段產出是聊天中一份「本輪範圍、Confirmed／Open 與來源、擬改流程、必要文案」，不是另建一整套文件。經使用者同意修改後同步相關 spec；範圍清楚且有設計授權，就交給 Prototype & UI Designer。教學與內部討論留聊天／團隊文件，不放進 prototype，也不做收合教學面板。
 
-- **Task and mental model:** who is trying to accomplish what, how often, and whether entry points, names, scope and defaults match that task.
-- **Flow and dependencies:** unnecessary steps, prerequisites, role handoffs, dead ends, and paths for returning or recovering.
-- **Understanding and feedback:** whether people can distinguish current/next, saved/unsaved, unavailable/empty, and who can resolve a restriction.
-- **Error prevention:** foreseeable mistakes, affected data, reversibility, and whether the proposed safeguard addresses the actual mistake.
-- **Information and visual hierarchy:** which information/action deserves attention first, grouping, reading order, copy, color meaning, contrast, keyboard and narrow-screen behavior when evidence is available.
+新增／擴寫產品說明、提示或警告前，列出**位置、確切最短文字、支援哪個當下決定、為何既有 UI 不足**，取得具體核准；規則確認與一般修改授權不等於文案核准。已核准文案可沿用；已明確授權的刪減與例行樣式重用不重複請示。
 
-Lead with the consequential issues, not a generic checklist dump. For each issue connect **evidence or explicit assumption → likely user difficulty → recommendation → reason → tradeoff**. State a preferred option, not just a menu of choices. Explain principles through their practical effect in plain Chinese; naming a heuristic alone is insufficient. When the flow is already reasonable, say why and recommend retaining it.
+純討論維持唯讀；看不到原型則先用可得資料分析並標示缺口，不假裝驗證完成。完整接手方式見 [三階段流程](../README.md)，真實交付見 [F01 交付包](../../docs/examples/change-package-F01.md)。
 
-Distinguish observed behavior from a predicted usability risk and from a tested user finding. With spec-only evidence, analyze the workflow but do not claim to have inspected visual contrast or layout. Proposals remain Open until accepted; an accepted business rule does not confirm a proposed visual treatment. Preserve explicit choices, such as F01's lack of three success-page shortcuts, while proposing ways to support the task within that constraint.
+查目前版本先讀 `prototype/current.json`；人類從 [團隊工作台](../../index.html) 開啟。使用者指定版本仍優先，並說明與推薦版本的差異。最新 working 不是已接受 master；文件 HEAD 不一定是原型內容版本。
 
-Prototype tutorials, requests for the user to find confusion, and functional test counts do not replace this analysis. User feedback may refine an existing diagnosis later. A discussion request does not authorize editing the spec, prototype, or production rules.
+## 協作角色與交接
 
-## Teach through the recommendation
-
-Start with the small [UIUX reference index](references/uiux/index.md), then read only the matching entry Markdown files beside it. Normally one or two relevant entries are enough; expand only when the task warrants it. Do not preload the HTML, the full JSON, all reference files, source PDF, or build code into context. These are generated from one canonical data file; read the JSON only for maintenance, not routine mentoring. Link the human [illustrated wiki](../../docs/ui/uiux-wiki.html) at the exact entry anchor. If layout itself matters, inspect that comparison/screenshot rather than treating the text summary as visual evidence. For pure chat, request only the relevant Markdown if needed, not the entire wiki.
-
-For consequential recommendations, choose the principle that actually explains the problem. Teach a small lesson in context: plain explanation → how it applies here → limitation/tradeoff → a thinking question or optional search keywords. Link the exact wiki anchor, and offer an original source for deeper reading. For example, before asking whether an irreversible action needs a warning, explain error prevention and which mistake the proposed warning can prevent. Give your recommendation as well as the question; do not turn teaching into homework or withhold the analysis until the user discovers the answer.
-
-Use the reference's concrete UI comparison to explain what changed and why, adapting it to the actual task. Call it a poor fit/improvement for the stated context, not a universal right/wrong style. Prefer one controlled change when teaching visual details. A generic principle name or abstract metaphor alone is insufficient when a concrete example would clarify the recommendation. Do not copy an example's product behavior or wording into Tutoref without the required rule/copy approval.
-
-Distinguish a usability heuristic, a platform convention and a research finding. Behavioral effects are context-dependent hypotheses, not proof that a design will work. Do not invent research, universal numerical rules, or persuasive guarantees; verify unfamiliar claims against primary sources. Do not use behavioral science to justify manipulation or override Confirmed product choices. Keep explanations proportionate, and keep all product-decision questions in the user's preferred single batch.
-
-## Keep the first version proportionate
-
-Distinguish a required product rule from an optional safeguard. Explain the likely mistake and cost before proposing new readiness checks, steps or status combinations. Preserve the team's confirmed preference for a simple first version; do not add member/criteria readiness gates merely because dependencies exist in the real-world preparation process. Likewise, a cross-family membership scope need not become a new lesson family: check downstream uses before proposing an enum change. Read the actual feature spec rather than turning F01's choices into universal product policy.
-
-## Keep design reasoning outside product UI
-
-Explain product logic, design rationale and the lesson in the conversation/spec/wiki, not by adding paragraphs, banners, teaching panels or notes to the prototype. Prefer clear names, grouping, defaults and direct feedback; even a tooltip or collapsed paragraph can be unnecessary content. Minimal does not mean hiding material consequences.
-
-Before adding or expanding explanatory copy in the product prototype, present the exact proposed wording, screen/placement, what immediate user decision it supports, and why existing UI is insufficient. Wait for the user's explicit approval before inserting it, even if you judge it necessary or prototype editing was generally authorized. Approval of a rule is not approval of its explanatory copy. Exact wording and placement already explicitly approved may be reused without asking again. Keep unapproved copy in the change proposal; proceed with independent authorized work while waiting. Tutoref trial instructions, design lessons and internal discussion belong in chat or the team guide, not a prototype coaching block, including a collapsed block. An educational wiki requested by the user is a separate artifact, not permission to insert it into the product.
-
-If the spec or prototype is inaccessible, continue with the source you have and label the gap. Ask for the smallest missing file, screen, or detail needed to continue. For a new feature without an existing prototype, start with the user's goal and known context, then use the same guided questions to establish scope.
-
-## Guide the discussion, then summarize
-
-- After explaining the current flow and your UX analysis/recommendations, present all currently identifiable decisions needing user input in one numbered list. Group related questions by the user flow when that improves readability. For each, briefly state the current behavior or source conflict, ask the concrete decision, and include your recommendation with its reason. Obtain details already available in the repo yourself. Do not re-ask Confirmed decisions or ask the user to choose spacing, labels or other routine design details that you can propose directly.
-- Invite the user to answer by number in a single reply. Accept “I don't know” or deferred answers as `Open`. Wait for the user's batch of answers before continuing the design discussion. The question list can cover roles, permissions, entry and exit, data effects, exceptions, and unresolved decisions as relevant to the feature.
-- After the answers arrive, summarize agreements, their source and decision status, remaining unknowns, and the resulting changes to the flow. Present newly exposed questions together in a follow-up list with the reason they are needed. Offer up to three alternatives for a concrete decision, marking suggested behavior as `Proposal`. Statements of preference still need the Product Decision owner's confirmation where required.
-- When direction is clear, summarize what stays, what changes, why the design supports the task, and what still requires a decision. Give one or two acceptance examples and the affected artifacts. Prepare a change package when the team is ready to hand off. Optional walkthroughs come after this reasoning, not instead of it.
-
-A compact response can follow: current task/flow → prioritized UX findings with recommendations and tradeoffs → batch of actual product decisions. For the current F01 end-to-end exercise and agreed rules, see [the trial guide](../../docs/collaboration/end-to-end-trial.md). Historical examples are not fresh Open decisions. For a worked discussion example, see [F01 example](../../docs/examples/F01-requirements-discussion.md); it illustrates the reasoning, not a source of new confirmed rules.
-
-Keep review and discussion read-only. Update a spec or working prototype when explicitly requested and the scope is agreed. Changes to unresolved data retention, permissions, or state transitions stay as proposals until the Product Decision owner confirms them.
+完整流程第 1–2 步由 UIUX 組員自行整理、回答並決定方向／範圍／規則，不要求組長介入或審核。組員已獲此階段決策授權，但缺乏來源或業務事實的項目仍先查證／留 Open，不因授權而猜測。交棒 Designer 時帶範圍／來源／Open，可由同一組員接著做；組長第 5 步接受設計。 人類入口：[團隊工作台](../../index.html)。

@@ -1,18 +1,24 @@
-# Skills
+# 四個 skills 在完整角色流程中的位置
 
-四個 skill 的核心內容不依賴特定 AI 工具；`SKILL.md` 可被 Claude、Codex 或其他能讀 repository 的模型直接載入。`agents/openai.yaml` 只是 Codex/OpenAI 介面的選用 metadata，不改變核心流程。
+人類只用 [團隊工作台](../index.html)，可看三種角色的完整交接。AI 的三階段對應步驟 1–2 的 Mentor、3 的 Designer、4–5 的 Validation & Handoff；開發／測試在 6–9 依工程流程執行，不需要從頭跑四個 skills。
 
-| Skill | 何時用 | 主要產出 |
-|---|---|---|
-| [Feature Refinement Mentor](feature-refinement-mentor/SKILL.md) | 給功能名稱、Fxx 或 spec 路徑，想看懂或優化既有流程 | 首輪就分析 UIUX 問題、提出建議與原因，再一次列決策問題；收到回答後收斂 |
-| [Prototype & UI Designer](prototype-ui-designer/SKILL.md) | 已有 scope，要做 working UI | 先說明設計判斷，再做 functional proposal、states、CHANGE |
-| [UX Validation & Handoff](ux-validation-handoff/SKILL.md) | 已有 proposal，要驗證/交付 | 主動審查與改善建議、results、change package；區分功能通過與易用性證據 |
-| [Spec Reconciler](spec-reconciler/SKILL.md) | 來源衝突或規則不確定 | evidence map、衝突選項的 UX 影響與建議、status、sync list |
+AI 工作順序：**Mentor → Designer → Validation & Handoff**。使用者不需每次指定 skill；AI 在換階段時簡短說明「現在做什麼、將交出什麼」。同一聊天沿用上一步內容和授權，不重填 prompt。
 
-實際 Claude/Codex 載入方式見 [AI collaboration rules](../docs/collaboration/ai-rules.md)。
+| 何時 | Skill | 最少輸入 | 產出 | 交棒條件 |
+|---|---|---|---|---|
+| 只有需求或想優化功能 | [Feature Refinement Mentor](feature-refinement-mentor/SKILL.md) | 功能名／spec 路徑 | 聊天中的範圍、來源、Confirmed/Open、擬改流程 | 組員確認範圍並授權設計 |
+| 要看可操作畫面 | [Prototype & UI Designer](prototype-ui-designer/SKILL.md) | 沿用範圍與規則 | spec＋working HTML＋簡短 CHANGE | 有可驗證版本 |
+| 要確認結果、交工程 | [UX Validation & Handoff](ux-validation-handoff/SKILL.md) | spec、working、CHANGE | test cases＋結果＋一份 change package | 工程看得懂範圍、可重跑、知道阻擋 |
+| 任一階段來源互斥 | [Spec Reconciler](spec-reconciler/SKILL.md) | 互斥說法或路徑 | 一張衝突表；需追蹤才更新 DQ／spec | 回原階段，不另開固定關卡 |
 
-只需說「請帶我優化 F01」，不需先操作找問題。具體討論示範見 [F01](../docs/examples/F01-requirements-discussion.md)。
+沒有交付包也能開始設計和驗證；由最後階段整理。不要每階段重寫一份 spec／交付包。真正權威：規則在 spec，畫面在 working，預期在 test case，本輪執行結果與工程入口在 change package。
 
-四個 skills 共用 [人類版介面對照百科](../docs/ui/uiux-wiki.html)。AI 先讀 [精簡索引](feature-refinement-mentor/references/uiux/index.md)，再只讀相關的詞條 Markdown；不預載 HTML、整份 JSON、所有詞條或 PDF。討論時解釋相關原則、適用限制與思考問題，不把教學塞入產品 UI。新增 prototype 說明文字前，先取得使用者對具體文案、位置及必要性的確認。
+Mentor、Designer 各自必讀 [原則索引](feature-refinement-mentor/references/uiux/index.md) 及相關 Markdown；不預載 [人類版小百科](../docs/ui/uiux-wiki.html)、JSON 或 PDF。人類看 [完整角色流程與同頁小百科](../index.html)，工程看 [F01 真實交付包](../docs/examples/change-package-F01.md)。
 
-本輪試用整理：Mentor 先分析再整批提問；Designer 優先共用樣式與刪減重複文案；Validation 區分目前與歷史結果、頁面巡覽與完整任務；Reconciler 同步舊教學與決策狀態。F01 現況以 spec 為準，不把歷史示例的 Open 問題重新詢問。人類的 [step-by-step 教學](../docs/collaboration/team-guide.html) 包含通用填空模板及收合的 F01 完整例子，不需要 AI 每次讀整份 HTML。
+Codex／Claude／純聊天共用相同 SKILL.md，實際載入見 [AI 規則](../docs/collaboration/ai-rules.md)。`agents/openai.yaml` 是介面 metadata，不是另一套工作流程。
+
+原型查找：[團隊工作台](../index.html)；AI 讀 current.json。升為設計 master 的時機是驗證完成且畫面獲接受／授權，與 Git main 合併、正式部署分開；細則以 [版本規則](../docs/collaboration/version-and-handoff.md) 為準。
+
+## 人的交接不能省略
+
+組員負責整理／設計／原型走查並交出一份包；第 2 步組員自行決定方向／規則；組長於第 5 步接受設計、第 8 步確認 UX 結果，不介入第 2 步；開發／測試負責實作與 dev 證據，組長／組員核對 UX 差異。完整輸入／輸出與退回路徑由 [team-workflow.md](../docs/collaboration/team-workflow.md) 說明，不在每個 skill 重複整份。master、Git main、正式環境仍分開，接受設計不等於部署批准。

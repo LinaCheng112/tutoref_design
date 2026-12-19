@@ -1,8 +1,16 @@
-"""Create an isolated local guide-check page; clipboard access is stubbed."""
+"""Build an isolated hub-check page with clipboard stubs; no live environment."""
 from pathlib import Path
-import sys
+import sys,json
 base = Path(__file__).resolve().parent
-html = (base.parent / 'team-guide.html').read_text()
-html = html.replace('<head>', '<head><script>window.guideErrors=[];window.addEventListener("error",e=>window.guideErrors.push(e.message));</script>')
-checks = (base / 'team-guide-checks.js').read_text()
-Path(sys.argv[1]).write_text(html.replace('</body>', '<script>' + checks + '</script></body>'))
+root = base.parents[2]
+html = (root / 'index.html').read_text()
+setup='<script>window.guideErrors=[];window.addEventListener("error",e=>window.guideErrors.push(e.message));</script>'
+html=html.replace('<head>','<head>'+setup)
+checks=(base/'team-guide-checks.js').read_text()
+out=Path(sys.argv[1]).resolve()
+out.parent.mkdir(parents=True,exist_ok=True)
+for name in ['docs','prototype']:
+    link=out.parent/name
+    if not link.exists():link.symlink_to(root/name,target_is_directory=True)
+    else:assert link.resolve()==(root/name).resolve(), 'Use an isolated check directory'
+out.write_text(html.replace('</body>','<script>'+checks+'</script></body>'))

@@ -3,46 +3,32 @@ name: prototype-ui-designer
 description: Create or revise a Tutoref functional UI proposal from an approved change scope while preserving source and master baselines. Use for flows, component states, copy, and working prototype changes; not for deciding unresolved product rules.
 ---
 
-# Prototype & UI Designer
+# Prototype & UI Designer：把同意的方向做成可操作畫面
 
-Create a usable working proposal that communicates behavior to product and development. The skill is tool-independent: use the available editor or design tool, but keep the same repository outputs and evidence rules.
+使用時機：本輪範圍與必要產品規則已確認，使用者授權設計／修改；不要求每次重填 prompt。若規則未知會改變資料、權限或狀態，只能先比較提案，不代替產品定案。
 
-## Before editing
+## 輸入與必讀
 
-Required before design recommendations or prototype edits: read [the principle index](../feature-refinement-mentor/references/uiux/index.md) and the relevant entry Markdown, even when a Mentor summary is available. State the principle, how it affects this design and its limit. Do not substitute a skill name, generic checklist or previous test count for reading the reference.
+沿用 Mentor 的本輪範圍，讀相關 spec、UI 元件／patterns 與 working CHANGE。找不到正式交付包時，在 CHANGE 記最小範圍／來源即可，**不先要求完成一份交付包才能開始畫**。
 
-Read the relevant Fxx spec, change package, `docs/ui/`, linked scenarios, and `prototype/README.md`. Confirm the target is `prototype/working/<change-id>/`, never `source/` or `master/`.
+**自己必讀** [原則索引](../feature-refinement-mentor/references/uiux/index.md) 與相關詞條 Markdown，即使已收到 Mentor 摘要。不要預載百科 HTML／JSON／PDF。先白話解釋問題、首選改法、原則與取捨，再在授權範圍實作；視覺判斷需畫面證據。
 
-Before drawing or coding, explain the relevant UX diagnosis and preferred design: current evidence/assumption, likely difficulty, proposed change, reason, and tradeoff. Reuse a prior Mentor analysis when available; fill gaps yourself rather than waiting for the user to identify problems. Include information hierarchy and visual choices when screen evidence exists. Use the small [reference index](../feature-refinement-mentor/references/uiux/index.md), then only relevant entry Markdown, to explain the principle, a concrete UI comparison and its limits. Link the human [illustrated wiki](../../docs/ui/uiux-wiki.html), but do not routinely load its HTML/CSS, the whole JSON or PDF. Inspect the relevant rendered example when visual judgment is required; Markdown is not pixel evidence. If implementation is already authorized, proceed with scoped reversible UI changes; new explanatory copy follows the explicit confirmation rule below.
+## 實作
 
-## Explanatory copy needs confirmation
+- 只改 `prototype/working/`，保留 source/master。重用既有頁面的元件、配色、主次按鈕與語彙；不能為一個功能另造一套綠色卡片或按鈕。未解對比問題要明示，不宣稱已合規。
+- 看完整任務的入口、表單、確認與成功／失敗，把重複後果留在決策點。保留不可逆與輸入遺失等必要資訊；不把規格全文、Open、來源 ID 或設計理由寫進產品 UI。
+- 教學只在聊天／團隊文件，不建立或收合回原型教學面板。新增／擴寫說明需先列**位置、確切文字、當下必要性**並取得具體核准；已核准可沿用，已授權刪減與共用樣式重用直接執行。
+- 依改動風險處理取消、空／錯誤、權限、重複操作、儲存及鍵盤／窄畫面。不要為每頁製造無關狀態或新防呆。
+- 限定選項的資料範圍，並在預覽／儲存驗證，不只禁用按鈕。例如團本是成員身分，不能混入教案家別與家數。產品語意以 spec 為準，不推定後端 schema。
 
-Do not turn product rules, meeting decisions, AI rationale, Open notes, source IDs, educational keywords or test instructions into product UI text. Put them in the conversation, spec, CHANGE or wiki. First try names, grouping, defaults and direct status feedback rather than more explanation. Do not treat tooltips or collapsible panels as automatic permission to include unnecessary text. Tutoref trial instructions and design lessons stay in chat or the team guide; do not recreate a prototype coaching panel.
+## 交棒
 
-For each proposed new or expanded product explanation, hint, warning or banner, show a concrete review item before inserting it: **screen/placement → exact minimal wording → the immediate user decision/risk it supports → why the existing interface is insufficient**. Ask once for the concrete set, and wait for explicit user approval. Generic authorization to improve UI or confirmation of the underlying rule does not approve new explanatory copy. Previously approved wording/placement can be reused; no repeated confirmation is needed for that scope. Continue independent authorized layout or document work while copy approval is pending. This is the user's requested boundary, not a general requirement to approve every routine visual edit.
+產出 **working HTML＋CHANGE**，同步已獲授權的 spec 與受影響測試預期；CHANGE 只記本輪變更、來源／Open、重現方式與路徑。先做與改動相稱的檢查，然後交 UX Validation & Handoff 驗證完整任務並整理交付包。說明原型可操作的範圍與未完成部分；不自動 promotion／merge，不把功能通過當易用性接受。
 
-Necessary consequences must remain accurate and visible, but still propose the wording before adding them. Do not invent product behavior to make copy shorter. If a screen already contains too much text, identify what can be removed or moved into documentation and explain the tradeoff; do not hide essential risks merely to simplify it.
+見 [三階段流程](../README.md) 與 [F01 交付包](../../docs/examples/change-package-F01.md)。
 
-If no change package exists, create a minimal one with scope, sources, Confirmed/Baseline/Open, scenarios, and blocking decisions. If an Open decision changes data, permission, status, or destructive behavior, show alternatives or pause that interaction rather than silently selecting one.
+每次新原型完成或推薦版本變更，更新 `prototype/current.json` 的路徑、範圍、狀態、版本／hash 並重建入口（`python3 prototype/build-index.py`）；未提交版本不要虛填 commit。一般設計授權不包含 master promotion。[升版規則](../../docs/collaboration/version-and-handoff.md#prototype-master-升版) 明確區分 prototype master、Git main、正式環境。
 
-## Design workflow
+## 協作角色與交接
 
-1. Reuse the existing information architecture, vocabulary, tokens and component patterns unless the change specifically targets them. Inspect comparable screens before introducing a custom card background, primary-button color or special warning style. A local visual improvement must still fit the shared pattern; describe any unresolved contrast concern instead of silently replacing the palette.
-   When asked to simplify copy, inspect the relevant list, form, modal and result states together. Remove duplicate consequences and instructions already clear from names/controls; keep necessary effects at the decision point. Explicitly authorized deletion/shortening does not require a second approval cycle; new or expanded explanations still follow the rule above.
-2. Design the complete task, not an isolated screen: entry, context, action, validation, confirmation, result, return path.
-3. Include relevant loading, empty, error, no-permission, disabled, long-content, many-items, and multi-house states.
-4. For batch/destructive/publish actions, show affected scope, what will not change, and recovery. Distinguish `不變更`, `清空`, and `覆蓋`.
-5. Keep Open behavior traceable as a proposal in `CHANGE.md` and the change package; do not place source IDs, internal debate or speculative explanations in product UI. Scope identity options to their actual domain: a member-only scope must not silently enter lesson filters, family counts or submission statistics. Validate dependent choices at both the controls and the final save/preview boundary.
-6. Check keyboard/focus order, labels, non-color status cues, contrast, zoom, and narrow layouts in proportion to the artifact.
-
-## Deliver
-
-- Explain the consequential UX choices in plain Traditional Chinese: observed friction, user impact, proposed change, and tradeoff. Use the current screens as evidence; do not merely name heuristics or claim that functional tests prove usability.
-- Explain the diagnosis and recommendation in the conversation, including a relevant principle, its limit and an optional wiki keyword/link. Optional guided reviews can help evaluate the proposal later; adding a tutorial to the prototype or asking the user to find issues does not fulfill the requirement for proactive design analysis. In-prototype coaching also requires explicit copy/placement approval. Preserve explicit choices such as no extra success-page shortcuts.
-- Working path and change summary
-- Screens/states changed and deliberately unchanged
-- Rule/source links for consequential behavior
-- Scenario/test coverage
-- Remaining Open decisions and promotion blockers
-
-Do not promote to master. Follow `docs/collaboration/version-and-handoff.md`; promotion requires human acceptance and validation.
+完整角色流程第 3 步：組員主責、組長可共作；交給原型走查者的是 spec＋working＋CHANGE，不是只交一個 HTML。若開發提出 UX 問題回這步，規則問題回第 2 步；不要把每次回報當成新需求重跑全部。 人類入口：[團隊工作台](../../index.html)。
