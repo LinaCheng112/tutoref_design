@@ -1,5 +1,8 @@
 # 2026-12-20 工作台與完整角色流程交付
 
+歷史交付紀錄：本節描述 ad19320 工作台交付時狀態。其後使用者已授權 prototype master 升版，目前接受範圍見 [master 接受紀錄](../../prototype/master/ACCEPTANCE.md)。
+
+
 分支 docs/mentor-prototype-first。本次提交前幾輪累積的 spec 對齊、協作簡化與入口整合；不合併 main、不升 prototype master、不部署。實際 commit／push 以 Git 紀錄與回報查核。
 
 ## 交付內容

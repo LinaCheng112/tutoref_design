@@ -22,8 +22,10 @@
 - 目前功能／互動結果見 [approved-results.json](../../prototype/working/F01-cycle-management-v1/validation/approved-results.json)。測試注入固定時間以重現分鐘邊界，工作副本本身使用 Date.now()。
 - 舊 [results.json](../../prototype/working/F01-cycle-management-v1/validation/results.json) 與 [cleanup-results.json](../../prototype/working/F01-cycle-management-v1/validation/cleanup-results.json) 僅為先前版本證據，不代表最新規格結果。
 - 早期曾檢視 1000px／390px 的確認視窗與時程表單；這輪以 DOM 行為驗證為主，沒有重新宣稱視覺或輔助科技稽核通過。
-- 畫面接受與真實使用者任務測試尚待進行。DQ-003 產品日期規則已 Confirmed；DQ-005 維持 Open，F02-B 產品驗收仍 Blocked。沒有 promotion 到 master。
+- 本輪畫面於 2026-12-20 依使用者升版授權接受；真實使用者任務測試仍未宣稱完成。DQ-003 產品日期規則已 Confirmed；DQ-005 維持 Open，F02-B 產品驗收仍 Blocked。本輪範圍已升版；其餘內容未隨之定案。
 
 ## 使用者試用後修正（優先於前述歷史呈現）
 
 依 [全原型審查](prototype-copy-review.md)，刪除設定區重複後果與確認視窗的長段落、驚嘆號提示；移除 F01 特有綠色卡片、文字與主按鈕，回用全站 tokens／元件。原先深綠局部對比提案已撤回，不視為品牌標準。保留目標期別、必要風險與原有焦點行為。團本／跨家別組長依 F02-R13，不重寫其餘 F02 未決事項。
+
+目前接受範圍與未決隔離，以 [master 接受紀錄](../../prototype/master/ACCEPTANCE.md) 為準。

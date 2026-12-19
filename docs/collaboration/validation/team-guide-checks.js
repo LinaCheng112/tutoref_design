@@ -16,7 +16,7 @@ document.getElementById('step-1').open=true;let copied='';Object.defineProperty(
 document.getElementById('step-2').open=true;Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined});document.execCommand=()=>false;buttons[1].click();await tick();check('clipboard denial selects complete prompt for manual copy',buttons[1].textContent==='已選取文字'&&getSelection().toString()===document.getElementById('prompt-2').textContent);
 const panel=document.getElementById('wiki-panel'),frame=document.getElementById('wiki-frame');check('wiki starts unloaded in same hub',!panel.open&&!frame.getAttribute('src'));
 document.querySelector('[data-wiki="error-prevention"]').click();await tick();check('step keyword opens embedded wiki at correct anchor',panel.open&&frame.getAttribute('src')==='docs/ui/uiux-wiki.html#error-prevention');
-check('current prototype is a direct actionable link',document.getElementById('open-current').getAttribute('href')==='prototype/working/F01-cycle-management-v1/prototype.html'&&document.getElementById('open-current').target==='_blank');
+check('current prototype is a direct actionable link',document.getElementById('open-current').getAttribute('href')===window.expectedPrototypePath&&document.getElementById('open-current').target==='_blank');
 check('implementation rework and rule return paths are explicit',document.querySelector('.return-list a[href="#step-6"]')&&document.querySelector('.return-list a[href="#step-2"]'));
 check('no hub runtime errors',window.guideErrors.length===0);
 }catch(e){checks.push({exception:String(e),stack:e.stack});}

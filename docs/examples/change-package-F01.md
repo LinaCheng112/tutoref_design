@@ -1,8 +1,8 @@
 # 工程交付包：F01 開期、時程與團本
 
-這是實際交付入口，不是把整個 repo 當需求書。工作版本：`42f0c15`；本次對齊審查只有文件／skills 變更，原型程式未改。接手者先看本頁，需要時再開連結。
+這是實際交付入口，不是把整個 repo 當需求書。設計 master：`2026-12-20`，由內容來源 `42f0c15` 的 working 升版，腳本／樣式不變，僅瀏覽器標題改為 master。接受範圍見 [ACCEPTANCE.md](../../prototype/master/ACCEPTANCE.md)。接手者先看本頁，需要時再開連結。
 
-目前交接位置：工作台第 5 步，待 UIUX 組長明確接受畫面／範圍；尚未宣稱工程已收到或已開始實作。組員整理本包，組長確認範圍，開發／測試成員可先讀以補可行性。接受後交第 6 步；程式缺陷退 6、UX 退 3、規則退 2。
+目前交接位置：第 5 步設計接受已完成，可供第 6 步工程接手；尚未宣稱工程已收到、已實作或已完成 dev 測試。程式缺陷退 6、UX 退 3、規則退 2。
 
 ## 1. 目的與範圍
 
@@ -22,7 +22,7 @@
 
 ## 3. 畫面與重現
 
-[working HTML](../../prototype/working/F01-cycle-management-v1/prototype.html)；本機假資料、重整還原。主流程：管理帳號設定→開新期→從成員管理新增團本組長→切角色到組長設定→填四項時間。
+[已接受的 master HTML](../../prototype/master/prototype.html)；本機假資料、重整還原。主流程：管理帳號設定→開新期→從成員管理新增團本組長→切角色到組長設定→填四項時間。
 
 [CHANGE](../../prototype/working/F01-cycle-management-v1/CHANGE.md) 供查變更；不是要求工程從頭讀歷史。共用樣式及刪減文案見 [審查](../ui/prototype-copy-review.md)。
 
@@ -32,7 +32,7 @@
 
 ## 5. Test cases 與已知結果
 
-[完整可照做的案例](../validation/F01-test-case-examples.md)。[本機結果](../../prototype/working/F01-cycle-management-v1/validation/polish-results.json) 是 87 個腳本檢查 Pass，另有 413 次頁面巡覽；都不是 dev 或正式站結果。
+[完整可照做的案例](../validation/F01-test-case-examples.md)。[升版後本機結果](../../prototype/master/validation/results-20261220.json) 是 87 個腳本檢查 Pass，另有 413 次頁面巡覽；都不是 dev 或正式站結果。
 
 | 測什麼 | 本機證據 | 開發接手後 |
 |---|---|---|

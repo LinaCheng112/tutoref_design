@@ -11,10 +11,10 @@ AI 查版本先讀小份 [current.json](current.json)，需要畫面再開指定
 ## 結構與目前接受狀態
 
 - source：原始附件，不修改。
-- master：設計基準；目前保留 v15 Baseline，未因 F01 功能測試通過就升版。是否接受哪些範圍，要看接受紀錄。
+- master：目前為 2026-12-20 接受的 F01／團本／文案設計基準；只接受 [ACCEPTANCE.md](master/ACCEPTANCE.md) 列明範圍，其他功能仍為 Baseline/Open。
 - working：提案與試用版本。最新不等於已接受；多個工作副本不會全部自動變成最新。
 
-目前 source/master 均為原始 `prototype_1123.html`，SHA-256：`45c7ee2dbd4e96151867468724e68d4a2a5c0620748670cc9d431789b1f72ad5`，原始來源為使用者附件，2026-12-13 匯入。其註解不自動代表產品定案。
+原始 source 與保留的舊基準 `master/prototype_1123.html` 為 v15，SHA-256：`45c7ee2dbd4e96151867468724e68d4a2a5c0620748670cc9d431789b1f72ad5`，原始來源為使用者附件，2026-12-13 匯入。其註解不自動代表產品定案。
 
 ## 維護入口（由 AI 處理，不要求成員寫程式）
 

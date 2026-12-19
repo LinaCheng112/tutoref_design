@@ -40,4 +40,4 @@
 
 [polish-results.json](../../prototype/working/F01-cycle-management-v1/validation/polish-results.json)：87 項檢查通過；7 種階段、7 種角色中所有可見 route 共 413 次走查，涵蓋 13 個頁面。另測新增、預覽、寄送、編輯的團本限制，以及原有 F01 59 項回歸。畫面擷取檢視桌面開期 modal、成員表單，以及 CDP 指定的 390×844 開期 modal；對話框寬 342px、左右皆在 viewport 內。功能回歸不代表所有易用性／輔助科技皆已驗收。13 routes 的巡覽不等於每個彈窗、每種長資料組合均已自動遍歷。
 
-未改其他 Baseline/Open 業務規則、沒有真實發信、沒有測試站／正式站寫入。DQ-005 維持 Open、F02-B 產品驗收 Blocked。工作副本仍需使用者接受，未 promotion 到 master。
+未改其他 Baseline/Open 業務規則、沒有真實發信、沒有測試站／正式站寫入。DQ-005 維持 Open、F02-B 產品驗收 Blocked。2026-12-20 已依使用者升版授權接受本輪文案／樣式範圍，詳見 [master 接受紀錄](../../prototype/master/ACCEPTANCE.md)；其他功能未因此定案。

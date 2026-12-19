@@ -102,3 +102,7 @@ F01 設定區只留期別操作，確認 modal 縮為目標期別與兩點影響
 目前本機 Chrome 87/87 通過、0 runtime errors；413 次可見角色／階段／route 走查涵蓋 13 routes，見 validation/polish-results.json。這是功能與呈現檢查，不代表正式環境與完整易用性驗收。DQ-005 仍 Open，F02-B 仍 Blocked；source/master 不變；尚未 commit／push。
 
 本輪最終交付檢查：63 筆文案刪減資料／Python 語法有效；修改與新建 Markdown 的 117 個本機檔案連結有效。87 項全通過，source/master checksum 不變。尚未 commit／push。
+
+## 2026-12-20 接受並升為 prototype master
+
+本次使用者明確要求升 prototype master，F01／團本／文案範圍已接受。內容來源為 42f0c15，原 working 不改寫；新 master 僅改瀏覽器標題標識，腳本／樣式不變，結果見 [接受紀錄](../../master/ACCEPTANCE.md)。歷史重建改讀永久 source v15，避免未來 master 升版破壞此 working 的重現。DQ-005／DQ-013 與其他未接受功能維持原狀。

@@ -81,8 +81,8 @@ DQ-003 的日期產品規則已 Confirmed，不再列為待產品決策；以前
 
 ## 舊來源衝突
 
-早期 SRC-US-01／SRC-MILESTONE-INITIAL 的開期填時程、組長開期、是否刪舊資料，及 v15 手動選期、舊期列表，由本輪規則取代其 F01 範圍。原始來源及 master 原樣保留；其餘功能維持原有 Baseline/Open。
+早期 SRC-US-01／SRC-MILESTONE-INITIAL 的開期填時程、組長開期、是否刪舊資料，及 v15 手動選期、舊期列表，由本輪規則取代其 F01 範圍。原始來源與舊 v15 保留；新 master 的接受範圍見接受紀錄；其餘功能維持原有 Baseline/Open。
 
 ## UI 提案與設計審查
 
-本輪呈現與引導調整見 [F01 設計審查](../ui/F01-design-review.md)。內嵌教學已移除；相關產品規則與兩處文案依本輪回答確認，呈現仍為 working UI proposal，尚待實際試用接受。
+本輪呈現與引導調整見 [F01 設計審查](../ui/F01-design-review.md)。內嵌教學已移除；相關產品規則與兩處文案依本輪回答確認，2026-12-20 使用者授權升為 prototype master，本輪 F01／團本／文案範圍已接受，詳見 [接受紀錄](../../prototype/master/ACCEPTANCE.md)。其他功能 Baseline/Open 與工程驗證範圍不隨之改變。

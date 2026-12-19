@@ -1,4 +1,4 @@
-"""Rebuild the standalone working HTML from immutable master + scoped overlay."""
+"""Rebuild the standalone working HTML from immutable source + scoped overlay."""
 from pathlib import Path
 import hashlib
 import sys
@@ -6,9 +6,9 @@ sys.dont_write_bytecode = True
 from polish import refine_master
 
 base = Path(__file__).resolve().parent
-master = base.parents[1] / 'master' / 'prototype_1123.html'
-html = master.read_text()
-assert hashlib.sha256(master.read_bytes()).hexdigest() == '45c7ee2dbd4e96151867468724e68d4a2a5c0620748670cc9d431789b1f72ad5'
+baseline_source = base.parents[1] / 'source' / 'prototype_1123.html'
+html = baseline_source.read_text()
+assert hashlib.sha256(baseline_source.read_bytes()).hexdigest() == '45c7ee2dbd4e96151867468724e68d4a2a5c0620748670cc9d431789b1f72ad5'
 html = refine_master(html, base)
 css = '''<style>
 .f01-caption {margin:4px 0 0}
@@ -33,4 +33,4 @@ html = html.replace('<title>Tutoref Prototype v15</title>', '<title>Tutoref F01ï
 html = html.replace('</head>', css + '\n</head>')
 html = html.replace('</body>', '<script>\n' + (base / 'members.js').read_text() + '\n' + (base / 'f01.js').read_text() + '\n</script>\n</body>')
 (base / 'prototype.html').write_text(html)
-print('Built F01 prototype.html; master checksum verified')
+print('Built F01 prototype.html; immutable source checksum verified')

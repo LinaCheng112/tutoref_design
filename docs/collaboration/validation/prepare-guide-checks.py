@@ -4,7 +4,8 @@ import sys,json
 base = Path(__file__).resolve().parent
 root = base.parents[2]
 html = (root / 'index.html').read_text()
-setup='<script>window.guideErrors=[];window.addEventListener("error",e=>window.guideErrors.push(e.message));</script>'
+expected='prototype/'+json.loads((root/'prototype/current.json').read_text())['current']['path']
+setup='<script>window.expectedPrototypePath='+json.dumps(expected)+';window.guideErrors=[];window.addEventListener("error",e=>window.guideErrors.push(e.message));</script>'
 html=html.replace('<head>','<head>'+setup)
 checks=(base/'team-guide-checks.js').read_text()
 out=Path(sys.argv[1]).resolve()
