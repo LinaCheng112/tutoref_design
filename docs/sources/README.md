@@ -8,6 +8,7 @@
 | SRC-MILESTONE-INITIAL | [raw/initial-milestones.txt](raw/initial-milestones.txt) | `b4934f7a…b400` | historical baseline | 使用者明示與現在可能差很多；不可當 current truth |
 | SRC-CHANGELOG-V15 | [raw/prototype-v15-change-log.txt](raw/prototype-v15-change-log.txt) | `36a5878a…da1` | mixed | 第一節 current prototype=Baseline；第二節待確認；第三節暫用預設；第四節 Open |
 | SRC-PROT-1123 | [prototype/source/prototype_1123.html](../../prototype/source/prototype_1123.html) | `45c7ee2d…ad5` | executable baseline | UI/互動現況不等於 Confirmed；檔案本身不可改 |
+| SRC-F01-REVIEW | [F01-review-20261219.md](F01-review-20261219.md) | 本對話使用者回答；2026-12-19 整理 | Confirmed（僅列明範圍） | 日期細節與提醒口徑仍 Open；不解決 DQ-005 |
 | ENV-DEV | https://dev.tutoref.tw/ | 登記；靜態讀取未成功 | observation | 可能變動；每次觀察記日期、帳號角色與畫面 |
 | ENV-PROD | https://www.tutoref.tw/ | 公開首頁可到達、無可讀靜態內容 | observation | 程式現況不等於理想規格 |
 

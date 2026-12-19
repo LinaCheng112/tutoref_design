@@ -6,9 +6,11 @@
 
 依任務載入一個主要 skill：
 
-- 釐清需求：`skills/feature-refinement-mentor/SKILL.md`
+- 釐清或優化既有需求：`skills/feature-refinement-mentor/SKILL.md`。使用者只給 Fxx、功能名稱或規格路徑時，先查規格與 prototype；首輪就回報現況、主動分析 UIUX 問題並提出建議、原因與取捨，再一次列出需要使用者決策的問題。收到整批回答後收斂方案，不等待使用者先操作找問題。
 - 設計/修改 prototype：`skills/prototype-ui-designer/SKILL.md`
 - UX 驗證與交付：`skills/ux-validation-handoff/SKILL.md`
 - 對齊衝突規格：`skills/spec-reconciler/SKILL.md`
 
 預設用繁體中文與自然語言。只改當次範圍，保留 master prototype，未獲明確指示不得宣稱產品決策已確認。
+
+需求討論同時帶入相關 UIUX／行為原則，白話說明適用理由、限制與延伸問題，連結 `docs/ui/uiux-wiki.html#詞條ID`；AI 先讀 `skills/feature-refinement-mentor/references/uiux/index.md`，再只讀相關詞條 Markdown；不預載整份 HTML、JSON 或 PDF。要判斷畫面時才看對應示意／截圖。教學與內部邏輯放在對話、spec 或 wiki。新增／擴寫 prototype 說明、提示、警告或教學文字前，先提出確切措辭、位置與必要性，等使用者明確確認後再加入；已核准的文案範圍不用重複詢問。一般改 UI 授權不代表核准額外說明文字。

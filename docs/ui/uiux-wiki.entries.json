@@ -1,0 +1,3630 @@
+{
+  "title": "Tutoref UIUX 入門小百科",
+  "version": "v2",
+  "verified_at": "2026-12-19",
+  "scope": "學習參考；所有 Tutoref 例子是設計分析或文案提案，不是新的產品決議。新增原型說明文案須先確認。",
+  "sources": {
+    "nng-status": {
+      "title": "NN/g · Visibility of System Status",
+      "url": "https://www.nngroup.com/articles/visibility-system-status/",
+      "type": "易用性經驗法則"
+    },
+    "nng-model": {
+      "title": "NN/g · Mental Models",
+      "url": "https://www.nngroup.com/articles/mental-models/",
+      "type": "設計研究與實務整理"
+    },
+    "nng-real": {
+      "title": "NN/g · Match Between the System and the Real World",
+      "url": "https://www.nngroup.com/articles/match-system-real-world/",
+      "type": "易用性經驗法則"
+    },
+    "nng-control": {
+      "title": "NN/g · User Control and Freedom",
+      "url": "https://www.nngroup.com/articles/user-control-and-freedom/",
+      "type": "易用性經驗法則"
+    },
+    "nng-consistency": {
+      "title": "NN/g · Consistency and Standards",
+      "url": "https://www.nngroup.com/articles/consistency-and-standards/",
+      "type": "易用性經驗法則"
+    },
+    "nng-errors": {
+      "title": "NN/g · Preventing User Errors: Slips",
+      "url": "https://www.nngroup.com/articles/slips/",
+      "type": "易用性經驗法則"
+    },
+    "nng-recognition": {
+      "title": "NN/g · Recognition and Recall",
+      "url": "https://www.nngroup.com/articles/recognition-and-recall/",
+      "type": "認知觀點與設計實務"
+    },
+    "nng-minimal": {
+      "title": "NN/g · Aesthetic and Minimalist Design",
+      "url": "https://www.nngroup.com/articles/aesthetic-minimalist-design/",
+      "type": "易用性經驗法則"
+    },
+    "nng-recovery": {
+      "title": "NN/g · Error-Message Guidelines",
+      "url": "https://www.nngroup.com/articles/error-message-guidelines/",
+      "type": "設計指引"
+    },
+    "nng-disclosure": {
+      "title": "NN/g · Progressive Disclosure",
+      "url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "type": "設計方法"
+    },
+    "law-load": {
+      "title": "Laws of UX · Cognitive Load",
+      "url": "https://lawsofux.com/cognitive-load/",
+      "type": "認知概念整理"
+    },
+    "law-chunk": {
+      "title": "Laws of UX · Chunking",
+      "url": "https://lawsofux.com/chunking/",
+      "type": "認知概念整理"
+    },
+    "law-fitts": {
+      "title": "Laws of UX · Fitts’s Law",
+      "url": "https://lawsofux.com/fittss-law/",
+      "type": "人機互動模型整理"
+    },
+    "law-hick": {
+      "title": "Laws of UX · Hick’s Law",
+      "url": "https://lawsofux.com/hicks-law/",
+      "type": "選擇反應模型整理"
+    },
+    "law-proximity": {
+      "title": "Laws of UX · Law of Proximity",
+      "url": "https://lawsofux.com/law-of-proximity/",
+      "type": "知覺組織原則整理"
+    },
+    "law-region": {
+      "title": "Laws of UX · Law of Common Region",
+      "url": "https://lawsofux.com/law-of-common-region/",
+      "type": "知覺組織原則整理"
+    },
+    "law-jakob": {
+      "title": "Laws of UX · Jakob’s Law",
+      "url": "https://lawsofux.com/jakobs-law/",
+      "type": "設計經驗法則"
+    },
+    "law-aesthetic": {
+      "title": "Laws of UX · Aesthetic-Usability Effect",
+      "url": "https://lawsofux.com/aesthetic-usability-effect/",
+      "type": "知覺效應整理"
+    },
+    "law-memory": {
+      "title": "Laws of UX · Miller’s Law",
+      "url": "https://lawsofux.com/millers-law/",
+      "type": "工作記憶研究的設計整理"
+    },
+    "apple-layout": {
+      "title": "Apple HIG · Layout",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+      "type": "Apple 平台指引"
+    },
+    "apple-writing": {
+      "title": "Apple HIG · Writing",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/writing",
+      "type": "Apple 平台指引"
+    },
+    "apple-access": {
+      "title": "Apple HIG · Accessibility",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "type": "Apple 平台指引"
+    },
+    "apple-color": {
+      "title": "Apple HIG · Color",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+      "type": "Apple 平台指引"
+    },
+    "paper-status": {
+      "title": "Samuelson & Zeckhauser（1988）· Status Quo Bias in Decision Making",
+      "url": "https://rzeckhauser.scholars.harvard.edu/publications/status-quo-bias-decision-making",
+      "type": "研究論文／作者網站"
+    },
+    "paper-frame": {
+      "title": "Tversky & Kahneman（1981）· 決策框架研究原文",
+      "url": "https://worthylab.org/wp-content/uploads/2020/12/tverskykahneman_1981_science_framing.pdf",
+      "type": "研究論文／研究實驗室收錄原文"
+    },
+    "apple-principles": {
+      "title": "Apple HIG · Design principles",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/design-principles",
+      "type": "Apple 平台設計原則，依情境轉用"
+    },
+    "figma-principles": {
+      "title": "Figma · UI design best practices",
+      "url": "https://www.figma.com/resource-library/ui-design-principles/",
+      "type": "Figma 官方設計實務整理"
+    },
+    "pdf-michael": {
+      "title": "Michael Filipiuk · UI Design Principles",
+      "url": null,
+      "type": "使用者提供的設計電子書；不重分發原檔或圖表",
+      "filename": "UI Design Principles - Michael Filipiuk.pdf",
+      "sha256": "66ce0f519973e84771d541760bab70d5fbb9c6dc599e3bc4f77af82e715f84f6",
+      "pages": 323,
+      "reviewed_pages": [
+        2,
+        3,
+        30,
+        33,
+        34,
+        40,
+        50,
+        68,
+        77,
+        95,
+        125,
+        127,
+        134,
+        143,
+        159,
+        165,
+        225,
+        231,
+        235
+      ],
+      "note": "頁碼為 PDF 實際頁次；例如 PDF 143 對應印刷頁 139。選讀相關章節，不宣稱全書逐頁視覺審閱。"
+    }
+  },
+  "entries": [
+    {
+      "id": "minimalist-design",
+      "title": "必要資訊與極簡設計",
+      "english": "Aesthetic and Minimalist Design",
+      "category": "資訊與視覺",
+      "kind": "經驗法則",
+      "brief": "留下支援當下任務的資訊，讓重要內容不必和次要說明爭注意力。",
+      "analogy": "路口需要方向與警示，不需要同時展示道路工程會議紀錄。",
+      "when": "畫面堆了規則、提示和解釋，使用者仍找不到主要操作時。",
+      "example": "F01 可以讓目標期別與不可逆後果清楚可見；「為何角色分開、如何複製資料」的設計討論留在 spec。先調整排列，不自動多加一段說明。",
+      "caution": "不是字越少越好。會影響當下決定的後果不能省略；新增必要說明仍先提案、等使用者確認。",
+      "question": "拿掉這一句，使用者會做錯哪個決定？如果說不出，能否留在文件？",
+      "keywords": [
+        "極簡",
+        "必要資訊",
+        "資訊噪音",
+        "介面雜亂",
+        "說明太多",
+        "畫面雜亂",
+        "很多文字"
+      ],
+      "sources": [
+        "nng-minimal",
+        "pdf-michael"
+      ],
+      "related": [
+        "progressive-disclosure",
+        "ux-writing",
+        "visual-hierarchy"
+      ],
+      "comparison": {
+        "scene": "電商購物車",
+        "goal": "確認商品後結帳",
+        "focus": "保留任務資訊，移走無關背景",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "你的購物車",
+              "style": "heading"
+            },
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "notice",
+              "text": "我們以訂單、庫存與物流資料表共同處理購物流程。會員有三種分級，折扣計算方式與儲存期限如下。",
+              "tone": "neutral"
+            },
+            {
+              "type": "text",
+              "text": "訂閱電子報，閱讀更多品牌故事",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "前往結帳",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "商品與結帳動作被內部流程及行銷說明打斷。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "你的購物車",
+              "style": "heading"
+            },
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "text",
+              "text": "含運費的金額將在下一步確認",
+              "style": "muted"
+            },
+            {
+              "type": "button",
+              "text": "前往結帳",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "移走不影響這一步判斷的解說。",
+          "保留商品、價格與費用時點，沒有隱藏必要後果。"
+        ],
+        "boundary": "不是字越少越好。會影響當下決定的後果不能省略；新增必要說明仍先提案、等使用者確認。"
+      },
+      "source_locations": {
+        "pdf-michael": [
+          225,
+          231
+        ]
+      }
+    },
+    {
+      "id": "progressive-disclosure",
+      "title": "漸進揭露",
+      "english": "Progressive Disclosure",
+      "category": "資訊與視覺",
+      "kind": "設計方法",
+      "brief": "先提供主要任務需要的內容，進階或低頻細節在需要時再取得。",
+      "analogy": "工具箱先打開常用的一層，而不是把所有零件倒在桌上。",
+      "when": "主要流程與少數人才會用到的設定混在一起時。",
+      "example": "F01 開期畫面保留目標期別與即時影響；團隊對「初驗、總驗版本」的完整規格放文件，需要才查。是否做展開區也先判斷有沒有實際需要。",
+      "caution": "不能把不可復原、費用或重大限制藏進收合區。把贅文摺起來，也不代表贅文變必要。",
+      "question": "哪些資訊每次都需要？哪些只在特殊情境需要？分類依據是什麼？",
+      "keywords": [
+        "漸進揭露",
+        "收合",
+        "進階設定"
+      ],
+      "sources": [
+        "nng-disclosure",
+        "figma-principles"
+      ],
+      "related": [
+        "minimalist-design",
+        "cognitive-load"
+      ],
+      "comparison": {
+        "scene": "發票設定",
+        "goal": "先選方式，需要才填公司資料",
+        "focus": "依選擇顯示相關欄位",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "發票資訊",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "個人電子發票",
+              "value": "已選擇",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "手機載具",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "公司抬頭",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "統一編號",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "捐贈碼",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "button",
+              "text": "繼續",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "個人買家也必須判斷公司與捐贈欄位。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "發票資訊",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "發票方式",
+              "value": "個人電子發票 ▾",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "手機載具（選填）",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "text",
+              "text": "需要公司發票？可切換上方方式。",
+              "style": "muted"
+            },
+            {
+              "type": "button",
+              "text": "繼續",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "先選方式，再提供該方式所需內容。",
+          "保留清楚的切換入口。"
+        ],
+        "boundary": "不能把不可復原、費用或重大限制藏進收合區。把贅文摺起來，也不代表贅文變必要。"
+      }
+    },
+    {
+      "id": "cognitive-load",
+      "title": "認知負荷",
+      "english": "Cognitive Load",
+      "category": "理解與決策",
+      "kind": "認知概念",
+      "brief": "理解、記住和操作介面都要花心力；設計可以減少不必要的心力消耗。",
+      "analogy": "一邊記住口頭指令、一邊找東西，通常比照著清楚排列的物品完成任務更費力。",
+      "when": "使用者需要跨畫面記資訊、比較太多規則，或解讀很多相似名稱時。",
+      "example": "F01 的四個截止時間可先分初驗與總驗，再談是否需要提示；不把全部規則變成四段欄位說明。",
+      "caution": "不是讓使用者完全不用思考，也不是所有內容都刪掉。把必要判斷藏起來，可能增加之後的負擔。",
+      "question": "完成這一步，使用者同時必須記住哪幾件事？哪些可以由介面承接？",
+      "keywords": [
+        "認知負荷",
+        "心智負擔",
+        "cognitive load",
+        "資訊太多",
+        "太複雜"
+      ],
+      "sources": [
+        "law-load"
+      ],
+      "related": [
+        "chunking",
+        "recognition-over-recall"
+      ],
+      "comparison": {
+        "scene": "訂購表單",
+        "goal": "填寫收件與付款資料",
+        "focus": "減少兩種工作間的切換",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "完成訂購",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "姓名",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "卡號",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "郵遞區號",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "到期日",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "地址",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "電話",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            }
+          ],
+          "issue": "欄位交錯，需要不斷切換聯絡資料與付款資料。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "完成訂購",
+              "style": "heading"
+            },
+            {
+              "type": "group",
+              "title": "收件資訊",
+              "children": [
+                {
+                  "type": "field",
+                  "label": "姓名",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "電話",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "地址",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "郵遞區號",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "title": "付款資訊",
+              "children": [
+                {
+                  "type": "field",
+                  "label": "卡號",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "到期日",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "依工作內容分組排序。",
+          "主要是整理結構，不是加字教人記住順序。"
+        ],
+        "boundary": "不是讓使用者完全不用思考，也不是所有內容都刪掉。把必要判斷藏起來，可能增加之後的負擔。"
+      }
+    },
+    {
+      "id": "mental-models",
+      "title": "心智模型",
+      "english": "Mental Models",
+      "category": "理解與決策",
+      "kind": "認知與設計概念",
+      "brief": "使用者對系統如何運作的理解，會影響他預期按下去會發生什麼。",
+      "analogy": "同一個「歸檔」，有人以為是不再編輯，有人以為是搬到找得到的資料櫃。",
+      "when": "團隊說法與使用者預期不一致，或同一個詞有多種理解時。",
+      "example": "F01 說「舊期唯讀」可能讓人以為仍能打開舊頁。若目前不提供回看，就要先在討論中分清保存、唯讀與可見性，必要文案再提案。",
+      "caution": "設計者的理解不是使用者的理解。不能只靠一個比喻就認定所有人都會懂。",
+      "question": "使用者看到這個名稱，最可能預期什麼？系統真的會做到嗎？",
+      "keywords": [
+        "心智模型",
+        "使用者預期",
+        "mental model"
+      ],
+      "sources": [
+        "nng-model"
+      ],
+      "related": [
+        "match-real-world",
+        "consistency"
+      ],
+      "comparison": {
+        "scene": "訂單查詢",
+        "goal": "知道包裹在哪裡",
+        "focus": "符合買家的預期",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單 #A2048",
+              "style": "heading"
+            },
+            {
+              "type": "notice",
+              "text": "FULFILLMENT_LOCKED",
+              "tone": "neutral"
+            },
+            {
+              "type": "text",
+              "text": "配送批次已寫入",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "檢視實體",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "想查包裹，看到的卻是內部模型名稱。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單 #A2048",
+              "style": "heading"
+            },
+            {
+              "type": "notice",
+              "text": "包裹已出貨",
+              "tone": "neutral"
+            },
+            {
+              "type": "text",
+              "text": "預計 12/22 送達",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "追蹤包裹",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "用真實且熟悉的配送狀態。",
+          "操作名稱對上找包裹的目標。"
+        ],
+        "boundary": "前提是資料真的代表出貨；不能只為了措辭而改變事實。"
+      }
+    },
+    {
+      "id": "match-real-world",
+      "title": "使用者語言與真實任務",
+      "english": "Match with the Real World",
+      "category": "流程與回饋",
+      "kind": "經驗法則",
+      "brief": "用使用者工作中的名稱與順序表達功能，避免把內部結構變成操作負擔。",
+      "analogy": "餐廳讓你按菜名點餐，不要求你知道廚房內部的備料代碼。",
+      "when": "畫面出現資料庫、版本同步或權限代號，而使用者只想完成工作時。",
+      "example": "F01 可以討論「開始新的一期」是否符合學期交接的說法；不把 active cycle、資料快照等實作術語放進產品提示。",
+      "caution": "熟悉詞彙仍可能有歧義；有業務差異時先釐清，而不是換成聽起來親切但不精確的字。",
+      "question": "這個詞是使用者平常會說的，還是我們實作時才會說的？",
+      "keywords": [
+        "使用者語言",
+        "術語",
+        "工作流程"
+      ],
+      "sources": [
+        "nng-real"
+      ],
+      "related": [
+        "mental-models",
+        "ux-writing"
+      ],
+      "comparison": {
+        "scene": "會員網站導航",
+        "goal": "找到購買紀錄",
+        "focus": "用買家工作中的名稱",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "個人中心",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "交易實體",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "履約工作單",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "優惠配置",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "結算管線",
+              "style": "body"
+            }
+          ],
+          "issue": "要先學專案術語才能找功能。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "個人中心",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "我的訂單",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "配送進度",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "優惠券",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "付款方式",
+              "style": "body"
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "改用使用者熟悉的工作名稱。",
+          "有真實業務差異時仍需保留。"
+        ],
+        "boundary": "熟悉詞彙仍可能有歧義；有業務差異時先釐清，而不是換成聽起來親切但不精確的字。"
+      }
+    },
+    {
+      "id": "recognition-over-recall",
+      "title": "辨識優於回想",
+      "english": "Recognition Rather than Recall",
+      "category": "理解與決策",
+      "kind": "認知導向經驗法則",
+      "brief": "把做決定需要的線索放在使用當下，減少從記憶中找答案的負擔。",
+      "analogy": "看到站名再選方向，通常比先背完整路線再搭車更容易。",
+      "when": "確認操作時，要回想上一頁的期別、姓名或選取範圍時。",
+      "example": "F01 在確認前顯示「24 夏 → 25 冬」，讓操作者直接辨識切換對象。這比只寫「確定建立？」更能支援判斷。",
+      "caution": "不是把所有資訊永久顯示。線索應與目前任務有關，否則會變成新的掃讀負擔。",
+      "question": "使用者要靠記憶才能回答的問題，介面能否直接提供答案？",
+      "keywords": [
+        "辨識",
+        "回想",
+        "記憶負擔",
+        "欄位標籤",
+        "placeholder"
+      ],
+      "sources": [
+        "nng-recognition",
+        "pdf-michael"
+      ],
+      "related": [
+        "working-memory",
+        "system-status"
+      ],
+      "comparison": {
+        "scene": "付款表單",
+        "goal": "核對已輸入的資料",
+        "focus": "輸入後仍能看見名稱",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "付款資料",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "",
+              "value": "4242 4242 4242 4242",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "field",
+                  "label": "",
+                  "value": "12/28",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "",
+                  "value": "123",
+                  "placeholder": "",
+                  "error": ""
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "確認付款",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "placeholder 消失後，只能回想每個值的意義。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "付款資料",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "卡號",
+              "value": "4242 4242 4242 4242",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "field",
+                  "label": "有效期限",
+                  "value": "12/28",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "安全碼",
+                  "value": "123",
+                  "placeholder": "",
+                  "error": ""
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "確認付款",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "使用持續可見的標籤。",
+          "相鄰值各有名稱，核對不必猜。"
+        ],
+        "boundary": "不是把所有資訊永久顯示。線索應與目前任務有關，否則會變成新的掃讀負擔。"
+      },
+      "source_locations": {
+        "pdf-michael": [
+          143
+        ]
+      }
+    },
+    {
+      "id": "system-status",
+      "title": "系統狀態可見性",
+      "english": "Visibility of System Status",
+      "category": "流程與回饋",
+      "kind": "經驗法則",
+      "brief": "讓使用者知道操作有沒有被接收，以及目前處於哪個有意義的狀態。",
+      "analogy": "電梯按鈕亮起，能讓人知道不必一直重按。",
+      "when": "使用者不知道有沒有儲存、是否完成，或為什麼不能繼續時。",
+      "example": "F01 要區分「輸入日期」與「日期已儲存」。候選短文案「尚未儲存」只在真有未保存變更時出現，新增前先確認位置與措辭。",
+      "caution": "不用揭露所有背景處理與內部變數。狀態要能幫使用者決定下一步，不是系統日誌。",
+      "question": "看完這個回饋，使用者能知道要等待、重試，還是繼續嗎？",
+      "keywords": [
+        "狀態",
+        "回饋",
+        "未儲存",
+        "系統狀態可見性",
+        "不知道下一步",
+        "儲存成功"
+      ],
+      "sources": [
+        "nng-status",
+        "pdf-michael"
+      ],
+      "related": [
+        "error-recovery",
+        "minimalist-design"
+      ],
+      "comparison": {
+        "scene": "加入購物車",
+        "goal": "知道操作是否成功",
+        "focus": "顯示已完成的結果",
+        "bad": {
+          "nodes": [
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "button",
+              "text": "加入購物車",
+              "level": "primary",
+              "small": false
+            },
+            {
+              "type": "text",
+              "text": "購物車 0 件",
+              "style": "muted"
+            }
+          ],
+          "issue": "成功後仍像沒操作，容易重複點按。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "button",
+              "text": "已加入購物車 ✓",
+              "level": "secondary",
+              "small": false
+            },
+            {
+              "type": "text",
+              "text": "購物車 1 件",
+              "style": "muted"
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "讓按鈕狀態與件數反映結果。",
+          "短回饋即可，不說明後端請求。"
+        ],
+        "boundary": "此圖是完成後狀態；載入與失敗仍需另行設計。"
+      },
+      "source_locations": {
+        "pdf-michael": [
+          159
+        ]
+      }
+    },
+    {
+      "id": "error-prevention",
+      "title": "錯誤預防",
+      "english": "Error Prevention",
+      "category": "流程與回饋",
+      "kind": "經驗法則",
+      "brief": "先減少容易出錯的條件，再處理真的發生的錯誤。",
+      "analogy": "先讓危險操作與一般操作有明確區別，比誤按後再解釋更有幫助。",
+      "when": "操作可能影響多人、覆蓋資料，或難以復原時。",
+      "example": "F01 已確認自動下一期，這減少手動選期的錯誤；確認時仍需讓目標與後果清楚。固定確認句不能代替理解後果。",
+      "caution": "加越多確認視窗不一定越安全；重複提示可能使人不再閱讀。先說清要防的是誤按還是誤解。",
+      "question": "我們想防哪一種錯誤？這項防護真的會阻止它嗎？",
+      "keywords": [
+        "錯誤預防",
+        "誤按",
+        "不可逆",
+        "slips"
+      ],
+      "sources": [
+        "nng-errors"
+      ],
+      "related": [
+        "user-control",
+        "recognition-over-recall"
+      ],
+      "comparison": {
+        "scene": "刪除地址",
+        "goal": "避免刪錯收件地址",
+        "focus": "對準目標與後果",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "地址管理",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "住家 · 台北市松山區",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "公司 · 新北市板橋區",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "刪除",
+              "level": "danger",
+              "small": false
+            }
+          ],
+          "issue": "泛稱刪除，無法確認刪的是哪個地址。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "刪除「公司」地址？",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "新北市板橋區",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "下次結帳需重新輸入。",
+              "style": "body"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "保留地址",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "刪除此地址",
+                  "level": "danger",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "明示目標。",
+          "保留取消，不再疊一層重複確認。"
+        ],
+        "boundary": "低風險且可復原的情境，可能更適合 Undo，不必每次彈窗。"
+      }
+    },
+    {
+      "id": "user-control",
+      "title": "使用者控制與退出",
+      "english": "User Control and Freedom",
+      "category": "流程與回饋",
+      "kind": "經驗法則",
+      "brief": "讓人能退出不想繼續的操作；能否復原與退出後果也要明確。",
+      "analogy": "進入一間房間後，應知道出口在哪，而不是走完所有程序才能離開。",
+      "when": "有彈窗、編輯中表單、批次操作或不可逆行為時。",
+      "example": "F01 在真正建立前可取消，取消不改資料；建立後不能自行復原是已確認規則，不能為了符合原則就擅自加入復原功能。",
+      "caution": "原則不是所有產品都必須有 Undo。做不到復原時，應評估防錯與後果說明，文案仍須先確認。",
+      "question": "在每個階段，使用者還能退出嗎？退出與取消是否真的沒有副作用？",
+      "keywords": [
+        "控制感",
+        "取消",
+        "退出",
+        "復原"
+      ],
+      "sources": [
+        "nng-control"
+      ],
+      "related": [
+        "error-prevention",
+        "error-recovery"
+      ],
+      "comparison": {
+        "scene": "修改配送地址",
+        "goal": "中途退出不想做的編輯",
+        "focus": "退出與保存可區分",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "修改地址",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "地址",
+              "value": "新北市板橋區",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "button",
+              "text": "儲存並繼續",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "改變心意時，不知道關頁會否自動存。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "修改地址",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "地址",
+              "value": "新北市板橋區",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "取消",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "儲存地址",
+                  "level": "primary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "提供明確退出。",
+          "本例假設取消不保存，實際產品仍需定義。"
+        ],
+        "boundary": "原則不是所有產品都必須有 Undo。做不到復原時，應評估防錯與後果說明，文案仍須先確認。"
+      }
+    },
+    {
+      "id": "consistency",
+      "title": "一致性與慣例",
+      "english": "Consistency and Standards",
+      "category": "流程與回饋",
+      "kind": "經驗法則",
+      "brief": "相同的概念、狀態與操作，用一致的名稱及方式呈現，減少重新學習。",
+      "analogy": "同一棟樓的指示牌若使用同樣規則，就不必每層重新猜一次。",
+      "when": "同樣的按鈕有不同意思，或不同頁面對同一個狀態用不同名稱時。",
+      "example": "F01 的「儲存」和「建立並切換」應有不同含義；同樣的送件、驗收名稱則與其他頁面保持一致。",
+      "caution": "不是所有操作外觀都相同。不可逆操作與日常儲存需要適當區別。",
+      "question": "同一個詞是否真的代表同一件事？不同後果是否被同一個按鈕名稱掩蓋？",
+      "keywords": [
+        "一致性",
+        "慣例",
+        "命名"
+      ],
+      "sources": [
+        "nng-consistency",
+        "figma-principles"
+      ],
+      "related": [
+        "jakobs-law",
+        "color-semantics"
+      ],
+      "comparison": {
+        "scene": "訂單管理清單",
+        "goal": "對多筆訂單做同一操作",
+        "focus": "同語意維持同名稱與樣式",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單管理",
+              "style": "heading"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2048",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "打開",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2049",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "詳情",
+                  "level": "primary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2050",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "GO",
+                  "level": "danger",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "issue": "同一動作忽然改名與改成警示色。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單管理",
+              "style": "heading"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2048",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "查看訂單",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2049",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "查看訂單",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2050",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "查看訂單",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "減少對行為差異的猜測。",
+          "危險操作仍應與一般檢視區分。"
+        ],
+        "boundary": "不是所有操作外觀都相同。不可逆操作與日常儲存需要適當區別。"
+      }
+    },
+    {
+      "id": "error-recovery",
+      "title": "錯誤回饋與恢復",
+      "english": "Error Recovery",
+      "category": "流程與回饋",
+      "kind": "設計指引",
+      "brief": "讓人知道出了什麼問題、影響什麼，以及現在能做什麼。",
+      "analogy": "「路不通」只描述問題；若再給能走的方向，才有助於繼續。",
+      "when": "儲存失敗、欄位錯誤、權限改變，或期別已切換時。",
+      "example": "F01 舊頁面送出失敗，需分清已存草稿與本次未存內容。候選提示只保留這個差別與可行下一步，不補一段後端運作解說。",
+      "caution": "不保證重整後還有未存內容，也不為了提供「下一步」發明未確認的搬移或補救權限。",
+      "question": "看完訊息，使用者知道資料有沒有寫入，以及哪個動作真的可做嗎？",
+      "keywords": [
+        "錯誤訊息",
+        "恢復",
+        "儲存失敗"
+      ],
+      "sources": [
+        "nng-recovery"
+      ],
+      "related": [
+        "system-status",
+        "ux-writing"
+      ],
+      "comparison": {
+        "scene": "付款失敗",
+        "goal": "找到問題並修正",
+        "focus": "錯誤直接對應可修改的欄位",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "付款失敗",
+              "style": "heading"
+            },
+            {
+              "type": "notice",
+              "text": "Error E-1042",
+              "tone": "error"
+            },
+            {
+              "type": "button",
+              "text": "重試",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "只給代碼，不知道要改哪裡或是否扣款。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "付款未完成",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "有效期限",
+              "value": "11/24",
+              "placeholder": "",
+              "error": "卡片已過期，請更新期限或換卡。"
+            },
+            {
+              "type": "text",
+              "text": "本次尚未扣款。",
+              "style": "muted"
+            },
+            {
+              "type": "button",
+              "text": "重新付款",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "指出具體問題與可行下一步。",
+          "只寫系統能確定的後果。"
+        ],
+        "boundary": "本例可確認未扣款；未知時必須寫待確認，不能照抄。"
+      }
+    },
+    {
+      "id": "visual-hierarchy",
+      "title": "視覺層級",
+      "english": "Visual Hierarchy",
+      "category": "資訊與視覺",
+      "kind": "視覺設計指引",
+      "brief": "用位置、大小、字重、留白與對齊，安排資訊被注意與理解的順序。",
+      "analogy": "一份清楚的公告先讓你看到主題，再找到與你有關的細節。",
+      "when": "畫面所有內容都一樣醒目，或主要動作被次要資訊淹沒時。",
+      "example": "F01 應先看見要切到哪一期，再理解影響，最後才確認。可以先改排序、留白和字重，不一定要增加說明文字。",
+      "caution": "不是每個區塊都放大或塗色。若處處醒目，就失去層級；Apple 平台樣式也不能原封不動套到網頁。",
+      "question": "使用者第一眼應看到什麼？現在真的會先看到它嗎？",
+      "keywords": [
+        "視覺層級",
+        "留白",
+        "對齊",
+        "掃讀"
+      ],
+      "sources": [
+        "apple-layout",
+        "pdf-michael",
+        "figma-principles"
+      ],
+      "related": [
+        "proximity",
+        "minimalist-design"
+      ],
+      "comparison": {
+        "scene": "出貨工作台",
+        "goal": "先找到阻擋出貨的問題",
+        "focus": "同內容，調整注意順序",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "今日出貨",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "12 筆訂單",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "2 筆地址待確認",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "處理地址問題",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "每個內容同樣醒目，關鍵問題淹沒在總數中。",
+          "class": "equal-priority"
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "今日出貨",
+              "style": "heading"
+            },
+            {
+              "type": "notice",
+              "text": "2 筆地址待確認",
+              "tone": "warning"
+            },
+            {
+              "type": "button",
+              "text": "處理地址問題",
+              "level": "primary",
+              "small": false
+            },
+            {
+              "type": "text",
+              "text": "12 筆訂單",
+              "style": "muted"
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "依任務重要性排序。",
+          "用字重和視覺強度分出層級。"
+        ],
+        "boundary": "不是每個區塊都放大或塗色。若處處醒目，就失去層級；Apple 平台樣式也不能原封不動套到網頁。"
+      },
+      "source_locations": {
+        "pdf-michael": [
+          30,
+          77
+        ]
+      }
+    },
+    {
+      "id": "proximity",
+      "title": "接近原則",
+      "english": "Law of Proximity",
+      "category": "資訊與視覺",
+      "kind": "知覺組織原則",
+      "brief": "距離較近的元素，容易被理解為同一組或彼此相關。",
+      "analogy": "桌上兩疊分開放的文件，不用加框也可能被認為是兩組。",
+      "when": "標籤離欄位太遠，或不同輪次的資料看起來混成一組時。",
+      "example": "F01 讓初驗的兩個日期靠近，與總驗留出間隔；先靠合理距離表達關係，再考慮是否需要額外邊框。",
+      "caution": "間距只是線索，不會自動讓錯誤分類變合理。窄畫面換行後也要保持標籤與欄位的關聯。",
+      "question": "如果拿掉邊框與顏色，靠位置還看得出哪些資料是一組嗎？",
+      "keywords": [
+        "接近原則",
+        "格式塔",
+        "Gestalt",
+        "間距"
+      ],
+      "sources": [
+        "law-proximity",
+        "pdf-michael",
+        "figma-principles"
+      ],
+      "related": [
+        "common-region",
+        "visual-hierarchy"
+      ],
+      "comparison": {
+        "scene": "聯絡人表單",
+        "goal": "填對姓名與電話",
+        "focus": "標籤靠近自己的值",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "收件資訊",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "姓名",
+              "style": "label"
+            },
+            {
+              "type": "gap",
+              "size": "large"
+            },
+            {
+              "type": "field",
+              "label": "",
+              "value": "林小雨",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "text",
+              "text": "電話",
+              "style": "label"
+            },
+            {
+              "type": "gap",
+              "size": "large"
+            },
+            {
+              "type": "field",
+              "label": "",
+              "value": "0912 345 678",
+              "placeholder": "",
+              "error": ""
+            }
+          ],
+          "issue": "標籤離自己的欄位太遠，關係變得不明。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "收件資訊",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "姓名",
+              "value": "林小雨",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "gap",
+              "size": "small"
+            },
+            {
+              "type": "field",
+              "label": "電話",
+              "value": "0912 345 678",
+              "placeholder": "",
+              "error": ""
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "組內靠近。",
+          "組與組的距離大於組內。"
+        ],
+        "boundary": "間距只是線索，不會自動讓錯誤分類變合理。窄畫面換行後也要保持標籤與欄位的關聯。"
+      },
+      "source_locations": {
+        "pdf-michael": [
+          33
+        ]
+      }
+    },
+    {
+      "id": "common-region",
+      "title": "共同區域原則",
+      "english": "Law of Common Region",
+      "category": "資訊與視覺",
+      "kind": "知覺組織原則",
+      "brief": "位在同一個可辨識區域內的元素，容易被視為相關。",
+      "analogy": "把一組物品放進同一個托盤，關係就比散在桌上更清楚。",
+      "when": "需要明確區分兩組相似欄位或一組操作範圍時。",
+      "example": "F01 可用兩個簡單區域分初驗與總驗，讓四個相似日期有清楚歸屬；這是一種視覺提案，不改日期規則。",
+      "caution": "不是每個小元素都需要卡片。過多框線會增加噪音，亦可能讓相關內容反而被切碎。",
+      "question": "這個框是在表達有用的關係，還是只是裝飾？",
+      "keywords": [
+        "共同區域",
+        "區塊",
+        "卡片",
+        "邊界"
+      ],
+      "sources": [
+        "law-region",
+        "pdf-michael"
+      ],
+      "related": [
+        "proximity",
+        "chunking"
+      ],
+      "comparison": {
+        "scene": "配送方案",
+        "goal": "看清方案內容",
+        "focus": "區域邊界表達歸屬",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "配送方案",
+              "style": "heading"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "一般配送",
+                  "style": "label"
+                },
+                {
+                  "type": "text",
+                  "text": "快速配送",
+                  "style": "label"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "NT$ 60",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 120",
+                  "style": "body"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "3–5 天",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "1–2 天",
+                  "style": "body"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "選擇",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "選擇",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "issue": "價格、時間與按鈕對應不夠明確。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "配送方案",
+              "style": "heading"
+            },
+            {
+              "type": "group",
+              "title": "一般配送",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "NT$ 60",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "3–5 天",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "選擇一般配送",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "title": "快速配送",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "NT$ 120",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "1–2 天",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "選擇快速配送",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "每組包住完整方案。",
+          "不為每個小元素都畫框。"
+        ],
+        "boundary": "不是每個小元素都需要卡片。過多框線會增加噪音，亦可能讓相關內容反而被切碎。"
+      },
+      "source_locations": {
+        "pdf-michael": [
+          34
+        ]
+      }
+    },
+    {
+      "id": "chunking",
+      "title": "資訊分組",
+      "english": "Chunking",
+      "category": "理解與決策",
+      "kind": "認知策略",
+      "brief": "把零散資訊整理成有意義的組塊，讓人可以按關係理解。",
+      "analogy": "整理行李時按衣物、盥洗用品分類，比隨機分成一樣大小的小堆更有用。",
+      "when": "清單很長、概念重複，或一口氣要比較許多欄位時。",
+      "example": "F01 依「初驗／總驗」分日期，通常比任意把前兩個與後兩個放一組更有意義；分組要對上業務心智模型。",
+      "caution": "分組不是切成更多頁，也不是固定每組幾項。先確認群組名稱是否真的能幫助預測內容。",
+      "question": "這個分類反映使用者的工作，還是只是反映我們資料表的欄位？",
+      "keywords": [
+        "分組",
+        "組塊",
+        "chunking"
+      ],
+      "sources": [
+        "law-chunk",
+        "pdf-michael"
+      ],
+      "related": [
+        "cognitive-load",
+        "mental-models"
+      ],
+      "comparison": {
+        "scene": "建立購物帳號",
+        "goal": "按意義提供資料",
+        "focus": "分類反映任務",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "建立帳號",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "姓名",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "密碼",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "電話",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "確認密碼",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "Email",
+              "value": "",
+              "placeholder": "",
+              "error": ""
+            }
+          ],
+          "issue": "填寫順序在不同工作間反覆跳動。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "建立帳號",
+              "style": "heading"
+            },
+            {
+              "type": "group",
+              "title": "聯絡方式",
+              "children": [
+                {
+                  "type": "field",
+                  "label": "姓名",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "電話",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "Email",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "title": "登入資料",
+              "children": [
+                {
+                  "type": "field",
+                  "label": "密碼",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                },
+                {
+                  "type": "field",
+                  "label": "確認密碼",
+                  "value": "",
+                  "placeholder": "",
+                  "error": ""
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "形成有意義的組塊。",
+          "不一定要切成更多頁。"
+        ],
+        "boundary": "分組不是切成更多頁，也不是固定每組幾項。先確認群組名稱是否真的能幫助預測內容。"
+      },
+      "source_locations": {
+        "pdf-michael": [
+          165
+        ]
+      }
+    },
+    {
+      "id": "fitts-law",
+      "title": "費茲定律",
+      "english": "Fitts’s Law",
+      "category": "理解與決策",
+      "kind": "人機互動模型",
+      "brief": "指向操作的難度，和目標尺寸及移動距離有關，可用來思考點按安排。",
+      "analogy": "點到一個很小又很遠的開關，通常比點附近的大開關費力。",
+      "when": "重要操作太小、相鄰按鈕容易誤觸，或手機上很難點到時。",
+      "example": "F01 確認與取消要容易點到、彼此可辨識；不能只把高風險按鈕做得特別大，卻忽略取消與防誤觸。",
+      "caution": "不等於所有按鈕越大越好，也不能從這個模型直接推導一個適用所有裝置的像素門檻。",
+      "question": "使用者可能用手指、滑鼠還是鍵盤？最容易誤按的位置在哪？",
+      "keywords": [
+        "費茲",
+        "Fitts",
+        "點擊目標",
+        "觸控"
+      ],
+      "sources": [
+        "law-fitts"
+      ],
+      "related": [
+        "accessibility",
+        "error-prevention"
+      ],
+      "comparison": {
+        "scene": "手機購物車",
+        "goal": "調整數量",
+        "focus": "點按範圍與間隔",
+        "bad": {
+          "nodes": [
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "−",
+                  "level": "secondary",
+                  "small": true
+                },
+                {
+                  "type": "text",
+                  "text": "1",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "＋",
+                  "level": "secondary",
+                  "small": true
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "前往結帳",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "數量按鈕很小又相鄰，手指容易誤觸。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "−",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "text",
+                  "text": "1",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "＋",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "前往結帳",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "同動作增加操作範圍。",
+          "保留合理間隔。"
+        ],
+        "boundary": "本例尺寸只是示意，不是跨平台硬性標準。"
+      }
+    },
+    {
+      "id": "hicks-law",
+      "title": "希克定律",
+      "english": "Hick’s Law",
+      "category": "理解與決策",
+      "kind": "選擇反應模型",
+      "brief": "在特定選擇反應情境中，選項數量與複雜度會影響決定所需時間。",
+      "analogy": "面對一排沒有分類的相似開關，通常需要更久才知道該按哪個。",
+      "when": "同時呈現許多相似、缺乏分類或優先順序的選項時。",
+      "example": "F01 已自動推下一期，就不必再放年、季節與多種建立方式供人選。這能減少一類選擇，但仍要讓人看見系統選了什麼。",
+      "caution": "不是所有選項越少越好。搜尋熟悉內容、專家工作及分類方式都可能改變情況，不能直接拿公式預測某個產品的完成時間。",
+      "question": "能否先用合理分類或預設減少比較，而不是刪除真正需要的選項？",
+      "keywords": [
+        "希克",
+        "Hick",
+        "選擇負擔",
+        "選項"
+      ],
+      "sources": [
+        "law-hick"
+      ],
+      "related": [
+        "progressive-disclosure",
+        "recognition-over-recall"
+      ],
+      "comparison": {
+        "scene": "商品篩選",
+        "goal": "找到想要的包款",
+        "focus": "整理維度，不刪除需要的選項",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "篩選商品",
+              "style": "heading"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "小包",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "黑",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "上班",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "大包",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "灰",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "旅行",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "中包",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "藍",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "休閒",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "issue": "不同決策維度混成一團。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "篩選商品",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "容量",
+              "value": "全部容量 ▾",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "顏色",
+              "value": "全部顏色 ▾",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "field",
+              "label": "用途",
+              "value": "全部用途 ▾",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "button",
+              "text": "套用篩選",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "依容量／顏色／用途整理。",
+          "保留選項，只改取得方式。"
+        ],
+        "boundary": "少量常用選項可能直接顯示更快，不能只憑數量判斷。"
+      }
+    },
+    {
+      "id": "jakobs-law",
+      "title": "熟悉介面與雅各布定律",
+      "english": "Jakob’s Law",
+      "category": "理解與決策",
+      "kind": "設計經驗法則",
+      "brief": "人會把其他產品形成的期待帶進新介面；熟悉的慣例可以降低學習成本。",
+      "analogy": "新書的目錄若沿用常見結構，你不必先學一套新的找頁方式。",
+      "when": "團隊想改造常見控制項、命名或操作位置時。",
+      "example": "F01 的低頻設定保留設定頁入口可以是合理選擇；若要改入口，應有找不到功能的證據，而不只是想做得特別。",
+      "caution": "不是照抄競品。使用者、平台及任務不同時，別人的慣例未必適用。",
+      "question": "這個新做法帶來的好處，是否足以抵過重新學習的成本？",
+      "keywords": [
+        "Jakob",
+        "雅各布",
+        "熟悉性",
+        "慣例"
+      ],
+      "sources": [
+        "law-jakob"
+      ],
+      "related": [
+        "consistency",
+        "mental-models"
+      ],
+      "comparison": {
+        "scene": "商店導航",
+        "goal": "找到購物車",
+        "focus": "熟悉的名稱",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "NORTH SHOP",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "探索精彩旅程",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "星際收納站 ✦",
+              "level": "secondary",
+              "small": false
+            }
+          ],
+          "issue": "核心操作改成品牌隱喻，需要先猜。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "NORTH SHOP",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "探索日常好物",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "購物車（1）",
+              "level": "secondary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "核心導航用熟悉詞。",
+          "品牌語氣留在不妨礙任務處。"
+        ],
+        "boundary": "不是照抄競品。使用者、平台及任務不同時，別人的慣例未必適用。"
+      }
+    },
+    {
+      "id": "aesthetic-usability",
+      "title": "美感與易用性印象",
+      "english": "Aesthetic-Usability Effect",
+      "category": "研究與偏誤",
+      "kind": "知覺效應",
+      "brief": "美觀可能影響人對易用性的主觀印象，但不能代替任務表現的驗證。",
+      "analogy": "整理得漂亮的工作桌可能讓你更有好感，但不代表工具真的找得到。",
+      "when": "團隊因畫面精緻就認為流程沒有問題，或只憑好不好看做決定時。",
+      "example": "F01 的卡片與色彩整理好了，仍要檢查是否誤開、是否理解切期影響；不能用視覺完成度宣稱易用性已通過。",
+      "caution": "不是鼓勵用美感掩蓋缺陷。主觀滿意度、任務成功、錯誤率應分開看。",
+      "question": "我們現在說的「好用」，是看起來舒服，還是真的更容易完成工作？",
+      "keywords": [
+        "美感易用性",
+        "美觀",
+        "主觀印象"
+      ],
+      "sources": [
+        "law-aesthetic"
+      ],
+      "related": [
+        "visual-hierarchy",
+        "accessibility"
+      ],
+      "comparison": {
+        "scene": "商品頁",
+        "goal": "選規格並購買",
+        "focus": "分清好看與任務完成",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "DAYLIGHT",
+              "style": "heading"
+            },
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "notice",
+              "text": "為日常留一點光",
+              "tone": "neutral"
+            },
+            {
+              "type": "text",
+              "text": "享受每一次出發",
+              "style": "body"
+            }
+          ],
+          "issue": "有品牌感，卻沒有完成購買的路徑。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "DAYLIGHT",
+              "style": "heading"
+            },
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "field",
+              "label": "顏色",
+              "value": "霧灰色 ▾",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "button",
+              "text": "加入購物車",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "保留風格，補齊任務。",
+          "不是說精緻樣式較差。"
+        ],
+        "boundary": "不是鼓勵用美感掩蓋缺陷。主觀滿意度、任務成功、錯誤率應分開看。"
+      }
+    },
+    {
+      "id": "working-memory",
+      "title": "工作記憶與 Miller 誤用",
+      "english": "Working Memory / Miller’s Law",
+      "category": "理解與決策",
+      "kind": "記憶研究的設計延伸",
+      "brief": "暫時記住與處理資訊有負擔；熟悉程度、分組與任務會影響這個負擔。",
+      "analogy": "一邊聽新指示，一邊記住四個剛剛看過的日期，比直接看著欄位修改更吃力。",
+      "when": "使用者必須跨步驟記住數字、對象或篩選結果時。",
+      "example": "F01 確認視窗直接顯示目標期別，能減少回想上一頁的需要。不是因為「七個選項最好」，才把功能硬切成七份。",
+      "caution": "不要把常見的「7±2」當成導覽或卡片數量的硬性上限；這種套用忽略了原研究情境與資訊組塊。",
+      "question": "我們是幫人理解，還是只是用一個數字替排版決定找理由？",
+      "keywords": [
+        "工作記憶",
+        "Miller",
+        "米勒",
+        "7±2",
+        "七加減二"
+      ],
+      "sources": [
+        "law-memory"
+      ],
+      "related": [
+        "chunking",
+        "recognition-over-recall"
+      ],
+      "comparison": {
+        "scene": "確認訂購",
+        "goal": "核對配送與金額",
+        "focus": "關鍵資訊在當下可見",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "確認訂單",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "請確認上一頁的地址與金額",
+              "style": "body"
+            },
+            {
+              "type": "button",
+              "text": "送出訂單",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "核對內容在上一頁，只能靠記憶。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "確認訂單",
+              "style": "heading"
+            },
+            {
+              "type": "group",
+              "title": "配送至",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "林小雨 · 台北市松山區",
+                  "style": "body"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "訂單總額",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 1,340",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "送出訂單",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "直接呈現當下所需線索。",
+          "不以固定七個項目決定版面。"
+        ],
+        "boundary": "不要把常見的「7±2」當成導覽或卡片數量的硬性上限；這種套用忽略了原研究情境與資訊組塊。"
+      }
+    },
+    {
+      "id": "ux-writing",
+      "title": "介面文案",
+      "english": "UX Writing",
+      "category": "文案與可近用性",
+      "kind": "設計實務／平台指引",
+      "brief": "用最少但足夠的文字，讓人理解動作、狀態或需要避免的後果。",
+      "analogy": "好的門牌寫清去處，不需要先講解建築師的設計理念。",
+      "when": "按鈕只寫「確定」、提示很長，或使用者不知道動作的對象時。",
+      "example": "候選按鈕「建立並切換到 25 冬」比模糊的「確定」具體；若再新增說明句，先提出措辭、位置與必要性，等確認後才進原型。",
+      "caution": "不是把所有邏輯翻成白話就放上畫面。先問這段文字是否支援當下決定；教育內容放對話或百科。",
+      "question": "能不能先靠名稱、排列或直接回饋解決，不另加一段解釋？",
+      "keywords": [
+        "UX writing",
+        "文案",
+        "提示",
+        "微文案",
+        "必要說明"
+      ],
+      "sources": [
+        "apple-writing"
+      ],
+      "related": [
+        "minimalist-design",
+        "match-real-world"
+      ],
+      "comparison": {
+        "scene": "儲存配送地址",
+        "goal": "知道按下會做什麼",
+        "focus": "具體動作名稱",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "配送地址",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "地址",
+              "value": "台北市松山區",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "否",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "是",
+                  "level": "primary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "issue": "是／否未說明實際動作。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "配送地址",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "地址",
+              "value": "台北市松山區",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "取消",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "儲存地址",
+                  "level": "primary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "用名稱解決。",
+          "不另外加解釋段落。"
+        ],
+        "boundary": "不是把所有邏輯翻成白話就放上畫面。先問這段文字是否支援當下決定；教育內容放對話或百科。"
+      }
+    },
+    {
+      "id": "accessibility",
+      "title": "可近用性",
+      "english": "Accessibility",
+      "category": "文案與可近用性",
+      "kind": "包容性設計／平台指引",
+      "brief": "讓不同能力、裝置與使用方式的人，都能感知資訊並完成操作。",
+      "analogy": "只有樓梯的入口，不會因為標示很漂亮就變得人人可用。",
+      "when": "設計或檢查任何互動，特別是彈窗、錯誤、顏色狀態與手機排版時。",
+      "example": "F01 的確認視窗應有可辨識名稱、鍵盤焦點與可操作的取消；狀態除了顏色也要有文字。這些不必變成給使用者閱讀的設計說明。",
+      "caution": "不是只把字放大，也不是通過幾項 DOM 測試就可宣稱合規。Apple 的平台尺寸規範不能不分情境當成網頁標準。",
+      "question": "不用顏色、不用滑鼠，或放大文字後，是否還能理解並完成這一步？",
+      "keywords": [
+        "可近用性",
+        "無障礙",
+        "鍵盤",
+        "焦點",
+        "對比"
+      ],
+      "sources": [
+        "apple-access",
+        "figma-principles"
+      ],
+      "related": [
+        "fitts-law",
+        "color-semantics"
+      ],
+      "comparison": {
+        "scene": "聯絡表單",
+        "goal": "找出錯誤並修正",
+        "focus": "不要只靠顏色",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "聯絡資料",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "Email",
+              "value": "lin.example.com",
+              "placeholder": "",
+              "error": ""
+            },
+            {
+              "type": "notice",
+              "text": "請檢查紅色欄位",
+              "tone": "neutral"
+            },
+            {
+              "type": "button",
+              "text": "繼續",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "只靠紅框，部分人無法判斷是哪個問題。",
+          "class": "color-only"
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "聯絡資料",
+              "style": "heading"
+            },
+            {
+              "type": "field",
+              "label": "Email",
+              "value": "lin.example.com",
+              "placeholder": "",
+              "error": "Email 格式不完整，請包含 @。"
+            },
+            {
+              "type": "button",
+              "text": "繼續",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "加上可讀的欄位錯誤。",
+          "實作仍需焦點、語意與讀屏驗證。"
+        ],
+        "boundary": "不是只把字放大，也不是通過幾項 DOM 測試就可宣稱合規。Apple 的平台尺寸規範不能不分情境當成網頁標準。"
+      }
+    },
+    {
+      "id": "color-semantics",
+      "title": "色彩語意與非色彩線索",
+      "english": "Color and Meaning",
+      "category": "文案與可近用性",
+      "kind": "平台視覺指引",
+      "brief": "色彩應有穩定的用途，並配合文字或形狀傳達意義。",
+      "analogy": "交通標誌除了顏色，也用形狀與符號幫助辨識。",
+      "when": "所有提示都紅色、一般資訊像錯誤，或只靠顏色區分狀態時。",
+      "example": "F01「有未完成驗收但仍可繼續」是提醒，不應只靠紅框讓人猜是硬性阻擋。先決定訊息類型，再選呈現方式。",
+      "caution": "顏色含義受情境與文化影響；品牌色不等於成功或錯誤。不能只改色就宣稱訊息已清楚。",
+      "question": "拿掉顏色後，使用者還分得出提示、錯誤與成功嗎？",
+      "keywords": [
+        "色彩語意",
+        "警告",
+        "色盲",
+        "對比"
+      ],
+      "sources": [
+        "apple-color"
+      ],
+      "related": [
+        "system-status",
+        "accessibility"
+      ],
+      "comparison": {
+        "scene": "訂單狀態",
+        "goal": "區分正常進度與失敗",
+        "focus": "色彩語意一致",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單狀態",
+              "style": "heading"
+            },
+            {
+              "type": "notice",
+              "text": "已付款",
+              "tone": "error"
+            },
+            {
+              "type": "notice",
+              "text": "等待出貨",
+              "tone": "error"
+            },
+            {
+              "type": "notice",
+              "text": "付款失敗",
+              "tone": "error"
+            }
+          ],
+          "issue": "正常狀態也用錯誤色，無法快速分辨。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單狀態",
+              "style": "heading"
+            },
+            {
+              "type": "notice",
+              "text": "已付款",
+              "tone": "success"
+            },
+            {
+              "type": "notice",
+              "text": "等待出貨",
+              "tone": "neutral"
+            },
+            {
+              "type": "notice",
+              "text": "付款失敗",
+              "tone": "error"
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "依性質配置色彩。",
+          "保留文字，不只靠色相。"
+        ],
+        "boundary": "顏色含義受情境與文化影響；品牌色不等於成功或錯誤。不能只改色就宣稱訊息已清楚。"
+      }
+    },
+    {
+      "id": "status-quo-bias",
+      "title": "現狀偏誤與預設值",
+      "english": "Status Quo Bias",
+      "category": "研究與偏誤",
+      "kind": "行為研究",
+      "brief": "在某些決策情境，人會較傾向維持現有選擇；預設安排可能影響最後的選擇。",
+      "analogy": "沿用舊清單很省力，但可能只是沒注意到內容已不適合。",
+      "when": "要設定預設值、沿用舊資料或提供批次修改時。",
+      "example": "F01 沿用正式標準是已確認規則；設計仍應讓組長有機會檢查。不能因為沿用較省力，就替未確認的角色或權限自動帶值。",
+      "caution": "研究結果不是所有人都懶得改的證明；也不等於預設一定正確。避免利用預設值讓人被動同意高風險變更。",
+      "question": "這個預設是在幫使用者，還是在讓他沒注意就接受我們的選擇？",
+      "keywords": [
+        "現狀偏誤",
+        "預設值",
+        "status quo",
+        "default"
+      ],
+      "sources": [
+        "paper-status"
+      ],
+      "related": [
+        "error-prevention",
+        "mental-models"
+      ],
+      "comparison": {
+        "scene": "結帳加購",
+        "goal": "明確選擇是否加價",
+        "focus": "預設不能偷代替同意",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "確認訂單",
+              "style": "heading"
+            },
+            {
+              "type": "check",
+              "text": "加購運送保障 +NT$ 39",
+              "checked": true
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "總額",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 1,379",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "付款",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "預先勾選加價項目，可能未注意就接受。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "確認訂單",
+              "style": "heading"
+            },
+            {
+              "type": "check",
+              "text": "加購運送保障 +NT$ 39",
+              "checked": false
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "總額",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 1,340",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "付款",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "自願服務由人主動選。",
+          "金額隨實際選擇改變，不是所有預設都取消。"
+        ],
+        "boundary": "研究結果不是所有人都懶得改的證明；也不等於預設一定正確。避免利用預設值讓人被動同意高風險變更。"
+      }
+    },
+    {
+      "id": "framing-effect",
+      "title": "框架效應",
+      "english": "Framing Effect",
+      "category": "研究與偏誤",
+      "kind": "行為研究",
+      "brief": "同一個決策若以不同角度表達，可能影響人如何評估選項。",
+      "analogy": "只說「資料會保留」，與只說「舊期不能再改」，會引導注意不同後果。",
+      "when": "重大確認、損失與保留的說明，或團隊比較兩種文案時。",
+      "example": "F01 討論可同時檢視「資料仍在」與「不能回看／修改」兩種真實後果，避免只挑讓開期看起來輕鬆的一面。需要放進 UI 的最短表述仍先確認。",
+      "caution": "原研究有特定決策情境，不能直接推論某一句 UI 文案必然提高成功率；更不能拿來恐嚇或操縱選擇。",
+      "question": "如果把同樣事實換個角度說，我們的建議會改變嗎？是否漏了重要後果？",
+      "keywords": [
+        "框架效應",
+        "措辭",
+        "framing",
+        "行為科學"
+      ],
+      "sources": [
+        "paper-frame"
+      ],
+      "related": [
+        "ux-writing",
+        "error-prevention"
+      ],
+      "comparison": {
+        "scene": "取消訂閱",
+        "goal": "理解取消結果",
+        "focus": "完整、中立地交代後果",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "真的要放棄所有好處？",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "留下來才有精彩內容",
+              "style": "body"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "放棄一切",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "繼續訂閱",
+                  "level": "primary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "issue": "情緒措辭只強化一面，未說清扣款與期限。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "取消下期續訂？",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "本期可使用至 12/31，下期不再扣款。",
+              "style": "body"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "保留續訂",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "取消續訂",
+                  "level": "primary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "用具體事實描述動作。",
+          "不宣稱中性措辭能消除所有框架效應。"
+        ],
+        "boundary": "原研究有特定決策情境，不能直接推論某一句 UI 文案必然提高成功率；更不能拿來恐嚇或操縱選擇。"
+      }
+    },
+    {
+      "id": "alignment",
+      "title": "對齊與版面格線",
+      "english": "Alignment and Layout Grids",
+      "category": "資訊與視覺",
+      "kind": "視覺設計實務",
+      "brief": "用共同的起點與邊界，讓眼睛有可追蹤的閱讀路徑。",
+      "analogy": "書架排齊後比較容易找書；不是每本書都要一樣厚。",
+      "when": "資訊列各自飄動，使用者難以比較時。",
+      "example": "商品名稱共用起始邊界，金額欄位可為比較而靠右。",
+      "caution": "不是一律靠左或全部置中。格線是工具，不是固定欄數的命令。",
+      "question": "畫出內容起始線，是否有助於閱讀？",
+      "keywords": [
+        "對齊",
+        "格線",
+        "alignment"
+      ],
+      "sources": [
+        "pdf-michael",
+        "figma-principles"
+      ],
+      "related": [
+        "visual-hierarchy",
+        "proximity"
+      ],
+      "source_locations": {
+        "pdf-michael": [
+          33,
+          40
+        ]
+      },
+      "comparison": {
+        "scene": "訂單摘要",
+        "goal": "逐列核對金額",
+        "focus": "同樣內容，只改對齊",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單摘要",
+              "style": "heading"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "商品金額",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 1,280",
+                  "style": "body"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "運費",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 60",
+                  "style": "body"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "總額",
+                  "style": "strong"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 1,340",
+                  "style": "strong"
+                }
+              ]
+            }
+          ],
+          "issue": "起點與金額位置飄動，需要重找。",
+          "class": "ragged"
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單摘要",
+              "style": "heading"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "商品金額",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 1,280",
+                  "style": "body"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "運費",
+                  "style": "body"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 60",
+                  "style": "body"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "總額",
+                  "style": "strong"
+                },
+                {
+                  "type": "text",
+                  "text": "NT$ 1,340",
+                  "style": "strong"
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "標籤共用左邊界。",
+          "金額共用右邊界。"
+        ],
+        "boundary": "不是一律靠左或全部置中。格線是工具，不是固定欄數的命令。"
+      }
+    },
+    {
+      "id": "spacing-rhythm",
+      "title": "留白與間距節奏",
+      "english": "Whitespace and Spacing",
+      "category": "資訊與視覺",
+      "kind": "視覺設計實務",
+      "brief": "用空間區分關係、保護閱讀，不把空白當成浪費。",
+      "analogy": "說話需要停頓，介面也需要分段。",
+      "when": "資訊太擠，或距離都一樣、看不出關係時。",
+      "example": "相同商品資訊，不加卡片或說明，只調整內距與區塊間隔。",
+      "caution": "8 點間距可作團隊慣例，不是科學定律；也不能把相關內容隔太遠。",
+      "question": "哪些元素應靠近，哪些應明顯分開？",
+      "keywords": [
+        "留白",
+        "間距",
+        "8pt",
+        "spacing"
+      ],
+      "sources": [
+        "pdf-michael"
+      ],
+      "related": [
+        "proximity",
+        "minimalist-design"
+      ],
+      "source_locations": {
+        "pdf-michael": [
+          50,
+          225,
+          231,
+          235
+        ]
+      },
+      "comparison": {
+        "scene": "配送通知卡片",
+        "goal": "讀進度後追蹤",
+        "focus": "只改間距，文字色彩相同",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單通知",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "包裹已出貨",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "預計 12/22 送達",
+              "style": "muted"
+            },
+            {
+              "type": "button",
+              "text": "追蹤包裹",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "內容緊貼邊界，資訊擠在一起。",
+          "class": "crowded"
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單通知",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "包裹已出貨",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "預計 12/22 送達",
+              "style": "muted"
+            },
+            {
+              "type": "button",
+              "text": "追蹤包裹",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "增加內距。",
+          "用組內與組間距離形成節奏。"
+        ],
+        "boundary": "8 點間距可作團隊慣例，不是科學定律；也不能把相關內容隔太遠。"
+      }
+    },
+    {
+      "id": "typography-readability",
+      "title": "字級、字重與閱讀性",
+      "english": "Typography and Readability",
+      "category": "資訊與視覺",
+      "kind": "視覺設計實務",
+      "brief": "用有分工的文字樣式，支援閱讀順序與長文辨識。",
+      "analogy": "標題像路標，正文像路線，兩者需要不同聲量。",
+      "when": "文字層級薄弱、行距擁擠或小字太多時。",
+      "example": "相同訂單資訊，標題較醒目、正文有合理行距、補充仍能閱讀。",
+      "caution": "不要把固定字級、行高倍數或英文字距經驗直接套在繁中。需檢查字體、裝置及文字放大。",
+      "question": "使用者在掃讀還是細讀？每種文字是否可區分又讀得清？",
+      "keywords": [
+        "排版",
+        "字級",
+        "字重",
+        "行高"
+      ],
+      "sources": [
+        "pdf-michael"
+      ],
+      "related": [
+        "visual-hierarchy",
+        "accessibility"
+      ],
+      "source_locations": {
+        "pdf-michael": [
+          68,
+          77
+        ]
+      },
+      "comparison": {
+        "scene": "退貨說明",
+        "goal": "讀懂申請方式",
+        "focus": "同樣文字，只調字級字重行距",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "退貨須知",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "如需退貨，請在訂單頁提出申請。申請前請確認商品、配件與包裝是否完整，並選擇退貨原因。",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "審核進度可在訂單頁查看。",
+              "style": "muted"
+            }
+          ],
+          "issue": "層級薄弱且行距太緊，長文難追蹤。",
+          "class": "dense-type"
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "退貨須知",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "如需退貨，請在訂單頁提出申請。申請前請確認商品、配件與包裝是否完整，並選擇退貨原因。",
+              "style": "body"
+            },
+            {
+              "type": "text",
+              "text": "審核進度可在訂單頁查看。",
+              "style": "muted"
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "標題與正文有分工。",
+          "合理行距，次要文字仍可讀。"
+        ],
+        "boundary": "不要把固定字級、行高倍數或英文字距經驗直接套在繁中。需檢查字體、裝置及文字放大。"
+      }
+    },
+    {
+      "id": "contrast-legibility",
+      "title": "文字對比與辨識",
+      "english": "Contrast and Legibility",
+      "category": "資訊與視覺",
+      "kind": "視覺設計實務",
+      "brief": "讓文字與背景有足夠差異，避免所有資訊搶著突出。",
+      "analogy": "霧中的路牌即使字完整，也不代表看得清楚。",
+      "when": "灰字太淡、白字配淺底，或只憑美感決定配色時。",
+      "example": "訂單金額與付款按鈕使用可辨識的前景／背景組合。",
+      "caution": "對比充足不代表整頁符合無障礙；實際需依字級、狀態與現行規範檢查。",
+      "question": "次要資訊是較不搶眼，還是變得看不見？",
+      "keywords": [
+        "對比",
+        "灰字",
+        "contrast"
+      ],
+      "sources": [
+        "apple-access",
+        "figma-principles"
+      ],
+      "related": [
+        "accessibility",
+        "color-semantics"
+      ],
+      "comparison": {
+        "scene": "付款確認",
+        "goal": "看清總額與動作",
+        "focus": "只改前景／背景對比",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單總額",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "NT$ 1,340",
+              "style": "price"
+            },
+            {
+              "type": "text",
+              "text": "含商品與配送費用",
+              "style": "muted"
+            },
+            {
+              "type": "button",
+              "text": "確認付款",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "淺字配淺底，使文字難以辨識。",
+          "class": "low-contrast"
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "訂單總額",
+              "style": "heading"
+            },
+            {
+              "type": "text",
+              "text": "NT$ 1,340",
+              "style": "price"
+            },
+            {
+              "type": "text",
+              "text": "含商品與配送費用",
+              "style": "muted"
+            },
+            {
+              "type": "button",
+              "text": "確認付款",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "提高明暗差異。",
+          "不把所有內容改成警示色。"
+        ],
+        "boundary": "對比充足不代表整頁符合無障礙；實際需依字級、狀態與現行規範檢查。"
+      }
+    },
+    {
+      "id": "button-hierarchy",
+      "title": "主次操作與按鈕層級",
+      "english": "Primary and Secondary Actions",
+      "category": "資訊與視覺",
+      "kind": "視覺設計實務",
+      "brief": "讓這一步最需要的動作容易找到，其他動作仍可使用。",
+      "analogy": "先找到結帳，也應知道如何返回選購。",
+      "when": "每個按鈕都同樣醒目，或動作名稱含糊時。",
+      "example": "保留繼續購物、稍後再買與結帳，依目前任務安排層級。",
+      "caution": "高風險操作不能一律放大；也不要把取消藏起來。",
+      "question": "這一步的主要任務是什麼？其他選擇是否仍找得到？",
+      "keywords": [
+        "按鈕",
+        "CTA",
+        "主次操作"
+      ],
+      "sources": [
+        "pdf-michael"
+      ],
+      "related": [
+        "visual-hierarchy",
+        "user-control"
+      ],
+      "source_locations": {
+        "pdf-michael": [
+          125,
+          127,
+          134
+        ]
+      },
+      "comparison": {
+        "scene": "購物車操作",
+        "goal": "找到結帳且保留其他選擇",
+        "focus": "相同動作，改視覺優先順序",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "購物車",
+              "style": "heading"
+            },
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "button",
+              "text": "繼續購物",
+              "level": "primary",
+              "small": false
+            },
+            {
+              "type": "button",
+              "text": "稍後再買",
+              "level": "primary",
+              "small": false
+            },
+            {
+              "type": "button",
+              "text": "前往結帳",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "動作同樣醒目，缺乏主要路徑。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "購物車",
+              "style": "heading"
+            },
+            {
+              "type": "product",
+              "title": "輕行斜背包",
+              "detail": "霧灰色 · 日常通勤",
+              "price": "NT$ 1,280"
+            },
+            {
+              "type": "button",
+              "text": "前往結帳",
+              "level": "primary",
+              "small": false
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "繼續購物",
+                  "level": "secondary",
+                  "small": false
+                },
+                {
+                  "type": "button",
+                  "text": "稍後再買",
+                  "level": "tertiary",
+                  "small": false
+                }
+              ]
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "結帳是本情境主要動作。",
+          "其他選擇仍可辨識，沒有隱藏取消。"
+        ],
+        "boundary": "高風險操作不能一律放大；也不要把取消藏起來。"
+      }
+    },
+    {
+      "id": "apple-design-principles",
+      "title": "Apple 八項設計原則怎麼用",
+      "english": "Apple Design Principles",
+      "category": "流程與回饋",
+      "kind": "視覺設計實務",
+      "brief": "把原則當成權衡工具，檢查產品是否支持人的目的與情境。",
+      "analogy": "好的旅行安排不只漂亮，也保留旅人的選擇。",
+      "when": "畫面完整，卻不確定是否服務使用者、是否太干預時。",
+      "example": "訂單工具先支援處理問題，保留熟悉操作、退出與狀態。",
+      "caution": "Apple 指引不是網頁樣式模板；原則需要權衡，不表示要加教學或裝飾。",
+      "question": "設計在幫人完成目的，還是在展示我們做了多少功能？",
+      "keywords": [
+        "Purpose",
+        "Agency",
+        "Responsibility",
+        "Familiarity",
+        "Flexibility",
+        "Simplicity",
+        "Craft",
+        "Delight"
+      ],
+      "sources": [
+        "apple-principles"
+      ],
+      "related": [
+        "user-control",
+        "minimalist-design",
+        "consistency"
+      ],
+      "principle_map": [
+        [
+          "Purpose",
+          "目的：優先真正任務"
+        ],
+        [
+          "Agency",
+          "自主：保留控制"
+        ],
+        [
+          "Responsibility",
+          "責任：保護信任"
+        ],
+        [
+          "Familiarity",
+          "熟悉：沿用慣例"
+        ],
+        [
+          "Flexibility",
+          "彈性：照顧情境"
+        ],
+        [
+          "Simplicity",
+          "簡潔：留下必要"
+        ],
+        [
+          "Craft",
+          "品質：打磨細節"
+        ],
+        [
+          "Delight",
+          "愉悅：支持合適感受"
+        ]
+      ],
+      "comparison": {
+        "scene": "店家訂單工具",
+        "goal": "直接處理待出貨訂單",
+        "focus": "綜合示意，不是單因素實驗",
+        "bad": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "歡迎使用新版工作台",
+              "style": "heading"
+            },
+            {
+              "type": "notice",
+              "text": "先完成必看教學，才能進入訂單。",
+              "tone": "neutral"
+            },
+            {
+              "type": "button",
+              "text": "開始 8 步驟介紹",
+              "level": "primary",
+              "small": false
+            }
+          ],
+          "issue": "為展示功能而攔住已熟悉工作的店家。",
+          "class": ""
+        },
+        "good": {
+          "nodes": [
+            {
+              "type": "text",
+              "text": "待出貨訂單",
+              "style": "heading"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2048 · 已付款",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "查看訂單",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "#A2049 · 地址待確認",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "處理地址",
+                  "level": "secondary",
+                  "small": false
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "需要時可從說明中心查看介紹。",
+              "style": "muted"
+            }
+          ],
+          "class": ""
+        },
+        "changes": [
+          "先支持處理訂單的目的。",
+          "教學依需要取得，保留自主。"
+        ],
+        "boundary": "Apple 指引不是網頁樣式模板；原則需要權衡，不表示要加教學或裝飾。"
+      }
+    }
+  ]
+}

@@ -37,7 +37,7 @@ LessonPlan
 - 角色是否綁定 house membership，或獨立綁定 cycle？
 - 同期多家時，驗收者角色是每家一份或全期一份？
 - LessonPlan 的作者、家別、期別與版本模型為何？
-- 前一期驗收資料是封存、唯讀、隱藏或刪除？
+- 前一期資料全部保存、停止寫入、舊驗收 UI 暫時隱藏；公開教案檢索及收藏保留。`Confirmed · SRC-F01-REVIEW`；未來回看模型仍待定。
 - initial/final/補驗是同一種 Round 還是不同資料模型？
 - assignment 是固定 A/B、可變集合，或由輪次設定？
 - publication、announcement、notification 是否同 transaction/同狀態？

@@ -6,9 +6,11 @@
 
 1. 讀 [產品脈絡](docs/product/context.md) 與 [AI 協作規則](docs/collaboration/ai-rules.md)。
 2. 從 [F01–F09 索引](docs/features/README.md) 選本次只處理的一個功能。
-3. 複製 [Change package 範例](docs/examples/change-package-F02.md) 的六個欄位，用自然語言補上這次變更。
-4. 請 AI 使用最適合的 skill；Claude/Codex 載入方式見 [AI 協作規則](docs/collaboration/ai-rules.md)。
+3. 直接說「請帶我優化〈功能名稱或 spec 路徑〉」。AI 先讀現有資料、主動分析 UIUX 問題並提出建議、原因及取捨，再一次列出需要你決策的問題。你不需要先填 change package 或自行操作找問題。
+4. AI 依任務選擇主要 skill，收到你的整批回答後收斂方案；準備交付時再協助整理 [Change package](docs/examples/change-package-F02.md)。載入方式見 [AI 協作規則](docs/collaboration/ai-rules.md)。
 5. 開會前把真正需要人決策的項目放進 [Decision queue](docs/collaboration/decision-queue.md)。
+
+遇到 AI 提到的設計關鍵字，可按 [UIUX 入門小百科](docs/ui/uiux-wiki.html) 查白話解釋與例子，不必先讀完。教學會在需求對話中進行；prototype 只呈現必要的產品內容，新增說明文字前需先確認確切文案與位置。
 
 ## 每個變更的最小交付物
 
@@ -38,3 +40,5 @@
 - Prototype：[`prototype/`](prototype/README.md)
 - Fixtures：[`fixtures/`](fixtures/README.md)
 - Skills：[`skills/`](skills/README.md)
+
+下一輪可依 [完整流程試用](docs/collaboration/end-to-end-trial.md)，直接說「請帶我優化 F01」。Mentor 與 Designer 均須先讀原則索引及相關詞條。

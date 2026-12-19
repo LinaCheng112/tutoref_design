@@ -26,3 +26,7 @@
 - 可逆、局部且不改規則的 UI 細節：UI/UX 可先做 working proposal。
 - 牽涉資料、權限、狀態、通知、刪除/清空或跨功能流程：進 decision queue。
 - 開發提出更佳 UX：記錄方案與限制，UI/UX 整理後和 Product Decision owner 定案。
+
+## F01 權限更新（Confirmed · SRC-F01-REVIEW）
+
+僅管理帳號能開期；教案組長負責開期後的四個截止時間。新期成員重新新增／匯入，先建立本期組長。這項確認取代上表「管理者同權」在 F01 的解讀，不自動改其他功能權限。詳見 [F01](../features/F01-cycle-management.md)。

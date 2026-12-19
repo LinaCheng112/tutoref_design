@@ -1,0 +1,13 @@
+"""Write an isolated browser-check page to a requested temporary path."""
+from pathlib import Path
+import sys
+
+here = Path(__file__).resolve().parent
+html = (here.parent / 'prototype.html').read_text()
+setup = '''<meta http-equiv="Content-Security-Policy" content="font-src none; connect-src none; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<script>window.f01Errors=[];window.addEventListener('error',e=>window.f01Errors.push(e.message));</script>'''
+html = html.replace('<head>', '<head>' + setup)
+checks = (here / 'browser-checks.js').read_text()
+ui_checks = (here / 'ui-review-checks.js').read_text()
+html = html.replace('</body>', '<script>' + checks + '</script><script>' + ui_checks + '</script></body>')
+Path(sys.argv[1]).write_text(html)
