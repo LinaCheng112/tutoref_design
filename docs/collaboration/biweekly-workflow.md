@@ -2,13 +2,13 @@
 
 ## Week 1：釐清與提案
 
-**30 分鐘共同 kickoff**：只選 1 個 Fxx、1–2 個 scenario；確認本輪成功條件與 owner。
+**30 分鐘共同 kickoff**：先選一個需求，例如「開始新的一期」或「進行初驗驗收」，由 Mentor 查資料後拆成這輪可完成的 1–2 個 scenario；確認本輪成功條件與 owner。
 
 **各自 60–90 分鐘**：
 
-- UI/UX A 用 Feature Refinement Mentor 整理已知/Open 與方案。
+- UI/UX A 用 Feature Refinement Mentor 整理現況、主動提出 UX 建議與原因，再一次列未決問題。兩位成員可共同討論，不要求固定 A/B 分工。
 - UI/UX B 用 Prototype & UI Designer 做 working proposal 與狀態。
-- Product owner 非同步只回答 blocking questions；開發補可行性/現況，不需參與所有細節。
+- Product owner 可參與設計討論，至少集中回答 blocking questions；開發補可行性/現況，不需參與所有細節。
 
 **30 分鐘 synthesis**：Spec Reconciler 對齊來源、prototype、程式現況；產出 decision queue（最多 3 題）。
 

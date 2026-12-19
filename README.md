@@ -2,7 +2,7 @@
 
 Tutoref 的 UI/UX 單一協作入口。這個 repository 保存產品脈絡、living specs、prototype 基準、測試情境與四個 AI 協作 skill；目標是在每人每週 2–3 小時內，降低 UI/UX 與開發的誤解與雙週決策成本。
 
-從 [START-HERE.md](START-HERE.md) 開始。任何產品規則都必須標記為 `Baseline`、`Confirmed` 或 `Open`，不能由 AI 自行把推測升級為定案。
+先看 [團隊圖文教學](docs/collaboration/team-guide.html)，或從 [START-HERE.md](START-HERE.md) 開始。任何產品規則都必須標記為 `Baseline`、`Confirmed` 或 `Open`，不能由 AI 自行把推測升級為定案。
 
 ## 目前狀態
 

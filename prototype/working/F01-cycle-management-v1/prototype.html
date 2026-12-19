@@ -409,43 +409,22 @@ textarea.ctl { width: 100%; min-height: 80px; resize: vertical; line-height: 1.6
 
 </style>
 <style>
-.f01-demo {border:1px dashed #829887;background:#f0f6f2;border-radius:12px;padding:16px;margin-top:28px;font-size:14px;line-height:1.7}
-.f01-demo summary {cursor:pointer;font-weight:700;color:#254d3a}
-.f01-demo li {margin-bottom:6px}.f01-demo .row {gap:8px}
-.dialog .db ul {padding-left:22px;line-height:1.75}
-.ctl:focus-visible,.btn:focus-visible,summary:focus-visible {outline:3px solid #527e64;outline-offset:3px}
 .f01-caption {margin:4px 0 0}
-.f01-cycle-target {background:#eff5f1;border:1px solid #c6d8cc;border-radius:12px;padding:16px 20px;margin-bottom:18px}
-.f01-cycle-target strong {display:block;font-size:28px;line-height:1.5;color:#254d3a;margin-top:4px}
+.f01-cycle-target {margin:0 0 16px}
+.f01-cycle-target strong {display:block;font-size:24px;line-height:1.4;color:var(--b900)}
 .f01-cycle-dialog h2 {font-size:19px;line-height:1.4;margin:0}
 .f01-cycle-dialog h2:focus {outline:none}
-.f01-impact {display:grid;gap:14px}.f01-impact h3 {font-size:14px;margin:0 0 4px;color:#303d34}
-.f01-impact p {font-size:14px;line-height:1.7;margin:0;color:#4b5550}
-.f01-pending {border-left:4px solid #a96a11;background:#fff8e9;padding:12px 14px;margin-top:18px;font-size:14px;color:#64430c}
-.f01-pending p {margin:4px 0 0;line-height:1.7}
-.f01-irreversible {color:#842d2d;font-size:14px;margin:18px 0 16px}
-.f01-cycle-dialog .btn.danger.solid:not(:disabled) {background:#9d3030;border-color:#9d3030;color:#fff}
-.f01-rounds {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 14px}
-.f01-round {min-width:0;border:1px solid #d8e1db;background:#fbfcfb;border-radius:12px;padding:8px 16px 16px}
-.f01-round legend {padding:0 8px;font-weight:700;color:#254d3a}
-.f01-date {display:block;margin-top:12px}.f01-date small {display:block;margin-top:6px;font-size:12px}
-.f01-date .flabel .small {display:inline;font-size:12px}
-#f01ScheduleCard .ctl {min-height:44px;background:#fff}
-#f01ScheduleCard [aria-invalid=true] {border:2px solid #9d3030;background:#fff8f7}
-.f01-form-status {font-size:14px;color:#384a3f;font-weight:600;line-height:1.7}
-.f01-save-row {display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #e0e6e1;padding-top:16px}
-#f01ScheduleCard .btn.primary {background:#27533e;border-color:#27533e;color:white;min-height:44px;flex-shrink:0}
-.f01-proposal-note {font-size:12px;line-height:1.7;color:#675b75;margin:16px 0 0}
-.f01-coach {border:1px dashed #8aa2b2;border-radius:12px;padding:16px 18px;margin:0 0 24px;background:#f3f7fa;color:#304654;font-size:14px;line-height:1.7}
-.f01-coach-tag {font-size:12px;font-weight:700;letter-spacing:.04em;color:#4e687b}
-.f01-coach p {margin:8px 0}.f01-coach summary {cursor:pointer;font-weight:600}
-.f01-guide-button {color:#304654!important;background:#f3f7fa!important;border-color:#b8c9d5!important}
-.f01-cycle-dialog .muted,#f01ScheduleCard .muted {color:#626b65}
+.f01-cycle-dialog .db ul {padding-left:20px;margin:0 0 16px;line-height:1.8}
+.f01-rounds {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.f01-round {min-width:0;border:1px solid var(--b200);border-radius:8px;padding:8px 16px 16px}
+.f01-round legend {padding:0 8px;font-weight:700;color:var(--b700)}
+.f01-date {display:block;margin-top:12px}
+#f01ScheduleCard .ctl {min-height:44px}
+#f01ScheduleCard [aria-invalid=true] {border-color:var(--alert)}
+.f01-form-status {font-size:13px;color:var(--b700)}
+.f01-save-row {display:flex;justify-content:flex-end;margin-top:16px}
 .f01-cycle-dialog .x {min-width:44px;min-height:44px}
-#f01ScheduleCard .chip.idle {color:#545f58}
-#f01ScheduleCard,#f01Coach {scroll-margin-top:110px}
-@media(max-width:700px){.f01-rounds{grid-template-columns:1fr}.f01-save-row{align-items:stretch;flex-direction:column}.f01-cycle-target strong{font-size:24px}.f01-coach{padding:14px}.f01-cycle-dialog .db{padding:16px}}
-@media(max-width:600px){.f01-protobar select{max-width:145px}.f01-protobar .f01-guide-button{padding:6px 8px}.f01-protobar{gap:6px}}
+@media(max-width:700px){.f01-rounds{grid-template-columns:1fr}}
 @media(max-width:600px){.protobar .small {display:none}.dialog .df {flex-wrap:wrap}.dialog .db {padding:16px}.ctl {max-width:100%}.main {min-width:0}}
 </style>
 </head>
@@ -461,6 +440,7 @@ textarea.ctl { width: 100%; min-height: 80px; resize: vertical; line-height: 1.6
 /* ===================== constants & seed data ===================== */
 const FAMILIES = ['加拿', '初來', '新武', '霧鹿', '利稻', '電光'];
 const ROLES = ['撰寫者', '家長', '驗收者', '教案組長'];
+const MEMBER_FAMILIES = [...FAMILIES, '團本'];
 const CATEGORIES = ['自然', '社會', '綜合', '資訊', '藝文', '國語', '健教', '晨讀', '英文', '其他'];
 const CAT_CLASS = { 自然: 'nature', 社會: 'social', 綜合: 'general', 資訊: 'info', 藝文: 'art', 英文: 'info', 國語: 'social', 健教: 'nature', 晨讀: 'general', 其他: 'other' };
 const GRADES = ['低年級', '中年級', '高年級', '低中年級', '中高年級', '全年級', '其他'];
@@ -492,7 +472,7 @@ const STAGES = {
 function seedMembers() {
   const m = (id, name, email, status, ids, linked) => ({ id, name, email, status, linked: status === '已啟用' ? (linked || email) : null, identities: ids.map(([family, roles]) => ({ family, roles: [...roles] })), left: false });
   return [
-    m(1, '組長阿凱', 'demo-leader@tutoref.tw', '已啟用', [['初來', ['教案組長']]]),
+    m(1, '組長阿凱', 'demo-leader@tutoref.tw', '已啟用', [['團本', ['教案組長']]]),
     m(2, '電光家長', 'demo-parent-dianguang@tutoref.tw', '已啟用', [['電光', ['家長']]]),
     m(3, '撰寫者小美', 'demo-writer@tutoref.tw', '已啟用', [['電光', ['撰寫者']]]),
     m(4, '陳怡君', 'yijun@example.com', '已啟用', [['電光', ['撰寫者', '驗收者']], ['新武', ['撰寫者']]], 'my.account@example.com'),
@@ -641,7 +621,7 @@ function me() {
   if (p.admin) return { key: ui.persona, name: p.name, email: p.email, av: p.av, admin: true, roles: new Set(), families: [], member: null };
   const m = memberByName(p.member);
   const ids = activeIds(m);
-  return { key: ui.persona, name: p.member, email: m ? m.email : '', av: p.member[0], admin: false, member: m, identities: ids, roles: new Set(ids.flatMap(i => i.roles)), families: uniq(ids.map(i => i.family)) };
+  return { key: ui.persona, name: p.member, email: m ? m.email : '', av: p.member[0], admin: false, member: m, identities: ids, roles: new Set(ids.flatMap(i => i.roles)), families: uniq(ids.map(i => i.family)).filter(f => FAMILIES.includes(f)) };
 }
 const has = role => me().roles.has(role);
 const isManager = () => me().admin || has('教案組長');
@@ -788,7 +768,7 @@ function renderSidebar() {
   if (isManager()) rv.push(navItem('admin-review', '本期驗收管理'));
   if (rv.length) h += `<div class="grp">教案驗收</div>` + rv.join('');
   if (isManager()) h += `<div class="grp">教案組管理</div>` + navItem('members', '成員管理') + navItem('lessons-admin', '教案管理') + navItem('standards', '驗收標準');
-  h += `<div class="spacer"></div><div class="me"><span class="av">${esc(m.av)}</span><div><b>${esc(m.name)}</b><small>${m.admin ? esc(m.email) : `${state.term}・${m.families.map(f => f + '家').join('、') || '尚無身份'}`}</small></div></div>`;
+  h += `<div class="spacer"></div><div class="me"><span class="av">${esc(m.av)}</span><div><b>${esc(m.name)}</b><small>${m.admin ? esc(m.email) : `${state.term}・${m.families.map(f => f + '家').join('、') || (m.roles.has('教案組長') ? '團本' : '尚無身份')}`}</small></div></div>`;
   $('sidebar').innerHTML = h;
 }
 function renderProtobar() {
@@ -993,7 +973,7 @@ function statusChip(l, round) {
 }
 /* D8（11/23 決議）：全團鎖定只鎖「加入本輪驗收」的教案；不參與驗收的教案不受影響 */
 const lockApplies = l => !!state.uploadLock.locked && !l.archived && l.term === state.term && willSubmit(l, activeRound());
-function lockBanner() { return state.uploadLock.locked ? `<div class="banner locked"><b>教案組已鎖定上傳</b><p>本輪加入驗收的教案不能替換檔案（文字仍可改）；不參與驗收的教案照常可以上傳與編輯。鎖定期間新上傳的本期教案會標為「不參與驗收」。</p></div>` : ''; }
+function lockBanner() { return state.uploadLock.locked ? `<div class="banner locked"><b>教案組已鎖定上傳</b><p>送驗教案不可換檔，文字仍可編輯。新上傳教案不參與驗收。</p></div>` : ''; }
 /* D14：上傳鎖定期間，加入驗收的教案仍可改文字資料，只擋檔案；家長送出後就不能改（frozen） */
 function canEditLesson(l) { return l.author === me().name && !frozen(l); }
 function planRow(l, round, ctx) {
@@ -1022,8 +1002,8 @@ ROUTES.family = function () {
   const writeBtn = ctx.canWrite ? `<button class="btn primary" onclick="openUpload({entry:'family'})">＋ 上傳教案</button>` : '';
   const famSwitch = m.families.length > 1 ? `<div class="seg" role="group" aria-label="切換家別">${m.families.map(f => `<button class="${f === ctx.f ? 'on' : ''}" onclick="ui.familyView='${f}';renderMain()">${f}家</button>`).join('')}</div>` : '';
   let banner;
-  if (!roundOpen) banner = `<div class="banner locked"><b>總驗尚未開放</b><p>初驗結果公布後才會開始總驗；屆時撰寫者用「上傳總驗修改版」上傳教案紙與投影片（必填）、學習單（選填）。</p></div>`;
-  else if (ctx.isParent) banner = !sub ? `<div class="banner active"><b>${round}尚未送出・${included.length} 份已納入本輪</b><p>確認納入名單後按下方「送出${ctx.f}家${round}」。不參與團本驗收或本期不進驗收的 ${excluded.length} 份不會送驗，也不會被鎖定。</p></div>` : state.resultsPublished[round] ? `<div class="banner done"><b>${round}結果已公布・${all.filter(l => publishedResult(l, round) === '通過').length} 份通過、${all.filter(l => publishedResult(l, round) === '補驗').length} 份補驗</b><p>驗收狀態只有家長看得到；撰寫者在「我的驗收任務」查看自己教案的結果與回饋。</p></div>` : `<div class="banner locked"><b>${ctx.f}家已送出${round}・${sub.ids.length} 份進入驗收</b><p>${esc(sub.by)}於 ${sub.at} 送出；送驗教案與檔案已鎖定，不參與團本驗收的教案仍可修改。</p></div>`;
+  if (!roundOpen) banner = `<div class="banner locked"><b>總驗尚未開放</b><p>初驗結果公布後開放總驗。</p></div>`;
+  else if (ctx.isParent) banner = !sub ? `<div class="banner active"><b>${round}尚未送出・${included.length} 份已納入本輪</b><p>確認名單後送驗；排除的 ${excluded.length} 份不送出。</p></div>` : state.resultsPublished[round] ? `<div class="banner done"><b>${round}結果已公布・${all.filter(l => publishedResult(l, round) === '通過').length} 份通過、${all.filter(l => publishedResult(l, round) === '補驗').length} 份補驗</b><p>撰寫者請到「我的驗收任務」查看結果與回饋。</p></div>` : `<div class="banner locked"><b>${ctx.f}家已送出${round}・${sub.ids.length} 份進入驗收</b><p>${esc(sub.by)}於 ${sub.at} 送出；送驗教案與檔案已鎖定，不參與團本驗收的教案仍可修改。</p></div>`;
   else banner = !sub ? `<div class="banner active"><b>${round}尚未送出</b><p>由家長確認送驗名單並送出。${ctx.canWrite ? (round === '總驗' ? '請先處理初驗回饋，再用「上傳總驗修改版」上傳教案紙與投影片（必填），學習單選填。' : '初驗只收教案紙。') : ''}</p></div>` : state.resultsPublished[round] ? `<div class="banner done"><b>${round}結果已公布</b><p>${ctx.canWrite ? '自己教案的結果與回饋請到「我的驗收任務」查看；' : ''}這裡不顯示各教案的驗收結果。</p></div>` : `<div class="banner locked"><b>${ctx.f}家已送出${round}</b><p>送驗的教案與檔案已鎖定，可查看送出時的版本。</p></div>`;
   const metrics = ctx.isParent ? `<div class="metrics">${Object.keys(PHASES).map(k => `<div class="metric"><small>${PHASES[k]}</small><b>${all.filter(l => planPhase(l, round) === k).length}<span> 份</span></b></div>`).join('')}</div>` : '';
   const filters = `<div class="toolbar"><label class="fl grow">搜尋教案名稱<input class="ctl" id="fq" value="${esc(ui.fq)}" placeholder="輸入教案名稱…" oninput="ui.fq=this.value;renderFamilyContent()"></label><label class="fl">類別<select class="ctl" onchange="ui.fcat=this.value;renderFamilyContent()"><option value="">全部類別</option>${uniq(all.map(l => l.category)).map(c => `<option ${c === ui.fcat ? 'selected' : ''}>${c}</option>`).join('')}</select></label><label class="fl">撰寫者<select class="ctl" onchange="ui.fauthor=this.value;renderFamilyContent()"><option value="">全部撰寫者</option>${uniq(all.map(l => l.author)).map(c => `<option ${c === ui.fauthor ? 'selected' : ''}>${c}</option>`).join('')}</select></label>${ctx.isParent ? `<label class="fl">分組<select class="ctl" onchange="ui.fphase=this.value;renderFamilyContent()"><option value="all">全部分組</option>${Object.entries(PHASES).map(([k, v]) => `<option value="${k}" ${k === ui.fphase ? 'selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}<span class="small muted" id="fcount" style="margin-left:auto;align-self:center">顯示 ${visible.length} / ${all.length} 份</span></div>`;
@@ -1076,7 +1056,7 @@ function openSubmitFamily() {
 }
 function previewFile(id, kind) {
   const l = lessonById(id), fz = isSubmitted(l, ui.route === 'family' ? ui.familyRound : activeRound());
-  openModal(`<div class="dh"><div><small>${l.term}・${l.family}家</small><b>${esc(l.title)}・${kind}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><div class="pdf" style="position:static;min-height:300px"><div class="small muted">${kind}${fz ? '・送出時的版本（唯讀）' : '・目前版本'}</div><h3>${esc(l.title)}</h3><div class="small">撰寫者：${esc(l.author)}　設計者：${esc(l.designer)}　${info(l)}</div><div class="ln w8"></div><div class="ln"></div><div class="ln w6"></div><div class="ln w8"></div><div class="ln w4"></div><div class="ln"></div><div class="ln w6"></div></div><p class="small muted">UI 示意預覽，未提供真實 PDF；正式站會開啟對應檔案。</p></div>`, 'md');
+  openModal(`<div class="dh"><div><small>${l.term}・${l.family}家</small><b>${esc(l.title)}・${kind}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><div class="pdf" style="position:static;min-height:300px"><div class="small muted">${kind}${fz ? '・送出時的版本（唯讀）' : '・目前版本'}</div><h3>${esc(l.title)}</h3><div class="small">撰寫者：${esc(l.author)}　設計者：${esc(l.designer)}　${info(l)}</div><div class="ln w8"></div><div class="ln"></div><div class="ln w6"></div><div class="ln w8"></div><div class="ln w4"></div><div class="ln"></div><div class="ln w6"></div></div><p class="small muted">未提供預覽檔案。</p></div>`, 'md');
 }
 function openLessonDetail(id) {
   const l = lessonById(id), fav = state.favorites.has(id), ctxRound = ui.route === 'family' ? ui.familyRound : activeRound();
@@ -1114,16 +1094,16 @@ function renderUpload() {
     const samples = uploadSamples(), slideOpen = !upCurrent() || slidesOpen(), lockNew = locked && upCurrent() && activeRound() === '初驗';
     body = `<label class="flabel">示意檔案（原型用）</label><select class="ctl full" onchange="up.sample=+this.value;up.data=clone(uploadSamples()[up.sample]);up.slides=false;renderUpload()">${samples.map((s, i) => `<option value="${i}" ${i === up.sample ? 'selected' : ''}>${esc(s.file)}（${s.term === state.term ? '本期' : '過去期別'}）</option>`).join('')}</select>
       <div class="${slideOpen ? 'grid2' : ''}" style="margin-top:14px"><div><div class="row between"><span class="flabel" style="margin:0">教案紙</span>${chip('必填', 'active', 1)}</div><div class="drop filled" style="margin-top:6px">${esc(up.data.file || '')}<small>PDF・6.5 MB</small></div></div>${slideOpen ? `<div><div class="row between"><span class="flabel" style="margin:0">投影片</span>${chip('選填', 'idle', 1)}</div><label class="drop ${up.slides ? 'filled' : ''}" style="display:block;margin-top:6px;cursor:pointer"><input type="checkbox" ${up.slides ? 'checked' : ''} onchange="up.slides=this.checked;renderUpload()" style="accent-color:var(--p900)"> 附上投影片 PDF（示意）<small>選填，最大 500 MB</small></label></div>` : ''}</div>${!slideOpen ? '<p class="small muted" style="margin:8px 0 0">本期初驗只收教案紙。</p>' : ''}
-      ${lockNew ? `<div class="banner locked" style="margin:14px 0 0"><b>教案組已鎖定上傳</b><p>還是可以上傳，但這份會標為「不參與驗收」，不會加入本輪驗收。</p></div>` : `<p class="small muted" style="margin:12px 0 0">按「上傳並解析」後，系統解析教案紙內容，下一步預覽。</p>`}`;
+      ${lockNew ? `<div class="banner locked" style="margin:14px 0 0"><b>教案組已鎖定上傳</b><p>還是可以上傳，但這份會標為「不參與驗收」，不會加入本輪驗收。</p></div>` : `<p class="small muted" style="margin:12px 0 0"></p>`}`;
     foot = `<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="up.step='preview';renderUpload()">上傳並解析</button>`;
   } else if (up.step === 'preview') {
     const d = up.data, cur = upCurrent();
-    body = `<div class="banner done"><b>解析成功</b><p>請確認內容，特別是期別與家別；可按「編輯內容」修改。</p></div><div class="tbl flat"><table><tbody>${[['課程名稱', d.title], ['類別', d.category], ['適用年級', d.grade], ['課程時長', `${d.minutes} 分鐘`], ['教案紙上的設計者', d.designer], ['期別', d.term], ['家別', d.family], ['課程大綱', d.outline]].map(([k, v]) => `<tr><th style="width:150px">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div><div class="banner ${cur ? 'active' : 'info'}" style="margin:14px 0 0"><b>上傳後放到：${cur ? `家內教案（${d.family}家）` : '已歸檔教案'}</b><p>${cur ? `這是本期（${state.term}）的教案，會出現在家內教案，${locked && activeRound() === '初驗' ? '因為教案組已鎖定上傳，會標為「不參與驗收」。' : '預設「本輪納入」，由家長決定是否送驗。'}` : `這是過去期別（${d.term}）的教案，不會進入本期驗收。`}</p></div><p class="field-error" id="upErr"></p>`;
+    body = `<div class="banner done"><b>解析成功</b><p>請確認期別、家別與解析內容。</p></div><div class="tbl flat"><table><tbody>${[['課程名稱', d.title], ['類別', d.category], ['適用年級', d.grade], ['課程時長', `${d.minutes} 分鐘`], ['教案紙上的設計者', d.designer], ['期別', d.term], ['家別', d.family], ['課程大綱', d.outline]].map(([k, v]) => `<tr><th style="width:150px">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div><div class="banner ${cur ? 'active' : 'info'}" style="margin:14px 0 0"><b>上傳後放到：${cur ? `家內教案（${d.family}家）` : '已歸檔教案'}</b><p>${cur ? `這是本期（${state.term}）的教案，會出現在家內教案，${locked && activeRound() === '初驗' ? '因為教案組已鎖定上傳，會標為「不參與驗收」。' : '預設「本輪納入」，由家長決定是否送驗。'}` : `這是過去期別（${d.term}）的教案，不會進入本期驗收。`}</p></div><p class="field-error" id="upErr"></p>`;
     foot = `<button class="btn" onclick="up.step='edit';renderUpload()">編輯內容</button><button class="btn primary" onclick="confirmUpload()">確認上傳</button>`;
   } else if (up.step === 'edit') {
     const d = up.data, m = me(), isEdit = up.mode === 'edit', l = isEdit ? lessonById(up.id) : null, locked = isEdit && lockApplies(l);
     body = `${isEdit ? `<div class="banner ${locked ? 'locked' : 'info'}"><b>${locked ? '教案組已鎖定上傳：只能修改文字資訊' : '編輯自己的教案'}</b><p>${locked ? '這份已加入本輪驗收，鎖定期間不能替換檔案；文字資訊可以修改。' : '替換教案紙會重新解析' + (slidesOpen() ? '；投影片選填。' : '。初驗只收教案紙。')}</p></div>
-      <div class="${slidesOpen() ? 'grid2' : ''}" style="margin-bottom:14px"><div><span class="flabel">教案紙</span><label class="drop ${up.replacePlan ? 'filled' : ''}" style="display:block;${locked ? 'opacity:.55' : ''}"><input type="checkbox" ${up.replacePlan ? 'checked' : ''} ${locked ? 'disabled' : ''} onchange="up.replacePlan=this.checked;renderUpload()" style="accent-color:var(--p900)"> 替換教案紙（示意）<small>目前：${esc(l.title)}.pdf・${esc(l.updated)}</small></label></div>${slidesOpen() ? `<div><span class="flabel">投影片</span><label class="drop ${up.slides ? 'filled' : ''}" style="display:block;${locked ? 'opacity:.55' : ''}"><input type="checkbox" ${up.slides ? 'checked' : ''} ${locked ? 'disabled' : ''} onchange="up.slides=this.checked;renderUpload()" style="accent-color:var(--p900)"> ${l.files.slides ? '已附投影片（取消勾選即移除）' : '附上投影片（示意）'}<small>選填</small></label></div>` : ''}</div>` : '<p class="small muted" style="margin-top:0">以下資訊由系統解析檔案內容產生，可修改後返回預覽。</p>'}
+      <div class="${slidesOpen() ? 'grid2' : ''}" style="margin-bottom:14px"><div><span class="flabel">教案紙</span><label class="drop ${up.replacePlan ? 'filled' : ''}" style="display:block;${locked ? 'opacity:.55' : ''}"><input type="checkbox" ${up.replacePlan ? 'checked' : ''} ${locked ? 'disabled' : ''} onchange="up.replacePlan=this.checked;renderUpload()" style="accent-color:var(--p900)"> 替換教案紙（示意）<small>目前：${esc(l.title)}.pdf・${esc(l.updated)}</small></label></div>${slidesOpen() ? `<div><span class="flabel">投影片</span><label class="drop ${up.slides ? 'filled' : ''}" style="display:block;${locked ? 'opacity:.55' : ''}"><input type="checkbox" ${up.slides ? 'checked' : ''} ${locked ? 'disabled' : ''} onchange="up.slides=this.checked;renderUpload()" style="accent-color:var(--p900)"> ${l.files.slides ? '已附投影片（取消勾選即移除）' : '附上投影片（示意）'}<small>選填</small></label></div>` : ''}</div>` : '<p class="small muted" style="margin-top:0"></p>'}
       <div class="fgrid"><label class="span2"><span class="flabel">課程名稱</span><input class="ctl full" id="ue_title" value="${esc(d.title)}"></label><label><span class="flabel">類別</span><select class="ctl full" id="ue_category">${CATEGORIES.map(c => `<option ${c === d.category ? 'selected' : ''}>${c}</option>`).join('')}</select></label><label><span class="flabel">適用年級</span><select class="ctl full" id="ue_grade">${GRADES.map(c => `<option ${c === d.grade ? 'selected' : ''}>${c}</option>`).join('')}</select></label><label><span class="flabel">課程時長（分鐘）</span><input class="ctl full" id="ue_minutes" type="number" min="10" step="5" value="${d.minutes}"></label><label><span class="flabel">教案紙上的設計者</span><input class="ctl full" id="ue_designer" value="${esc(d.designer)}"></label><label><span class="flabel">期別</span><select class="ctl full" id="ue_term" ${isEdit ? 'disabled' : ''}>${state.terms.map(t => `<option ${t.name === d.term ? 'selected' : ''}>${t.name}</option>`).join('')}</select></label><label><span class="flabel">家別</span><select class="ctl full" id="ue_family" ${isEdit ? 'disabled' : ''}>${FAMILIES.map(f => `<option ${f === d.family ? 'selected' : ''}>${f}</option>`).join('')}</select><span class="fhint">本期教案只能放在你所屬的家（${m.families.join('、') || '—'}）。</span></label><label class="span2"><span class="flabel">課程大綱</span><textarea class="ctl" id="ue_outline">${esc(d.outline)}</textarea></label></div><p class="field-error" id="upErr"></p>`;
     foot = isEdit ? `<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveEdit()">儲存變更</button>` : `<button class="btn" onclick="up.step='preview';renderUpload()">取消編輯</button><button class="btn primary" onclick="saveUploadEdit()">儲存並返回預覽</button>`;
   } else if (up.step === 'done') {
@@ -1168,7 +1148,7 @@ function lessonSearchTable(rows) {
   return rows.length ? `<div class="tbl"><table><thead><tr><th>教案名稱</th><th>撰寫者</th><th>類別</th><th>家別</th><th>期數</th><th>年級</th><th>時長</th><th style="width:60px">收藏</th></tr></thead><tbody>${rows.map(l => `<tr class="clickable" onclick="openLessonDetail(${l.id})"><td><b>${esc(l.title)}</b>${l.excellent ? ' ' + chip('優良', 'done', 1) : ''}</td><td>${esc(l.author)}</td><td>${catHtml(l.category)}</td><td>${l.family}</td><td>${l.term}</td><td>${esc(l.grade)}</td><td>${l.minutes} 分</td><td><button class="link" style="font-size:18px" onclick="event.stopPropagation();toggleFav(${l.id});renderMain()" aria-label="${state.favorites.has(l.id) ? '取消收藏' : '收藏教案'}">${state.favorites.has(l.id) ? '♥' : '♡'}</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="card empty">找不到符合條件的教案。</div>';
 }
 function toggleFav(id) { if (state.favorites.has(id)) { state.favorites.delete(id); toast('已取消收藏'); } else { state.favorites.add(id); toast('已加入收藏'); } }
-ROUTES.favorites = () => pageHead('已收藏教案', '集中查看你標記為之後想參考的教案。') + lessonSearchTable(state.lessons.filter(l => state.favorites.has(l.id) && isArchived(l)));
+ROUTES.favorites = () => pageHead('已收藏教案', '') + lessonSearchTable(state.lessons.filter(l => state.favorites.has(l.id) && isArchived(l)));
 ROUTES.search = function () {
   const q = ui.searchQ.toLowerCase(), sf = ui.sf, pool = state.lessons.filter(isArchived);
   const rows = pool.filter(l => (!q || `${l.title} ${l.author} ${l.category} ${l.family} ${l.term}`.toLowerCase().includes(q)) && (!sf.cat || l.category === sf.cat) && (!sf.fam || l.family === sf.fam) && (!sf.term || l.term === sf.term) && (!sf.grade || l.grade === sf.grade) && (!sf.min || String(l.minutes) === sf.min));
@@ -1208,11 +1188,11 @@ function renderRevision() {
     ${state.uploadLock.locked ? '<div class="banner locked"><b>教案組已鎖定上傳</b><p>目前不能上傳或替換檔案；回饋處理與修改說明仍可以儲存。</p></div>' : ''}
     <div class="flabel">1　處理初驗回饋</div>${fbList}
     <div class="flabel" style="margin-top:16px">2　上傳檔案</div>
-    <p class="small muted" style="margin:0 0 10px">教案紙與投影片必填；學習單選填。教案紙沒有改，也請上傳一份總驗用的版本。</p>
+    <p class="small muted" style="margin:0 0 10px">教案紙、投影片必填；學習單選填。</p>
     ${['plan', 'slides', 'worksheets'].map(revSlot).join('')}
     <label style="display:block;margin-top:14px"><span class="flabel">3　修改說明（給總驗驗收者看，選填）</span><textarea class="ctl" placeholder="例如：依回饋補上器材預算；活動改成分組流程；新增戶外觀察學習單。" oninput="rv.note=this.value">${esc(rv.note || '')}</textarea></label>
     <p class="field-error" id="revErr" role="alert">${esc(rv.err || '')}</p>
-    <p class="small muted" style="margin:0">家長送出總驗前，你可以重複更新；送出後會建立總驗快照並鎖定。</p>
+    <p class="small muted" style="margin:0">家長送出前可更新，送出後鎖定。</p>
   </div><div class="df"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveRevision()">儲存修改版</button></div>`);
 }
 function revFb(fid, v) { const f = feedbackOf(rv.id).find(x => x.id === fid); f.status = v; if (!['部分修改', '不修改'].includes(v)) f.reason = ''; renderRevision(); }
@@ -1236,7 +1216,7 @@ function saveRevision() {
   const warn = [pend ? `還有 ${pend} 則回饋是「待處理」。` : ''].filter(Boolean);
   const save = () => { const { id, err, ...data } = rv; state.revisions[id] = { ...data, at: NOW_SHORT, by: me().name }; l.files.slides = !!data.slides; l.updated = NOW_SHORT; state.revised[id] = true; rv = null; closeModal(); renderMain(); toast('已儲存總驗修改版，教案紙已重新解析'); };
   if (!warn.length) return save();
-  confirmDialog({ title: '仍要儲存修改版？', sub: l.title, body: `<ul style="margin-top:0">${warn.map(w => `<li>${w}</li>`).join('')}</ul><p class="small muted">可以先儲存，之後再更新；家長送出總驗前都還能改。</p>`, confirmLabel: '先儲存', cancelLabel: '返回修改', onConfirm: save });
+  confirmDialog({ title: '仍要儲存修改版？', sub: l.title, body: `<ul style="margin-top:0">${warn.map(w => `<li>${w}</li>`).join('')}</ul><p class="small muted">家長送出前可更新。</p>`, confirmLabel: '先儲存', cancelLabel: '返回修改', onConfirm: save });
 }
 
 /* ===================== 我的驗收任務 ===================== */
@@ -1258,14 +1238,14 @@ ROUTES.tasks = function () {
     const tasks = currentLessons().filter(l => isSubmitted(l, round) && assignedNames(l, round).includes(m.name));
     const done = tasks.filter(l => recordOf(round, l.id, m.name)?.submitted).length, drafting = tasks.filter(l => taskStatus(round, l.id, m.name)[0] === '驗收中').length;
     const blocked = tasks.filter(l => !recordOf(round, l.id, m.name)?.submitted && reviewConflict(l, m.name).length).length;
-    const body = !open ? `<div class="banner locked" style="margin:16px 18px"><b>${round}驗收任務尚未開放</b><p>教案組完成分配並發布公告後，這裡會出現分配給你的教案。</p></div>` : `<div class="metrics" style="padding:14px 18px 0;margin:0 0 14px"><div class="metric"><small>待驗收</small><b>${tasks.length - done - drafting - blocked}<span> 份</span></b></div><div class="metric"><small>驗收中（已暫存）</small><b>${drafting}<span> 份</span></b></div><div class="metric"><small>已完成</small><b>${done}<span> 份</span></b><div class="trend">本輪共 ${tasks.length} 份</div></div></div><p class="small muted" style="margin:0 18px 12px">按「暫存」會變成驗收中；按「完成」後，在教案組鎖定結果前仍可以回來修改。截止時間由教案組在群組公告。</p><div class="tbl flat" style="border-width:1px 0 0;border-radius:0"><table><thead><tr><th>教案</th><th>家別</th><th>檔案</th><th>任務狀態</th><th></th></tr></thead><tbody>${tasks.map(l => {
+    const body = !open ? `<div class="banner locked" style="margin:16px 18px"><b>${round}驗收任務尚未開放</b><p>尚無驗收任務。</p></div>` : `<div class="metrics" style="padding:14px 18px 0;margin:0 0 14px"><div class="metric"><small>待驗收</small><b>${tasks.length - done - drafting - blocked}<span> 份</span></b></div><div class="metric"><small>驗收中（已暫存）</small><b>${drafting}<span> 份</span></b></div><div class="metric"><small>已完成</small><b>${done}<span> 份</span></b><div class="trend">本輪共 ${tasks.length} 份</div></div></div><p class="small muted" style="margin:0 18px 12px">結果鎖定前、驗收截止前可修改。</p><div class="tbl flat" style="border-width:1px 0 0;border-radius:0"><table><thead><tr><th>教案</th><th>家別</th><th>檔案</th><th>任務狀態</th><th></th></tr></thead><tbody>${tasks.map(l => {
       const r = recordOf(round, l.id, m.name), completed = !!r?.submitted, drafting = !completed && !!r?.draftSavedAt, conflict = completed ? [] : reviewConflict(l, m.name);
       const locked = wsLocked(round, l.id);
       const st = conflict.length ? `${chip('不能驗收', 'alert')}<small>你是這份教案的撰寫者；已提醒教案組長改派</small>` : completed ? `${chip('已完成', 'done')}<small>${locked ? '結果已鎖定' : `${r.updatedAt ? '修改於 ' + r.updatedAt : '完成於 ' + r.submittedAt}・鎖定前可修改`}</small>` : drafting ? `${chip('驗收中', 'active')}<small>暫存於 ${r.draftSavedAt}</small>` : chip('待驗收', 'info');
       const btn = conflict.length ? '<button class="btn sm" disabled>無法驗收</button>' : `<button class="btn sm ${completed ? '' : 'primary'}" onclick="openWorkspace(${l.id},'${round}')">${completed ? (locked ? '查看驗收' : '查看／修改') : drafting ? '繼續驗收' : '開始驗收'}</button>`;
       return `<tr data-row="${l.id}"><td><b>${esc(l.title)}</b>${sameFamily(l, m.name) ? ' ' + chip('同家教案', 'active', 1) : ''}<small>${esc(l.category)}・${info(l)}</small></td><td>${l.family}</td><td><button class="link-file" onclick="previewFile(${l.id},'教案紙')">送出版本</button>${round === '總驗' ? `<small>${fileSummary(l)}</small>` : ''}</td><td>${st}</td><td style="text-align:right">${btn}</td></tr>`;
     }).join('') || `<tr><td colspan="5" class="empty">這一輪沒有分配給你的教案。</td></tr>`}</tbody></table></div>`;
-    sections.push(`<section class="card" style="padding:0;overflow:hidden"><div class="card-head" style="padding:16px 18px 0"><div><div class="ct">待驗收教案</div><div class="cd">分配給我驗收的教案；不會分到自己寫的教案，同家的教案會另外標示。</div></div>${chip('驗收者・' + m.name, 'info')}</div>${body}</section>`);
+    sections.push(`<section class="card" style="padding:0;overflow:hidden"><div class="card-head" style="padding:16px 18px 0"><div><div class="ct">待驗收教案</div><div class="cd"></div></div>${chip('驗收者・' + m.name, 'info')}</div>${body}</section>`);
   }
   return pageHead('我的驗收任務', `${state.term}・依你的角色顯示自己教案的結果與分配給你的驗收工作。`) + `<div class="tabs">${ROUNDS.map(r => `<button class="${r === round ? 'on' : ''}" onclick="ui.taskRound='${r}';renderMain()">${r}</button>`).join('')}</div>` + sections.join('');
 };
@@ -1309,7 +1289,7 @@ function tryCloseWorkspace() {
   const completed = !!recordOf(ws.round, ws.id, me().name)?.submitted;
   choiceDialog({
     title: '有尚未儲存的變更', sub: lessonById(ws.id).title,
-    body: `<p style="margin-top:0">${completed ? '你修改了已完成的驗收。要更新結果嗎？不更新的話，教案組看到的仍是上次完成的內容。' : '直接離開不會保留這次的變更。要先暫存嗎？暫存後任務狀態會是「驗收中」。'}</p>`,
+    body: `<p style="margin-top:0">${completed ? '要更新結果嗎？否則保留上次完成的內容。' : '離開將捨棄變更。要先暫存嗎？'}</p>`,
     buttons: [{ label: '繼續編輯' }, { label: '不儲存，直接離開', cls: 'danger', fn: closeWorkspace }, completed ? { label: '更新結果', cls: 'primary', fn: completeWs } : { label: '暫存並離開', cls: 'primary', fn: () => saveDraftWs(() => { closeWorkspace(); toast('已暫存，任務狀態為「驗收中」'); }) }]
   });
 }
@@ -1329,7 +1309,7 @@ function wsBanner(rec) {
 function initialFormHtml(std, draft, readonly, previewOnly) {
   const dis = readonly ? 'disabled' : '', score = scoreOf(draft.checked, std), raw = rawScore(draft.checked, std), [band, kind] = bandOf(score, std.scoring);
   return `<div class="rv" ${previewOnly ? 'data-preview' : ''}>
-    <div class="banner active"><b>驗收定位：把關教案品質的底線</b><p>勾選「未達標」的項目，系統依固定權重自動計算加權分數；沒有缺失的項目不需勾選。</p></div>
+    <div class="banner active"><b>驗收定位：把關教案品質的底線</b><p>勾選未達標項目，自動計算分數。</p></div>
     <div class="rv-score"><div class="row between" style="align-items:flex-end"><div><small>${readonly ? '提交的加權分數' : '試算加權分數'}</small><span class="num" data-score>${fmt(score)}</span></div><span class="chip ${kind}" data-band>${band}</span></div><div class="hint" data-formula>${std.scoring.base} −（各類未達標項目 × 對應扣分）= ${fmt(raw)}${raw < 0 ? '，最低以 0 分計' : ''}</div></div>
     ${groupItems(std.items).map(([cat, items], i) => { const vals = uniq(items.map(x => x.deduction)), uni = vals.length === 1 ? vals[0] : null; return `<section class="rv-sec"><div class="rv-head"><div><h4>${i + 1}. ${esc(cat)}</h4><p>請勾選未達標項目；若無缺失不需勾選。</p></div>${uni !== null ? chip(`每項 −${uni} 分`, 'active', 1) : ''}</div><div class="rv-items">${items.map(it => `<label class="rv-item"><input type="checkbox" data-item="${it.id}" data-ded="${it.deduction}" ${(draft.checked || []).includes(it.id) ? 'checked' : ''} ${dis}><span>${esc(it.label)}</span>${uni === null ? `<span class="ded">−${it.deduction}</span>` : '<span></span>'}</label>`).join('')}${previewOnly ? '' : `<span class="rv-field">補充說明（勾選時建議填寫）</span><textarea class="ctl" data-note="${esc(cat)}" ${dis} placeholder="留下具體、可修改的說明…">${esc(draft.notes?.[cat] || '')}</textarea>`}</div></section>`; }).join('')}
     <section class="rv-sec"><div class="rv-head"><h4>其他參考回饋</h4><p>非必填、不影響分數</p></div><div class="rv-items" style="padding-top:12px"><span class="rv-field" style="margin-top:0">整體評語（會給作者看到）</span><textarea class="ctl" id="rvOverall" ${dis} placeholder="驗收標準沒有涵蓋的細節、其他想法或鼓勵…">${esc(draft.overall || '')}</textarea><span class="rv-field">內部備註（只有教案組看得到）</span><textarea class="ctl" id="rvInternal" ${dis}>${esc(draft.internal || '')}</textarea></div></section>
@@ -1383,7 +1363,7 @@ function openFinal(l) {
   const name = me().name, rec = recordOf('總驗', l.id, name) || {}, readonly = ws.locked, std = stdVersion('總驗', versionFor(l, '總驗')), dis = readonly ? 'disabled' : '', fb = feedbackOf(l.id).filter(f => !f.comment);
   const imp = fb.length ? fb.map(f => `<div class="feedback-item"><div class="row between" style="align-items:flex-start"><div><b>${esc(f.criterion)}</b> ${feedbackSource(l, f) ? chip(feedbackSource(l, f) + '提出', 'idle', 1) : ''}<div style="margin-top:4px" class="small">${esc(f.text)}</div></div>${chip('作者：' + f.status, f.status === '已修改' ? 'done' : f.status === '待處理' ? 'active' : 'info', 1)}</div>${f.reason ? `<div class="small muted" style="margin-top:6px">作者處理說明：${esc(f.reason)}</div>` : ''}<div class="row" style="margin-top:8px"><span class="small muted">總驗確認</span><select class="ctl" data-imp="${f.id}" ${dis}><option value="">請選擇</option>${['已改善', '仍有問題', '接受部分修改說明', '接受不修改說明'].map(v => `<option ${rec.improvements?.[f.id] === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div></div>`).join('') : '<div class="banner done" style="margin:0"><b>初驗沒有需要追蹤的修改回饋</b><p>請直接進行教案紙與投影片檢核。</p></div>';
   const verdict = (key, label, allowNone) => { const v = rec[key] || (allowNone && !l.files.slides ? '未附' : ''); return `<section class="rv-sec" style="padding:12px 14px"><div class="row between"><h4 style="margin:0;font-size:15px">${label}</h4>${allowNone && !l.files.slides ? chip('未附', 'alert') : `<div class="rv-verdict" data-verdict="${key}">${['通過', '未通過'].map(x => `<button type="button" class="${v === x ? 'on ' : ''}${x === '通過' ? 'pass' : 'fail'}" ${dis} onclick="setVerdict(this,'${key}','${x}')">${x}</button>`).join('')}</div>`}</div><div data-reason="${key}" ${v === '未通過' ? '' : 'hidden'}><span class="rv-field">未通過原因（必填）</span><textarea class="ctl" id="rs_${key}" ${dis}>${esc(rec[key + 'Reason'] || '')}</textarea></div></section>`; };
-  openModal(`<div class="dh"><div><small>${state.term}・總驗・${l.family}家</small><b>${esc(l.title)}</b></div><button class="x" onclick="tryCloseWorkspace()" aria-label="關閉">×</button></div><div class="db"><div class="split"><div>${docPreview(l, '總驗')}${revisionPanel(l)}</div><div id="rvForm" class="rv">${wsBanner(rec)}<div class="banner active"><b>總驗定位：確認初驗問題是否改善，並檢查實際上課用投影片</b><p>不重新跑初驗計分；分別判定教案紙與投影片是否通過，未通過時理由必填。</p></div><p class="rv-part">一、初驗改善追蹤</p>${imp}<p class="rv-part">二、投影片與教案紙檢核</p>${groupItems(std.items).map(([cat, items]) => `<section class="rv-sec"><div class="rv-head"><h4>${esc(cat)}</h4>${readonly ? '' : `<button class="link-btn" type="button" onclick="this.closest('.rv-sec').querySelectorAll('input').forEach(i=>i.checked=true);markDirty()">本區全部通過</button>`}</div><p class="rv-note">檢核清單只是對照用，系統記錄的是下方的教案紙／投影片判定。</p><div class="rv-items">${items.map(it => `<label class="rv-item final"><input type="checkbox" data-check="${it.id}" ${rec.checks?.[it.id] ? 'checked' : ''} ${dis}><span>${esc(it.label)}</span><span></span></label>`).join('')}</div></section>`).join('')}<p class="rv-part">三、本輪驗收判定</p><div class="rv-grid">${verdict('plan', '教案紙判定')}${verdict('slides', '投影片判定', true)}</div><span class="rv-field">整體評語（會給作者看到，非必填）</span><textarea class="ctl" id="rvOverall" ${dis}>${esc(rec.overall || '')}</textarea></div></div></div><div class="df">${wsFoot()}</div>`, 'xl', { guard: tryCloseWorkspace });
+  openModal(`<div class="dh"><div><small>${state.term}・總驗・${l.family}家</small><b>${esc(l.title)}</b></div><button class="x" onclick="tryCloseWorkspace()" aria-label="關閉">×</button></div><div class="db"><div class="split"><div>${docPreview(l, '總驗')}${revisionPanel(l)}</div><div id="rvForm" class="rv">${wsBanner(rec)}<div class="banner active"><b>總驗定位：確認初驗問題是否改善，並檢查實際上課用投影片</b><p>教案紙、投影片分別判定；未通過須填理由。</p></div><p class="rv-part">一、初驗改善追蹤</p>${imp}<p class="rv-part">二、投影片與教案紙檢核</p>${groupItems(std.items).map(([cat, items]) => `<section class="rv-sec"><div class="rv-head"><h4>${esc(cat)}</h4>${readonly ? '' : `<button class="link-btn" type="button" onclick="this.closest('.rv-sec').querySelectorAll('input').forEach(i=>i.checked=true);markDirty()">本區全部通過</button>`}</div><p class="rv-note">檢核清單供參考；請完成下方判定。</p><div class="rv-items">${items.map(it => `<label class="rv-item final"><input type="checkbox" data-check="${it.id}" ${rec.checks?.[it.id] ? 'checked' : ''} ${dis}><span>${esc(it.label)}</span><span></span></label>`).join('')}</div></section>`).join('')}<p class="rv-part">三、本輪驗收判定</p><div class="rv-grid">${verdict('plan', '教案紙判定')}${verdict('slides', '投影片判定', true)}</div><span class="rv-field">整體評語（會給作者看到，非必填）</span><textarea class="ctl" id="rvOverall" ${dis}>${esc(rec.overall || '')}</textarea></div></div></div><div class="df">${wsFoot()}</div>`, 'xl', { guard: tryCloseWorkspace });
   if (!readonly) { const f = $('rvForm'); f.oninput = markDirty; f.onchange = markDirty; }
 }
 function setVerdict(btn, key, v) { const box = btn.closest('[data-verdict]'); box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn)); box.dataset.value = v; document.querySelector(`[data-reason="${key}"]`).hidden = v !== '未通過'; markDirty(); }
@@ -1406,10 +1386,10 @@ const STEPS = [['submit', '送件'], ['assign', '分配與發布'], ['progress',
 ROUTES['admin-review'] = function () {
   if (!ADMIN_TABS.some(([k]) => k === ui.adminTab)) ui.adminTab = 'overview';
   const tab = ui.adminTab;
-  return pageHead('本期驗收管理', `${state.term}・從送件、分配、驗收到公告結果，依輪次一步一步完成。`) +
+  return pageHead('本期驗收管理', `${state.term}`) +
     `<div class="tabs">${ADMIN_TABS.map(([k, t]) => `<button class="${k === tab ? 'on' : ''}" onclick="ui.adminTab='${k}';ui.assignEditing=false;ui.selAssign.clear();ui.selResults.clear();renderMain()">${t}${k !== 'overview' && roundOpen(k) && !state.resultsPublished[k] ? ` <span class="tab-dot" aria-hidden="true"></span>` : ''}</button>`).join('')}</div>${tab === 'overview' ? overviewPage() : managedRound(tab)}`;
 };
-ROUTES.standards = () => pageHead('驗收標準', `${state.term}・制定與採用本期初驗、總驗的評分標準；已分配的任務維持原版本。`) + standardsPage();
+ROUTES.standards = () => pageHead('驗收標準', `${state.term}・已分配任務維持原版本`) + standardsPage();
 
 /* ---------- 步驟狀態 ---------- */
 const expectedFamilies = round => FAMILIES.filter(f => submission(round, f) || familyLessons(f).some(l => round === '初驗' ? willSubmit(l, round) : isSubmitted(l, '初驗')));
@@ -1446,7 +1426,7 @@ function stepper(round) {
   return `<ol class="stepper" aria-label="${round}步驟">${STEPS.map(([k, t], i) => { const av = stepAvail(round, k), done = stepDone(round, k); return `<li class="${k === sel ? 'on' : ''}${done ? ' done' : ''}${av ? '' : ' off'}"><button ${av ? '' : 'disabled'} ${k === sel ? 'aria-current="step"' : ''} title="${av ? '' : esc(stepWhy(round, k))}" onclick="ui.roundStep['${round}']='${k}';ui.assignEditing=false;ui.selAssign.clear();renderMain()"><span class="n">${done ? '✓' : i + 1}</span><span class="t"><b>${t}${k === cur && !done ? ' <em>目前</em>' : ''}</b><small>${av ? stepMeta(round, k) : esc(stepWhy(round, k))}</small></span></button></li>`; }).join('')}</ol>`;
 }
 function managedRound(round) {
-  if (!roundOpen(round)) return `${stepper(round)}<div class="banner locked"><b>總驗尚未開始</b><p>初驗結果公告後，撰寫者上傳總驗修改版、家長送出總驗，這裡才會開始。</p></div>`;
+  if (!roundOpen(round)) return `${stepper(round)}<div class="banner locked"><b>總驗尚未開始</b><p>初驗結果公布、家長送出後開放。</p></div>`;
   const s = shownStep(round), body = s === 'assign' ? assignPage(round) : s === 'progress' ? progressPage(round) : s === 'results' ? resultsPage(round) : submissionsPage(round);
   return stepper(round) + body;
 }
@@ -1459,13 +1439,13 @@ function overviewPage() {
     return `<div class="card"><div class="card-head"><div><div class="ct">${r}</div><div class="cd">${open ? `送驗 ${arr.length} 份・${stepMeta(r, 'progress')}・${stepMeta(r, 'results')}` : '初驗結果公告後開始'}</div></div>${status}</div><ol class="mini-steps">${STEPS.map(([k, t]) => `<li class="${stepDone(r, k) ? 'done' : open && k === cur ? 'on' : ''}"><b>${t}</b><small>${open && stepAvail(r, k) ? stepMeta(r, k) : '—'}</small></li>`).join('')}</ol><button class="btn sm primary" style="margin-top:12px" ${open ? '' : 'disabled'} onclick="ui.adminTab='${r}';ui.roundStep['${r}']=null;renderMain()">前往${r}</button></div>`;
   };
   const std = ROUNDS.map(r => { const v = stdCurrent(r); return `<li><b>${r}標準 v${v.version}</b><small>${esc(v.source || '')}・採用 ${esc(v.adopted || '')}</small></li>`; }).join('');
-  return `<div class="grid2">${card('初驗')}${card('總驗')}</div><div class="grid2"><div class="card"><div class="card-head"><div><div class="ct">驗收標準</div><div class="cd">驗收者看到的表單與計分方式；已分配的任務維持原版本。</div></div></div><ul class="plain-list">${std}</ul><button class="btn sm" style="margin-top:12px" onclick="go('standards')">管理驗收標準</button></div>${uploadSettings()}</div>`;
+  return `<div class="grid2">${card('初驗')}${card('總驗')}</div><div class="grid2"><div class="card"><div class="card-head"><div><div class="ct">驗收標準</div><div class="cd">已分配任務維持原版本。</div></div></div><ul class="plain-list">${std}</ul><button class="btn sm" style="margin-top:12px" onclick="go('standards')">管理驗收標準</button></div>${uploadSettings()}</div>`;
 }
 
 /* ---------- S11 上傳設定 ---------- */
 function uploadSettings() {
   const L = state.uploadLock;
-  return `<div class="card" style="max-width:760px"><div class="card-head"><div><div class="ct">本期教案上傳</div><div class="cd">全團一個開關，只鎖「加入本輪驗收」的教案：不能替換檔案，新上傳的本期教案會標為「不參與驗收」。不參與驗收的教案、過去期別、家長送出與驗收都不受影響。</div></div>${L.locked ? chip('已鎖定', 'locked') : chip('開放中', 'done')}</div><p style="margin:0 0 14px">${L.locked ? '目前加入本輪驗收的教案不能替換檔案；不參與驗收的教案照常上傳與編輯。' : '撰寫者可以在家內教案或已歸檔教案上傳本期教案。'}</p><div class="row between"><span class="small muted">最後一次：${esc(L.by)}於 ${esc(L.at)} ${L.locked ? '鎖定' : '開放'}上傳</span><button class="btn ${L.locked ? 'primary' : 'danger'}" onclick="toggleLock()">${L.locked ? '重新開放上傳' : '鎖定上傳'}</button></div></div><div class="banner info" style="max-width:760px;margin-top:14px"><b>沒有截止時間設定</b><p>截止提醒目前用 LINE 群組公告；是否在系統內加入 DDL 提醒，之後再討論。開放與鎖定都由組長手動切換，不會自動到期。</p></div>`;
+  return `<div class="card" style="max-width:760px"><div class="card-head"><div><div class="ct">本期教案上傳</div><div class="cd">鎖定送驗教案的換檔；新上傳教案不參與本輪驗收。</div></div>${L.locked ? chip('已鎖定', 'locked') : chip('開放中', 'done')}</div><p style="margin:0 0 14px">${L.locked ? '目前加入本輪驗收的教案不能替換檔案；不參與驗收的教案照常上傳與編輯。' : '撰寫者可以在家內教案或已歸檔教案上傳本期教案。'}</p><div class="row between"><span class="small muted">最後一次：${esc(L.by)}於 ${esc(L.at)} ${L.locked ? '鎖定' : '開放'}上傳</span><button class="btn ${L.locked ? 'primary' : 'danger'}" onclick="toggleLock()">${L.locked ? '重新開放上傳' : '鎖定上傳'}</button></div></div><div class="banner info" style="max-width:760px;margin-top:14px"><b>沒有截止時間設定</b><p></p></div>`;
 }
 function toggleLock() {
   const L = state.uploadLock;
@@ -1482,7 +1462,7 @@ function stdDraft() { const r = ui.stdRound; if (!state.stdDraft[r]) { const c =
 function scoringBoxes(s) { return `<div class="score-grid">${[[`> ${s.excellent}`, '潛力優良'], [`${s.pass}～${s.excellent}`, '通過（含兩端）'], [`≥ ${s.discussion}、< ${s.pass}`, '待討論'], [`< ${s.discussion}`, '未通過']].map(([r, n]) => `<div class="score-box"><b>${r}</b><small>${n}</small></div>`).join('')}</div>`; }
 function stdFormPreview(std, round) {
   if (round === '初驗') return initialFormHtml(std, { checked: [], notes: {}, overall: '', internal: '' }, false, true);
-  return `<div class="rv"><div class="banner active"><b>總驗定位：確認初驗問題是否改善，並檢查實際上課用投影片</b><p>不重新跑初驗計分；分別判定教案紙與投影片是否通過，未通過時理由必填。</p></div><p class="rv-part">一、初驗改善追蹤</p><section class="rv-sec" style="padding:12px 14px"><span class="muted small">依各教案的初驗回饋自動帶入，這裡不需設定。</span></section><p class="rv-part">二、投影片與教案紙檢核</p>${groupItems(std.items).map(([cat, items]) => `<section class="rv-sec"><div class="rv-head"><h4>${esc(cat)}</h4><span class="link-btn">本區全部通過</span></div><p class="rv-note">檢核清單只是對照用，系統記錄的是下方的教案紙／投影片判定。</p><div class="rv-items">${items.map(it => `<label class="rv-item final"><input type="checkbox"><span>${esc(it.label || '尚未填寫')}</span><span></span></label>`).join('')}</div></section>`).join('')}<p class="rv-part">三、本輪驗收判定</p><div class="rv-grid">${['教案紙判定', '投影片判定'].map(t => `<section class="rv-sec" style="padding:12px 14px"><div class="row between"><h4 style="margin:0;font-size:15px">${t}</h4><div class="rv-verdict"><button type="button" class="on pass">通過</button><button type="button">未通過</button></div></div></section>`).join('')}</div></div>`;
+  return `<div class="rv"><div class="banner active"><b>總驗定位：確認初驗問題是否改善，並檢查實際上課用投影片</b><p>教案紙、投影片分別判定；未通過須填理由。</p></div><p class="rv-part">一、初驗改善追蹤</p><section class="rv-sec" style="padding:12px 14px"><span class="muted small">依各教案的初驗回饋自動帶入，這裡不需設定。</span></section><p class="rv-part">二、投影片與教案紙檢核</p>${groupItems(std.items).map(([cat, items]) => `<section class="rv-sec"><div class="rv-head"><h4>${esc(cat)}</h4><span class="link-btn">本區全部通過</span></div><p class="rv-note">檢核清單供參考；請完成下方判定。</p><div class="rv-items">${items.map(it => `<label class="rv-item final"><input type="checkbox"><span>${esc(it.label || '尚未填寫')}</span><span></span></label>`).join('')}</div></section>`).join('')}<p class="rv-part">三、本輪驗收判定</p><div class="rv-grid">${['教案紙判定', '投影片判定'].map(t => `<section class="rv-sec" style="padding:12px 14px"><div class="row between"><h4 style="margin:0;font-size:15px">${t}</h4><div class="rv-verdict"><button type="button" class="on pass">通過</button><button type="button">未通過</button></div></div></section>`).join('')}</div></div>`;
 }
 function bindPreviewScoring() { document.querySelectorAll('.rv[data-preview]').forEach(box => { box.onchange = e => { if (e.target.dataset.item) refreshScore(box, ui.stdView === 'manual' ? stdDraft() : stdCurrent(ui.stdRound)); }; }); }
 afterHooks.push(bindPreviewScoring);
@@ -1494,16 +1474,16 @@ function standardsPage() {
   const c = stdCurrent(r), assigned = Object.values(state.assign[r]);
   return head + `<div class="card version-card"><div class="row between"><div><b class="ct">${esc(c.name)}</b> ${chip('v' + c.version, 'active', 1)}</div><span class="muted small">${c.items.length} 項檢核・${state.standards[r].versions.length} 個版本</span></div><div class="meta-grid"><div><small>適用輪次</small><b>${r}</b></div><div><small>制定方式</small><b>${esc(c.source)}</b></div><div><small>採用時間</small><b>${esc(c.adopted)}</b></div><div><small>採用者</small><b>${esc(c.by)}</b></div></div></div>
   <div class="card"><div class="ct">${r === '初驗' ? '計分方式與結果門檻' : '總驗判定方式'}</div>${r === '初驗' ? `<p class="formula">評分 = 底分 <b>${c.scoring.base}</b> − 各未達標項目的扣分加總；最低 0 分</p>${scoringBoxes(c.scoring)}` : '<p class="small muted">教案紙與投影片各自判定「通過／未通過」；未通過需填寫理由。總驗的投影片是必要的；學習單選填，和教案紙一起判定，不另外給結果。</p>'}</div>
-  <div class="card"><div class="ct">驗收者看到的表單</div><div class="cd" style="margin-bottom:12px">和「我的驗收任務」的驗收表單相同，可以試著勾選看分數變化；不會儲存。</div>${stdFormPreview(c, r)}</div>
+  <div class="card"><div class="ct">驗收者看到的表單</div><div class="cd" style="margin-bottom:12px">預覽不會儲存。</div>${stdFormPreview(c, r)}</div>
   <div class="banner locked" style="margin-top:14px"><b>任務使用分配當下的版本</b><p>新分配的任務採用 v${c.version}；已分配的 ${assigned.length} 份任務保留各自版本（${uniq(assigned.map(a => 'v' + a.version)).join('、') || '—'}）。</p></div>
   <div class="entry-grid"><div class="card entry-card"><span class="entry-icon">✎</span><div><h3>人工編輯標準</h3><p>沿用目前版本，逐項編輯內容、計分與門檻。</p><button class="btn primary sm" onclick="ui.stdView='manual';renderMain()">${state.stdDraft[r] ? '繼續編輯草稿' : '以目前版本建立草稿'}</button></div></div><div class="card entry-card"><span class="entry-icon">↑</span><div><h3>匯入企劃書制定標準</h3><p>由後台解析文件，檢查對應欄位與來源後建立草稿。</p><button class="btn sm" onclick="ui.stdView='import';renderMain()">匯入企劃書</button></div></div></div>`;
 }
 function stdEditor() {
   const r = ui.stdRound, d = stdDraft(), c = stdCurrent(r);
   return `<div class="row between" style="margin-bottom:12px"><div><h2 style="margin:0;font-size:18px">${d.source === '人工編輯' ? '人工編輯評分標準' : '匯入草稿・檢查與修正'}</h2><p class="small muted" style="margin:4px 0 0">${r}・草稿 v${c.version + 1}，以目前 v${c.version} 為基礎。草稿來源：${esc(d.source)}。尚未採用，不會影響本期評分。</p></div><button class="btn" onclick="ui.stdView='current';renderMain()">返回檢視（保留草稿）</button></div>
-  <div class="card"><div class="ct" style="margin-bottom:12px">標準內容</div><label><span class="flabel">版本名稱</span><input class="ctl full" value="${esc(d.name)}" oninput="stdDraft().name=this.value"></label>${r === '初驗' ? `<div class="fgrid" style="margin-top:12px;grid-template-columns:repeat(4,1fr)">${[['base', '底分'], ['excellent', '潛力優良（大於）'], ['pass', '通過（大於或等於）'], ['discussion', '待討論（大於或等於）']].map(([k, t]) => `<label><span class="flabel">${t}</span><input class="ctl full" type="number" min="0" step="0.5" value="${d.scoring[k] ?? ''}" oninput="stdDraft().scoring['${k}']=this.value===''?null:+this.value;refreshStdPreview()"></label>`).join('')}</div>` : '<p class="small muted" style="margin:12px 0 0">總驗不使用底分或分數門檻；教案紙與投影片各自判定通過／未通過，未通過時須填理由。投影片未附時顯示「未附（選填）」。</p>'}<p class="field-error" id="scoreErr"></p></div>
+  <div class="card"><div class="ct" style="margin-bottom:12px">標準內容</div><label><span class="flabel">版本名稱</span><input class="ctl full" value="${esc(d.name)}" oninput="stdDraft().name=this.value"></label>${r === '初驗' ? `<div class="fgrid" style="margin-top:12px;grid-template-columns:repeat(4,1fr)">${[['base', '底分'], ['excellent', '潛力優良（大於）'], ['pass', '通過（大於或等於）'], ['discussion', '待討論（大於或等於）']].map(([k, t]) => `<label><span class="flabel">${t}</span><input class="ctl full" type="number" min="0" step="0.5" value="${d.scoring[k] ?? ''}" oninput="stdDraft().scoring['${k}']=this.value===''?null:+this.value;refreshStdPreview()"></label>`).join('')}</div>` : '<p class="small muted" style="margin:12px 0 0">教案紙、投影片分別判定；未通過須填理由。</p>'}<p class="field-error" id="scoreErr"></p></div>
   <div class="card"><div class="row between" style="margin-bottom:10px"><div class="ct">檢核項目</div><button class="btn sm" onclick="addStdItem()">＋ 新增項目</button></div><div class="tbl flat rubric-table"><table><thead><tr><th style="width:150px">${r === '初驗' ? '類別' : '判定對象'}</th><th>檢核項目</th>${r === '初驗' ? '<th style="width:90px">扣分</th>' : ''}<th style="width:70px"></th></tr></thead><tbody>${d.items.map((it, i) => `<tr><td>${r === '初驗' ? `<input class="ctl" value="${esc(it.category)}" aria-label="第 ${i + 1} 項類別" oninput="stdDraft().items[${i}].category=this.value;refreshStdPreview()">` : `<select class="ctl" aria-label="第 ${i + 1} 項判定對象" onchange="stdDraft().items[${i}].category=this.value;refreshStdPreview()">${['教案紙', '投影片'].map(x => `<option ${x === it.category ? 'selected' : ''}>${x}</option>`).join('')}</select>`}</td><td><textarea class="ctl" aria-label="第 ${i + 1} 項內容" oninput="stdDraft().items[${i}].label=this.value;refreshStdPreview()">${esc(it.label)}</textarea></td>${r === '初驗' ? `<td><input class="ctl" type="number" min="0" step="0.5" value="${it.deduction ?? ''}" aria-label="第 ${i + 1} 項扣分" oninput="stdDraft().items[${i}].deduction=this.value===''?null:+this.value;refreshStdPreview()"></td>` : ''}<td><button class="btn danger sm" onclick="stdDraft().items.splice(${i},1);renderMain()">移除</button></td></tr>`).join('')}</tbody></table></div><p class="field-error" id="itemErr"></p></div>
-  <div class="card preview-side"><div class="ct">驗收者表單預覽</div><div class="cd" style="margin-bottom:12px">和驗收者在「我的驗收任務」看到的表單相同，可以試著勾選。修改會保留在草稿，確認採用前不影響本期版本。</div><div id="stdPreview">${stdFormPreview(d, r)}</div></div>
+  <div class="card preview-side"><div class="ct">驗收者表單預覽</div><div class="cd" style="margin-bottom:12px">採用前不影響本期版本。</div><div id="stdPreview">${stdFormPreview(d, r)}</div></div>
   <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" onclick="discardDraft()">捨棄草稿</button><button class="btn primary" onclick="checkAndAdopt()">檢查變更並採用</button></div>`;
 }
 function refreshStdPreview() { const p = $('stdPreview'); if (p) { p.innerHTML = stdFormPreview(stdDraft(), ui.stdRound); bindPreviewScoring(); } }
@@ -1536,9 +1516,9 @@ function checkAndAdopt() {
 function stdImport() {
   const r = ui.stdRound, im = state.stdImport[r];
   const fields = r === '初驗' ? [['底分', '32', '第 6 頁'], ['潛力優良／通過／待討論', '30／25／20', '第 6 頁'], ['四大類別與檢核項目', '20 項，含扣分值', '第 6～7 頁']] : [['判定方式', '教案紙與投影片分開判斷', '第 8 頁'], ['判定對象與檢核項目', '10 項，不採扣分制', '第 8～9 頁']];
-  return `<div class="row between" style="margin-bottom:12px"><div><h2 style="margin:0;font-size:18px">匯入企劃書制定標準</h2><p class="small muted" style="margin:4px 0 0">文件上傳 → 後台解析 → 檢查與修正 → 確認採用</p></div><button class="btn" onclick="ui.stdView='current';renderMain()">返回本期採用標準</button></div>
+  return `<div class="row between" style="margin-bottom:12px"><div><h2 style="margin:0;font-size:18px">匯入企劃書制定標準</h2><p class="small muted" style="margin:4px 0 0">上傳 → 確認內容 → 採用</p></div><button class="btn" onclick="ui.stdView='current';renderMain()">返回本期採用標準</button></div>
   <div class="parse-steps"><span class="on">01 選擇企劃書</span><span class="${im.parsed ? 'on' : ''}">02 解析與欄位對應</span><span class="${im.reviewed ? 'on' : ''}">03 檢查後帶入草稿</span></div>
-  <div class="card"><div class="ct">上傳教案組企劃書</div><div class="cd">預計支援 PDF、DOCX；此原型只示意選檔與解析，不讀取檔案內容。</div><div class="row wrap" style="margin-top:12px"><button class="btn" onclick="state.stdImport['${r}']={file:'教案組企劃書_${state.term.replace(' ', '')}.pdf',parsed:false,reviewed:false};renderMain()">使用示意企劃書</button><span class="small ${im.file ? '' : 'muted'}">${esc(im.file || '尚未選擇企劃書')}</span></div><div class="row" style="margin-top:12px"><button class="btn primary" ${im.file ? '' : 'disabled'} onclick="state.stdImport['${r}'].parsed=true;state.stdImport['${r}'].reviewed=false;renderMain()">解析企劃書（示意）</button><button class="btn" ${im.file ? '' : 'disabled'} onclick="state.stdImport['${r}'].parsed=false;renderMain();$('parseErr').textContent='解析失敗：無法辨識評分標準段落。請重新選檔、重試，或改用人工編輯；目前採用標準不受影響。'">預覽解析失敗</button></div><p class="field-error" id="parseErr"></p></div>
+  <div class="card"><div class="ct">上傳教案組企劃書</div><div class="cd">PDF、DOCX</div><div class="row wrap" style="margin-top:12px"><button class="btn" onclick="state.stdImport['${r}']={file:'教案組企劃書_${state.term.replace(' ', '')}.pdf',parsed:false,reviewed:false};renderMain()">使用示意企劃書</button><span class="small ${im.file ? '' : 'muted'}">${esc(im.file || '尚未選擇企劃書')}</span></div><div class="row" style="margin-top:12px"><button class="btn primary" ${im.file ? '' : 'disabled'} onclick="state.stdImport['${r}'].parsed=true;state.stdImport['${r}'].reviewed=false;renderMain()">解析企劃書（示意）</button><button class="btn" ${im.file ? '' : 'disabled'} onclick="state.stdImport['${r}'].parsed=false;renderMain();$('parseErr').textContent='解析失敗：無法辨識評分標準段落。請重新選檔、重試，或改用人工編輯；目前採用標準不受影響。'">預覽解析失敗</button></div><p class="field-error" id="parseErr"></p></div>
   ${im.parsed ? `<div class="card"><div class="row between"><div class="ct">解析結果與系統欄位對應</div>${chip('待人工確認', 'active')}</div><p class="small muted">來源：${esc(im.file)}・${r}標準・示意解析結果</p><div class="tbl flat"><table><thead><tr><th>系統欄位</th><th>解析內容</th><th>文件出處</th><th>檢查狀態</th></tr></thead><tbody>${fields.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td><td>${chip('已對應', 'done', 1)}</td></tr>`).join('')}<tr><td>時間安排・檢核條文</td><td>時間切割是否過長，並預留轉場時間</td><td>第 7 頁</td><td>${chip('待確認', 'alert', 1)}</td></tr></tbody></table></div><div class="banner active" style="margin-top:12px"><b>發現 1 項需確認</b><p>「時間安排」條文包含轉場時間描述，請對照來源確認；帶入草稿後仍可修正內容與計分。</p></div><label class="check-label"><input type="checkbox" ${im.reviewed ? 'checked' : ''} onchange="state.stdImport['${r}'].reviewed=this.checked;renderMain()"> 我已檢查欄位對應及待確認條文，將解析內容帶入草稿後再確認採用。</label><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" ${im.reviewed ? '' : 'disabled'} onclick="loadImport()">帶入編輯器檢查與修正</button></div></div>` : ''}`;
 }
 function loadImport() {
@@ -1554,7 +1534,7 @@ function submissionsPage(round) {
   const exp = expectedFamilies(round), rows = FAMILIES.map(f => ({ f, s: submission(round, f), exp: exp.includes(f) })).sort((a, b) => Number(!!a.s) - Number(!!b.s));
   const sent = rows.filter(x => x.s).length;
   const fbInfo = l => { const fb = feedbackOf(l.id).filter(f => !f.comment); return fb.filter(f => f.status !== '待處理').length + '/' + fb.length; };
-  return `<div class="metrics"><div class="metric"><small>已送出</small><b>${sent}<span> / ${exp.length} 家</span></b></div><div class="metric"><small>送驗教案</small><b>${rows.reduce((t, x) => t + (x.s ? x.s.ids.length : 0), 0)}<span> 份</span></b></div><div class="metric"><small>待分配</small><b>${roundLessons(round).filter(l => !assignedNames(l, round).length).length}<span> 份</span></b></div></div>${round === '總驗' ? `<div class="banner info"><b>總驗只收初驗送驗過的教案</b><p>撰寫者在「家內教案 → 總驗」上傳修改版（教案紙、投影片必填；學習單選填），家長整批送出後建立總驗快照並鎖定。</p></div>` : ''}<div class="tbl"><table><thead><tr><th>家別</th><th>送件狀態</th><th>送出時間</th><th>送驗教案</th>${round === '總驗' ? '<th>修改版</th>' : ''}<th></th></tr></thead><tbody>${rows.map(({ f, s, exp }) => { const ls = s ? s.ids.map(lessonById) : familyLessons(f).filter(l => isSubmitted(l, '初驗')); return `<tr><td><b>${f}</b></td><td>${s ? chip('已送出', 'done') : exp ? chip('尚未送出', 'idle') : chip('本輪沒有教案', 'locked')}</td><td>${s ? `${s.at}<small>${esc(s.by)}</small>` : '—'}</td><td>${s ? `${s.ids.length} 份` : '—'}</td>${round === '總驗' ? `<td class="small">${ls.length ? `${ls.filter(revComplete).length} / ${ls.length} 份已備齊` : '—'}</td>` : ''}<td style="text-align:right">${s ? `<button class="link" onclick="openFamilyDrawer('${round}','${f}')">查看 ›</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div><p class="small muted">尚未送出的家排在最上面。家長設為「不參與團本驗收」的教案不會出現在這裡。</p>`;
+  return `<div class="metrics"><div class="metric"><small>已送出</small><b>${sent}<span> / ${exp.length} 家</span></b></div><div class="metric"><small>送驗教案</small><b>${rows.reduce((t, x) => t + (x.s ? x.s.ids.length : 0), 0)}<span> 份</span></b></div><div class="metric"><small>待分配</small><b>${roundLessons(round).filter(l => !assignedNames(l, round).length).length}<span> 份</span></b></div></div>${round === '總驗' ? `<div class="banner info"><b>總驗只收初驗送驗過的教案</b><p>家長送出後鎖定總驗版本。</p></div>` : ''}<div class="tbl"><table><thead><tr><th>家別</th><th>送件狀態</th><th>送出時間</th><th>送驗教案</th>${round === '總驗' ? '<th>修改版</th>' : ''}<th></th></tr></thead><tbody>${rows.map(({ f, s, exp }) => { const ls = s ? s.ids.map(lessonById) : familyLessons(f).filter(l => isSubmitted(l, '初驗')); return `<tr><td><b>${f}</b></td><td>${s ? chip('已送出', 'done') : exp ? chip('尚未送出', 'idle') : chip('本輪沒有教案', 'locked')}</td><td>${s ? `${s.at}<small>${esc(s.by)}</small>` : '—'}</td><td>${s ? `${s.ids.length} 份` : '—'}</td>${round === '總驗' ? `<td class="small">${ls.length ? `${ls.filter(revComplete).length} / ${ls.length} 份已備齊` : '—'}</td>` : ''}<td style="text-align:right">${s ? `<button class="link" onclick="openFamilyDrawer('${round}','${f}')">查看 ›</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div><p class="small muted">僅列本輪送驗教案。</p>`;
 }
 function fileSummary(l) { const r = revisionOf(l.id), miss = revMissing(l); if (!r) return '<span class="small alert-t">尚未上傳修改版（教案紙、投影片必填）</span>'; return `<span class="small">${miss.length ? `<span class="alert-t">缺：${miss.join('、')}</span>・` : '教案紙 ✓・投影片 ✓・'}學習單 ${r.worksheets.length ? r.worksheets.length + ' 份' : '未附'}</span>`; }
 function openFamilyDrawer(round, f) {
@@ -1575,11 +1555,11 @@ function assignPage(round) {
   const acts = pub ? `<button class="btn" onclick="ui.roundStep['${round}']='progress';renderMain()">查看驗收進度</button>` : edit
     ? `${round === '總驗' ? `<button class="btn" onclick="doReuse()">沿用初驗分配</button>` : ''}<span class="auto-n">自動分配每份<input class="ctl" type="number" min="1" max="6" value="${ui.autoN}" aria-label="每份人數" onchange="ui.autoN=Math.max(1,+this.value||1)">人</span><button class="btn" onclick="autoFill('${round}')">自動分配</button><button class="btn" onclick="doBalance('${round}')">平均分配</button><button class="btn primary" onclick="saveAssign('${round}')">儲存分配</button>`
     : `<button class="btn" onclick="ui.assignEditing=true;ui.selAssign.clear();renderMain()">${arr.some(l => assignedNames(l, round).length) ? '編輯分配' : '開始分配'}</button>${saved && !issues.length && !missing.length ? `<button class="btn primary" onclick="goPublish('${round}')">發布驗收任務</button>` : ''}`;
-  const banner = pub ? `<div class="banner done"><b>${round}驗收任務已發布・分配已鎖定</b><p>發布於 ${state.publishedAt[round] || ''}。如需調整，只能替換或加派還沒完成的驗收者（每列的「調整」）；系統會通知受影響的人。</p></div>`
-    : saved && !edit ? `<div class="banner active"><b>分配已儲存，尚未發布</b><p>按「發布驗收任務」會開啟公告，發布時同步開放驗收者的任務；發布後分配就會鎖定。</p></div>`
-    : `<div class="banner info"><b>${edit ? '編輯分配中' : '尚未分配'}</b><p>每份教案至少 1 位驗收者，人數沒有上限。可以先「自動分配」一版（預設每份 2 人${round === '總驗' ? '，先沿用初驗的驗收者' : ''}，並讓每位驗收者的份數盡量相同），再逐份微調。撰寫者本人與重複指定會被擋下；同家驗收只提醒，自動分配會避開同家。</p></div>`;
+  const banner = pub ? `<div class="banner done"><b>${round}驗收任務已發布・分配已鎖定</b><p>發布於 ${state.publishedAt[round] || ''}；未完成任務可調整。</p></div>`
+    : saved && !edit ? `<div class="banner active"><b>分配已儲存，尚未發布</b><p>發布後開放任務，並鎖定分配。</p></div>`
+    : `<div class="banner info"><b>${edit ? '編輯分配中' : '尚未分配'}</b><p>每份至少 1 人。自動分配預設 2 人，可逐份調整。</p></div>`;
   const table = ui.assignView === 'reviewer' ? reviewerView(arr, round) : `${edit ? `<div class="row between selbar"><span><b>已選 ${ui.selAssign.size} 份教案</b> <span class="small muted">可一次加入或取代驗收者</span></span><span class="row"><button class="btn sm" ${ui.selAssign.size ? '' : 'disabled'} onclick="ui.selAssign.clear();renderMain()">取消選取</button><button class="btn primary sm" ${ui.selAssign.size ? '' : 'disabled'} onclick="openBatchAssign('${round}')">批量指派</button></span></div>` : ''}<div class="tbl"><table><thead><tr>${edit ? `<th class="cb">${headCheck(arr.map(l => l.id), ui.selAssign, 'toggleAllAssign')}</th>` : ''}<th>教案</th><th>家別</th><th>驗收者</th><th>人數</th><th>標準</th>${edit || pub ? '<th></th>' : ''}</tr></thead><tbody>${arr.map(l => { const rs = assignedNames(l, round), now = assignIssues(l, rs), wn = assignWarns(l, rs), skip = skipped[l.id]; return `<tr class="${now.length || !rs.length && edit ? 'row-issue' : wn.length ? 'row-warn' : ''}">${edit ? `<td class="cb"><input type="checkbox" ${ui.selAssign.has(l.id) ? 'checked' : ''} onchange="this.checked?ui.selAssign.add(${l.id}):ui.selAssign.delete(${l.id});renderMain()" aria-label="選取 ${esc(l.title)}"></td>` : ''}<td><b>${esc(l.title)}</b><small>${esc(l.author)}・${esc(l.category)}</small>${skip ? `<div class="issue-note">⚠ 部分未套用：${skip.join('；')}</div>` : now.length ? `<div class="issue-note">⚠ 違反規則：${now.join('；')}</div>` : wn.length ? `<div class="warn-note">提醒：${wn.join('；')}</div>` : ''}</td><td>${l.family}</td><td>${people(l, round, pub)}</td><td>${rs.length ? `${rs.length} 人` : '—'}${assignment(round, l.id)?.manual ? `<small>${chip('手動', 'info', 1)}</small>` : ''}</td><td>${assignment(round, l.id) ? chip('v' + assignment(round, l.id).version, 'idle', 1) : '—'}</td>${edit || pub ? `<td style="text-align:right"><button class="btn sm" ${pub && !rs.some(n => !recordOf(round, l.id, n)?.submitted) && false ? 'disabled' : ''} onclick="openAssignOne('${round}',${l.id})">調整</button></td>` : ''}</tr>`; }).join('') || '<tr><td colspan="7" class="empty">還沒有家長送出這一輪的教案。</td></tr>'}</tbody></table></div>`;
-  return `${banner}${issues.length ? `<div class="banner alert"><b>${issues.length} 份教案的分配違反規則</b><p>請調整標示的教案，全部修正後才能儲存。</p></div>` : ''}${warns.length ? `<div class="banner active"><b>${warns.length} 份教案有同家驗收</b><p>同家驗收只提醒，不會擋下儲存與發布；表格中以橘色標示。</p></div>` : ''}${missing.length && !pub ? `<div class="banner active"><b>${missing.length} 份教案還沒有驗收者</b><p>${edit ? '可用「自動分配」補上，再逐份微調。' : '按「' + (arr.some(l => assignedNames(l, round).length) ? '編輯分配' : '開始分配') + '」後可以自動分配。'}</p></div>` : ''}${loadBar(round, edit)}<div class="toolbar"><div class="seg">${[['lesson', '從教案檢視'], ['reviewer', '從驗收者檢視']].map(([k, t]) => `<button class="${k === ui.assignView ? 'on' : ''}" onclick="ui.assignView='${k}';renderMain()">${t}</button>`).join('')}</div><span style="flex:1"></span>${acts}</div>${table}`;
+  return `${banner}${issues.length ? `<div class="banner alert"><b>${issues.length} 份教案的分配違反規則</b><p>請調整標示的教案，全部修正後才能儲存。</p></div>` : ''}${warns.length ? `<div class="banner active"><b>${warns.length} 份教案有同家驗收</b><p>同家驗收以橘色提醒。</p></div>` : ''}${missing.length && !pub ? `<div class="banner active"><b>${missing.length} 份教案還沒有驗收者</b><p>${edit ? '可用「自動分配」補上，再逐份微調。' : '按「' + (arr.some(l => assignedNames(l, round).length) ? '編輯分配' : '開始分配') + '」後可以自動分配。'}</p></div>` : ''}${loadBar(round, edit)}<div class="toolbar"><div class="seg">${[['lesson', '從教案檢視'], ['reviewer', '從驗收者檢視']].map(([k, t]) => `<button class="${k === ui.assignView ? 'on' : ''}" onclick="ui.assignView='${k}';renderMain()">${t}</button>`).join('')}</div><span style="flex:1"></span>${acts}</div>${table}`;
 }
 function headCheck(ids, set, fn) { const n = ids.filter(i => set.has(i)).length, all = ids.length && n === ids.length; return `<input type="checkbox" aria-label="全選" ${all ? 'checked' : ''} ${ids.length ? '' : 'disabled'} data-indet="${n && !all ? 1 : 0}" onchange="${fn}(this.checked,[${ids.join(',')}])">`; }
 afterHooks.push(() => document.querySelectorAll('input[data-indet="1"]').forEach(x => x.indeterminate = true));
@@ -1597,7 +1577,7 @@ function openAssignOne(round, id) {
     const note = c.length ? '撰寫者本人，不可驗收' : done ? '已完成，不能移除' : drafting ? '驗收中，移除會作廢草稿' : sameFamily(l, n) ? `與教案同為${l.family}家（可選，會提醒）` : '';
     return `<label class="pick ${c.length ? 'off' : ''}"><input type="checkbox" value="${esc(n)}" ${cur.includes(n) ? 'checked' : ''} ${c.length || (pub && done) ? 'disabled' : ''} onchange="assignOneCount()"><span><b>${esc(n)}</b><small>${memberFamilies(n).join('、')}・目前 ${loadOf(n, round)} 份</small></span><span class="small ${c.length ? 'alert-t' : drafting || sameFamily(l, n) ? 'active-t' : 'muted'}">${note}</span></label>`;
   }).join('');
-  openModal(`<div class="dh"><div><small>${round}・${l.family}家・${esc(l.author)}</small><b>調整驗收者：${esc(l.title)}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db">${pub ? '<div class="banner active" style="margin-top:0"><b>任務已發布</b><p>只能替換或加派還沒完成的驗收者；儲存後會通知新加入與被移除的人。</p></div>' : ''}<div id="assignPick" class="pick-list">${rows}</div><p class="small" id="assignCount" style="margin:10px 0 0"></p><p class="small muted" style="margin:4px 0 0">手動調整後，這份教案會標「手動」，之後的自動分配與平均分配都不會再移動它。</p><p class="field-error" id="arErr" role="alert"></p></div><div class="df"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveAssignOne('${round}',${id})">${pub ? '儲存並通知' : '套用'}</button></div>`);
+  openModal(`<div class="dh"><div><small>${round}・${l.family}家・${esc(l.author)}</small><b>調整驗收者：${esc(l.title)}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db">${pub ? '<div class="banner active" style="margin-top:0"><b>任務已發布</b><p>只能替換或加派還沒完成的驗收者；儲存後會通知新加入與被移除的人。</p></div>' : ''}<div id="assignPick" class="pick-list">${rows}</div><p class="small" id="assignCount" style="margin:10px 0 0"></p><p class="small muted" style="margin:4px 0 0">手動分配不受自動／平均分配影響。</p><p class="field-error" id="arErr" role="alert"></p></div><div class="df"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveAssignOne('${round}',${id})">${pub ? '儲存並通知' : '套用'}</button></div>`);
   assignOneCount();
 }
 function assignOneCount() { const n = document.querySelectorAll('#assignPick input:checked').length; $('assignCount').innerHTML = `已選 <b>${n}</b> 人${n ? '' : '（至少要 1 人）'}`; }
@@ -1643,7 +1623,7 @@ function loadBar(round, editable) {
   const load = loadMap(round), sp = loadSpread(round); if (!sp.total) return '';
   const even = sp.max - sp.min <= 1, avg = sp.total / sp.n;
   const ideal = Number.isInteger(avg) ? `每人 ${avg} 份` : `每人 ${Math.floor(avg)}～${Math.ceil(avg)} 份`;
-  return `<div class="loadbar ${even ? '' : 'uneven'}"><div class="row between"><div><b>驗收者工作量</b> <span class="small muted">共 ${sp.total} 筆任務、${sp.n} 位驗收者，最平均是${ideal}</span></div>${even ? chip(sp.max === sp.min ? '每人份數相同' : '已平均（相差 1 份）', 'done', 1) : `<span class="row">${chip(`最多 ${sp.max}、最少 ${sp.min} 份`, 'alert', 1)}${editable ? `<button class="btn sm primary" onclick="doBalance('${round}')">平均分配</button>` : ''}</span>`}</div><div class="load-list">${Object.entries(load).sort((x, y) => y[1] - x[1]).map(([n, v]) => `<span class="load ${v === sp.max && !even ? 'hi' : v === sp.min && !even ? 'lo' : ''}"><b>${esc(n)}</b>${v} 份<i style="width:${sp.max ? Math.round(v / sp.max * 100) : 0}%"></i></span>`).join('')}</div>${!even && editable ? '<p class="small muted" style="margin:6px 0 0">「平均分配」只會移動自動分配的教案；手動調整過的教案（標「手動」）不會動。受「不驗本人、不驗同家」限制時，可能無法完全平均。</p>' : ''}</div>`;
+  return `<div class="loadbar ${even ? '' : 'uneven'}"><div class="row between"><div><b>驗收者工作量</b> <span class="small muted">共 ${sp.total} 筆任務、${sp.n} 位驗收者，最平均是${ideal}</span></div>${even ? chip(sp.max === sp.min ? '每人份數相同' : '已平均（相差 1 份）', 'done', 1) : `<span class="row">${chip(`最多 ${sp.max}、最少 ${sp.min} 份`, 'alert', 1)}${editable ? `<button class="btn sm primary" onclick="doBalance('${round}')">平均分配</button>` : ''}</span>`}</div><div class="load-list">${Object.entries(load).sort((x, y) => y[1] - x[1]).map(([n, v]) => `<span class="load ${v === sp.max && !even ? 'hi' : v === sp.min && !even ? 'lo' : ''}"><b>${esc(n)}</b>${v} 份<i style="width:${sp.max ? Math.round(v / sp.max * 100) : 0}%"></i></span>`).join('')}</div>${!even && editable ? '<p class="small muted" style="margin:6px 0 0">僅調整自動分配；受驗收限制時可能無法完全平均。</p>' : ''}</div>`;
 }
 function doReuse() { const n = reuseInitialAssignment(); renderMain(); toast(n ? `已沿用初驗分配 ${n} 份；有衝突的人已略過` : '沒有可以沿用的教案（可能都已分配）'); }
 function saveAssign(round) {
@@ -1660,7 +1640,7 @@ function progressPage(round) {
   const arr = roundLessons(round), tasks = arr.flatMap(l => assignedNames(l, round).map(n => taskStatus(round, l.id, n)[0]));
   const c = s => tasks.filter(t => t === s).length, done = allReviewsDone(round);
   return `<div class="metrics" style="grid-template-columns:repeat(4,1fr)"><div class="metric"><small>驗收任務</small><b>${tasks.length}<span> 筆</span></b><div class="trend">${arr.length} 份教案</div></div><div class="metric"><small>已完成</small><b>${c('已完成')}<span> 筆</span></b></div><div class="metric"><small>驗收中（已暫存）</small><b>${c('驗收中')}<span> 筆</span></b></div><div class="metric"><small>待驗收</small><b>${c('待驗收')}<span> 筆</span></b></div></div>
-  ${done ? `<div class="banner done"><b>所有驗收者都完成了</b><p>可以到「結果與公告」設定最終結果。驗收者在你鎖定結果前仍可修改；修改後該份結果會標「需重新確認」。</p><button class="btn primary sm" style="margin-top:8px" onclick="ui.roundStep['${round}']='results';renderMain()">前往結果與公告</button></div>` : `<div class="banner info"><b>驗收進行中</b><p>「驗收中」表示驗收者按了暫存；「已完成」的驗收在你鎖定結果前仍可修改。還沒完成的驗收者可以從「調整」替換。</p></div>`}
+  ${done ? `<div class="banner done"><b>所有驗收者都完成了</b><p>可以到「結果與公告」設定最終結果。驗收者在你鎖定結果前仍可修改；修改後該份結果會標「需重新確認」。</p><button class="btn primary sm" style="margin-top:8px" onclick="ui.roundStep['${round}']='results';renderMain()">前往結果與公告</button></div>` : `<div class="banner info"><b>驗收進行中</b><p>未完成的驗收者可從「調整」替換。</p></div>`}
   <div class="toolbar"><div class="seg">${[['lesson', '依教案'], ['reviewer', '依驗收者']].map(([k, t]) => `<button class="${k === ui.assignView ? 'on' : ''}" onclick="ui.assignView='${k}';renderMain()">${t}</button>`).join('')}</div><span style="flex:1"></span><button class="btn proto" onclick="simulateOthers('${round}')" ${done ? 'disabled' : ''} title="Prototype 測試用，正式版沒有這個按鈕">Prototype：模擬其餘驗收完成</button></div>
   ${ui.assignView === 'reviewer' ? reviewerView(arr, round) : `<div class="tbl"><table><thead><tr><th>教案</th><th>家別</th><th>驗收者與狀態</th><th>完成</th><th></th></tr></thead><tbody>${arr.map(l => { const rs = assignedNames(l, round), d = rs.filter(n => recordOf(round, l.id, n)?.submitted).length; return `<tr><td><b>${esc(l.title)}</b><small>${esc(l.author)}・${esc(l.category)}</small></td><td>${l.family}</td><td>${people(l, round, true)}</td><td>${chip(`${d} / ${rs.length}`, d === rs.length ? 'done' : 'active', 1)}</td><td style="text-align:right">${d < rs.length ? `<button class="btn sm" onclick="openAssignOne('${round}',${l.id})">調整</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`}`;
 }
@@ -1674,7 +1654,7 @@ function resultsPage(round) {
   const selectable = arr.filter(l => !resultOf(round, l.id).confirmed).map(l => l.id);
   const cell = l => assignedNames(l, round).map((n, i) => { const r = recordOf(round, l.id, n); const upd = r?.updatedAt ? `<small class="active-t">${r.updatedAt} 修改過</small>` : ''; return round === '初驗' ? `<div class="rv-res"><span>驗收者 ${i + 1}・${esc(n)}</span><b>${fmt(r?.score)}</b>${chip(r?.band || '—', bandOf(r?.score, stdVersion('初驗', versionFor(l, '初驗')).scoring)[1], 1)}${upd}</div>` : `<div class="rv-res"><span>驗收者 ${i + 1}・${esc(n)}</span>教案紙 ${chip(r?.plan || '—', r?.plan === '通過' ? 'done' : 'alert', 1)} 投影片 ${chip(r?.slides || '—', r?.slides === '未通過' ? 'alert' : r?.slides === '通過' ? 'done' : 'idle', 1)}${upd}</div>`; }).join('');
   const finalCell = l => { const res = resultOf(round, l.id); return `<div class="row"><select class="ctl" aria-label="最終結果" ${res.confirmed ? 'disabled' : ''} onchange="state.results['${round}'][${l.id}]={value:this.value,confirmed:false};renderMain()"><option value="">未設定</option>${['通過', '補驗'].map(v => `<option ${res.value === v ? 'selected' : ''}>${v}</option>`).join('')}</select>${res.confirmed ? chip('已鎖定', 'done', 1) : res.stale ? chip('需重新確認', 'alert', 1) : res.value ? chip('待鎖定', 'active', 1) : ''}</div>${res.stale && !res.confirmed ? '<small class="alert-t">驗收者在你設定後修改了驗收，請重新選一次</small>' : ''}`; };
-  const pubBox = state.resultsPublished[round] ? `<div class="banner done"><b>${round}結果已公告</b><p>公告於 ${state.publishedAt[round + '結果'] || ''}。撰寫者與家長看得到「通過／補驗」與回饋；分數與驗收者姓名不公開。${round === '總驗' ? '通過的教案已收錄到教案檢索。' : ''}</p></div>` : allLocked ? `<div class="banner active"><b>全部結果已鎖定，可以公告</b><p>公告後撰寫者與家長才看得到結果${round === '初驗' ? '與回饋，撰寫者接著處理回饋並上傳總驗修改版' : ''}。</p><button class="btn primary sm" style="margin-top:8px" onclick="openAnnEditor('${round}','result')">發布${round}結果公告</button></div>` : `<div class="banner info"><b>設定每份教案的最終結果</b><p>結果只有「通過」與「補驗」。鎖定前驗收者仍可修改；鎖定後不能再改，全部鎖定才能公告。</p></div>`;
+  const pubBox = state.resultsPublished[round] ? `<div class="banner done"><b>${round}結果已公告</b><p>公告於 ${state.publishedAt[round + '結果'] || ''}。撰寫者與家長看得到「通過／補驗」與回饋；分數與驗收者姓名不公開。${round === '總驗' ? '通過的教案已收錄到教案檢索。' : ''}</p></div>` : allLocked ? `<div class="banner active"><b>全部結果已鎖定，可以公告</b><p>公告後撰寫者與家長才看得到結果${round === '初驗' ? '與回饋，撰寫者接著處理回饋並上傳總驗修改版' : ''}。</p><button class="btn primary sm" style="margin-top:8px" onclick="openAnnEditor('${round}','result')">發布${round}結果公告</button></div>` : `<div class="banner info"><b>設定每份教案的最終結果</b><p>全部結果鎖定後才能公告。</p></div>`;
   return `${pubBox}<div class="toolbar"><span class="small muted">${arr.length} 份・${locked} 份已鎖定${stale.length ? `・<span class="alert-t">${stale.length} 份需重新確認</span>` : ''}</span><span style="flex:1"></span><button class="btn primary" onclick="lockResults('${round}')" ${setVals.length ? '' : 'disabled'}>確認並鎖定結果${setVals.length ? `（${setVals.length}）` : ''}</button></div>${selectable.length ? `<div class="row between selbar"><span><b>已選 ${ui.selResults.size} 份</b></span><span class="row"><select class="ctl" id="batchResult" ${ui.selResults.size ? '' : 'disabled'}><option value="">選擇最終結果</option><option>通過</option><option>補驗</option></select><button class="btn primary sm" ${ui.selResults.size ? '' : 'disabled'} onclick="batchResult('${round}')">套用</button></span></div>` : ''}<div class="tbl"><table><thead><tr><th class="cb">${headCheck(selectable, ui.selResults, 'toggleAllResults')}</th><th>教案</th><th>各驗收者結果</th>${round === '初驗' ? '<th>平均加權分數</th><th>系統篩選</th>' : '<th>初驗回饋處理</th>'}<th>最終結果</th></tr></thead><tbody>${arr.map(l => { const std = stdVersion('初驗', versionFor(l, '初驗')), avg = round === '初驗' ? avgInitial(l) : null, [band, kind] = avg == null ? ['—', 'idle'] : bandOf(avg, std.scoring), fb = feedbackOf(l.id).filter(f => !f.comment), fbDone = fb.filter(f => f.status !== '待處理').length; return `<tr class="${resultOf(round, l.id).stale && !resultOf(round, l.id).confirmed ? 'row-issue' : ''}"><td class="cb"><input type="checkbox" ${ui.selResults.has(l.id) ? 'checked' : ''} ${selectable.includes(l.id) ? '' : 'disabled'} onchange="this.checked?ui.selResults.add(${l.id}):ui.selResults.delete(${l.id});renderMain()" aria-label="選取 ${esc(l.title)}"></td><td><b>${esc(l.title)}</b><small>${l.family}・${esc(l.category)}</small></td><td>${cell(l)}</td>${round === '初驗' ? `<td><b>${fmt(avg)}</b></td><td>${avg == null ? '—' : chip(band, kind, 1)}</td>` : `<td>${fb.length ? chip(`${fbDone}/${fb.length}`, fbDone < fb.length ? 'active' : 'done', 1) : '<span class="small muted">—</span>'}</td>`}<td>${finalCell(l)}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function batchResult(round) {
@@ -1732,7 +1712,7 @@ function filteredRows() {
     return { m, ids, hits };
   }).filter(({ m, ids, hits }) => ids.length && hits.length && (!q || m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q)) && (!ui.mstatus.size || ui.mstatus.has(m.status)));
 }
-const idLine = (i, hit) => `<div class="idline${hit ? ' hit' : ''}"><b>${i.family}家</b> ${i.roles.length ? i.roles.join('、') : '<span class="muted">已清空（退團）</span>'}</div>`;
+const idLine = (i, hit) => `<div class="idline${hit ? ' hit' : ''}"><b>${memberFamilyLabel(i.family)}</b> ${i.roles.length ? i.roles.join('、') : '<span class="muted">已清空（退團）</span>'}</div>`;
 function ddMulti(key, label, options, set) {
   const sel = [...set], open = ui.openPop === key;
   return `<div class="dd"><span class="flabel">${label}</span><button class="ctl" onclick="ui.openPop=ui.openPop==='${key}'?null:'${key}';renderMain()" aria-expanded="${open}">${sel.length ? sel.join('、') : '全部'}</button>${open ? `<div class="filter-pop">${options.map(o => `<label><input type="checkbox" ${set.has(o) ? 'checked' : ''} onchange="toggleSet('${key}','${o}',this.checked)">${o}</label>`).join('')}</div>` : ''}</div>`;
@@ -1741,20 +1721,20 @@ function toggleSet(key, v, on) { const s = key === 'roles' ? ui.mroles : ui.msta
 ROUTES.members = function () {
   const rows = filteredRows();
   const tags = [...[...ui.mroles].map(r => ['roles', '角色', r]), ...[...ui.mstatus].map(s => ['status', '帳號狀態', s])];
-  const famHead = ui.memberTab === '全部' ? '' : `${ui.memberTab}家：`;
-  if (!state.members.length) return pageHead('成員管理', `${state.term}（現行期）`, `<button class="btn primary" onclick="startAddMember()">＋ 新增成員</button>`) + `<div class="card empty"><b>${state.term} 還沒有成員</b><p class="small">開新期後，請先新增教案組長與各家成員，寄出授權信讓成員認領。</p><button class="btn primary" onclick="startAddMember()">新增成員或匯入通訊錄</button></div>`;
-  return pageHead('成員管理', `${state.term}（現行期）・同一位成員可以同時擁有多個角色。`, `<button class="btn primary" onclick="startAddMember()">＋ 新增成員</button>`) +
-    `<div class="tabs sm">${['全部', ...FAMILIES].map(f => `<button class="${f === ui.memberTab ? 'on' : ''}" onclick="ui.memberTab='${f}';renderMain()">${f === '全部' ? '全部成員' : f}</button>`).join('')}</div>
+  const famHead = ui.memberTab === '全部' ? '' : `${memberFamilyLabel(ui.memberTab)}：`;
+  if (!state.members.length) return pageHead('成員管理', `${state.term}（現行期）`, `<button class="btn primary" onclick="startAddMember()">＋ 新增成員</button>`) + `<div class="card empty"><b>${state.term} 還沒有成員</b><p class="small"></p><button class="btn primary" onclick="startAddMember()">新增成員或匯入通訊錄</button></div>`;
+  return pageHead('成員管理', `${state.term}（現行期）`, `<button class="btn primary" onclick="startAddMember()">＋ 新增成員</button>`) +
+    `<div class="tabs sm">${['全部', ...MEMBER_FAMILIES].map(f => `<button class="${f === ui.memberTab ? 'on' : ''}" onclick="ui.memberTab='${f}';renderMain()">${f === '全部' ? '全部成員' : f}</button>`).join('')}</div>
     <div class="toolbar"><label class="fl grow">搜尋姓名<input class="ctl" id="mq" value="${esc(ui.mq)}" placeholder="搜尋姓名或信箱…" oninput="ui.mq=this.value;const p=this.selectionStart;renderMain();const e=$('mq');e.focus();e.setSelectionRange(p,p)"></label>${ddMulti('roles', '角色', ROLES, ui.mroles)}${ddMulti('status', '帳號狀態', ['已啟用', '待認領'], ui.mstatus)}</div>
     ${tags.length ? `<div class="row wrap" style="margin-bottom:12px">${tags.map(([k, l, v]) => `<span class="tag">${l}：${v}<button onclick="toggleSet('${k}','${v}',false)" aria-label="移除條件">×</button></span>`).join('')}<button class="link small" onclick="ui.mroles.clear();ui.mstatus.clear();renderMain()">清除篩選</button><span class="small muted" style="margin-left:auto">${famHead}共 ${rows.length} 人</span></div>` : `<p class="small muted" style="margin:0 0 10px;text-align:right">${famHead}共 ${rows.length} 人</p>`}
-    <div class="tbl"><table><thead><tr><th>姓名</th><th>信箱</th><th>家別與角色</th><th>帳號狀態</th></tr></thead><tbody>${rows.map(({ m, ids, hits }) => `<tr class="clickable" onclick="openMember(${m.id})"><td><b>${esc(m.name)}</b></td><td class="small muted">${esc(m.email)}</td><td>${ids.map(i => idLine(i, ui.mroles.size && hits.includes(i))).join('')}</td><td>${m.status === '已啟用' ? chip('已啟用', 'done') : chip('待認領', 'active')}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">沒有符合條件的成員。</td></tr>'}</tbody></table></div><p class="small muted">點任一列開啟成員資訊。只呈現現行期；舊期資料保留在資料庫。</p>`;
+    <div class="tbl"><table><thead><tr><th>姓名</th><th>信箱</th><th>家別與角色</th><th>帳號狀態</th></tr></thead><tbody>${rows.map(({ m, ids, hits }) => `<tr class="clickable" onclick="openMember(${m.id})"><td><b>${esc(m.name)}</b></td><td class="small muted">${esc(m.email)}</td><td>${ids.map(i => idLine(i, ui.mroles.size && hits.includes(i))).join('')}</td><td>${m.status === '已啟用' ? chip('已啟用', 'done') : chip('待認領', 'active')}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">沒有符合條件的成員。</td></tr>'}</tbody></table></div><p class="small muted"></p>`;
 };
 
 /* ===================== 成員資訊與單人編輯 (S3) ===================== */
 let me3 = null;
 function openMember(id) {
   const m = state.members.find(x => x.id === id);
-  openModal(`<div class="dh"><div><small>成員資訊・${state.term}</small><b>${esc(m.name)}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><dl class="kv"><dt>通知信箱</dt><dd>${esc(m.email)}</dd><dt>已連結帳號</dt><dd>${m.linked ? esc(m.linked) : '<span class="muted">尚未連結，由成員自行選擇帳號認領</span>'}</dd><dt>帳號狀態</dt><dd>${m.status === '已啟用' ? chip('已啟用', 'done') + ' <span class="small muted">成員已自行選擇帳號並完成認領</span>' : chip('待認領', 'active') + ' <span class="small muted">已寄出授權信，等待成員認領</span>'}</dd><dt>本期身份</dt><dd>${m.left ? '<span class="muted">已清空本期角色（退團）</span>' : m.identities.filter(i => i.roles.length).map(i => `<span class="role">${i.family}・${i.roles.join('、')}</span>`).join('')}</dd></dl>${m.status === '待認領' ? `<div class="banner info" style="margin:16px 0 0"><b>成員還沒認領</b><p>可以預覽授權信與認領頁；Prototype 可模擬成員完成認領。</p></div>` : ''}</div><div class="df">${m.status === '待認領' ? `<button class="btn" onclick="openClaim(${m.id})">預覽授權信與認領頁</button>` : ''}<button class="btn" onclick="closeModal()">關閉</button><button class="btn primary" onclick="editMember(${m.id})">編輯</button></div>`, 'md');
+  openModal(`<div class="dh"><div><small>成員資訊・${state.term}</small><b>${esc(m.name)}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><dl class="kv"><dt>通知信箱</dt><dd>${esc(m.email)}</dd><dt>已連結帳號</dt><dd>${m.linked ? esc(m.linked) : '<span class="muted">尚未連結，由成員自行選擇帳號認領</span>'}</dd><dt>帳號狀態</dt><dd>${m.status === '已啟用' ? chip('已啟用', 'done') + ' <span class="small muted"></span>' : chip('待認領', 'active') + ' <span class="small muted"></span>'}</dd><dt>本期身份</dt><dd>${m.left ? '<span class="muted">已清空本期角色（退團）</span>' : m.identities.filter(i => i.roles.length).map(i => `<span class="role">${i.family}・${i.roles.join('、')}</span>`).join('')}</dd></dl>${m.status === '待認領' ? `` : ''}</div><div class="df">${m.status === '待認領' ? `<button class="btn" onclick="openClaim(${m.id})">預覽授權信與認領頁</button>` : ''}<button class="btn" onclick="closeModal()">關閉</button><button class="btn primary" onclick="editMember(${m.id})">編輯</button></div>`, 'md');
 }
 function editMember(id) {
   const m = state.members.find(x => x.id === id);
@@ -1774,10 +1754,10 @@ function memberChanges(m) {
 }
 function renderMemberEdit() {
   const m = state.members.find(x => x.id === me3.id), used = me3.rows.filter(r => !r.removed).map(r => r.family), changes = memberChanges(m);
-  openModal(`<div class="dh"><div><small>編輯成員・${state.term}</small><b>${esc(m.name)}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><div class="fgrid"><label><span class="flabel">姓名</span><input class="ctl full" value="${esc(me3.name)}" oninput="me3.name=this.value;$('meChanges').textContent=memberChanges(state.members.find(x=>x.id===me3.id)).join('；')||'尚未變更'"></label><label><span class="flabel">信箱（不可修改）</span><input class="ctl full" value="${esc(m.email)}" disabled></label></div><div class="hr"></div><span class="flabel">${state.term} 的家別身份（每一列＝一個家別與在該家的角色）</span>
-    ${me3.cleared ? `<div class="banner locked"><b>已清空本期角色</b><p>家別身份保留作紀錄。帳號仍可登入看一般內容，但不能上傳、送件、驗收或被分配任務；已上傳的教案留在原家。</p></div>` : `<div class="tbl flat"><table><thead><tr><th style="width:130px">家別</th><th>角色（可複選）</th><th style="width:70px"></th></tr></thead><tbody>${me3.rows.map((r, i) => r.removed ? `<tr><td class="muted">${r.family}</td><td class="muted small">將移除這個家別身份（${r.orig.join('、') || '新增'}）</td><td><button class="btn sm" onclick="me3.rows[${i}].removed=false;renderMemberEdit()">復原</button></td></tr>` : `<tr><td>${r.isNew ? `<select class="ctl" onchange="me3.rows[${i}].family=this.value;renderMemberEdit()">${FAMILIES.filter(f => f === r.family || !used.includes(f)).map(f => `<option ${f === r.family ? 'selected' : ''}>${f}</option>`).join('')}</select>` : `<b>${r.family}</b>`}</td><td><div class="pills sm">${ROLES.map(x => `<button type="button" class="pill ${r.roles.includes(x) ? 'on' : ''}" aria-pressed="${r.roles.includes(x)}" onclick="toggleRowRole(${i},'${x}')">${x}</button>`).join('')}</div></td><td><button class="btn danger sm" onclick="me3.rows[${i}].removed=true;${r.isNew ? `me3.rows.splice(${i},1);` : ''}renderMemberEdit()">移除</button></td></tr>`).join('')}</tbody></table></div>${used.length < FAMILIES.length ? `<button class="btn sm" style="margin-top:10px" onclick="me3.rows.push({family:FAMILIES.find(f=>!me3.rows.filter(r=>!r.removed).map(r=>r.family).includes(f)),roles:[],orig:[],removed:false,isNew:true});renderMemberEdit()">＋ 新增一個家別身份</button>` : ''}`}
-    <div class="hr"></div><div class="row between" style="align-items:flex-start"><div><b>退團</b><p class="small muted" style="margin:2px 0 0">清空本期所有角色，家別身份保留作紀錄。帳號仍可登入看一般內容，但不能上傳、送件、驗收或被分配任務；已上傳的教案留在原家。</p></div>${me3.cleared ? `<button class="btn sm" onclick="me3.cleared=false;renderMemberEdit()">取消清空</button>` : `<button class="btn danger sm" onclick="confirmDialog({title:'清空${esc(m.name)}的本期角色？',body:'儲存後，這位成員在 ${state.term} 的所有角色都會移除；家別身份保留作紀錄。',confirmLabel:'清空本期角色',danger:true,onConfirm:()=>{me3.cleared=true;renderMemberEdit()}})">清空本期角色</button>`}</div>
-    <div class="banner active" style="margin:12px 0 0"><p style="margin:0">待決定：清空角色後，還能不能看到本家的家內教案清單？Prototype 先讓他看不到。</p></div><p class="field-error" id="meErr"></p></div>
+  openModal(`<div class="dh"><div><small>編輯成員・${state.term}</small><b>${esc(m.name)}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><div class="fgrid"><label><span class="flabel">姓名</span><input class="ctl full" value="${esc(me3.name)}" oninput="me3.name=this.value;$('meChanges').textContent=memberChanges(state.members.find(x=>x.id===me3.id)).join('；')||'尚未變更'"></label><label><span class="flabel">信箱（不可修改）</span><input class="ctl full" value="${esc(m.email)}" disabled></label></div><div class="hr"></div><span class="flabel">${state.term} 的家別身份</span>
+    ${me3.cleared ? `<div class="banner locked"><b>已清空本期角色</b><p>角色已清空；教案仍保留在原家。</p></div>` : `<div class="tbl flat"><table><thead><tr><th style="width:130px">家別</th><th>角色（可複選）</th><th style="width:70px"></th></tr></thead><tbody>${me3.rows.map((r, i) => r.removed ? `<tr><td class="muted">${r.family}</td><td class="muted small">將移除這個家別身份（${r.orig.join('、') || '新增'}）</td><td><button class="btn sm" onclick="me3.rows[${i}].removed=false;renderMemberEdit()">復原</button></td></tr>` : `<tr><td>${r.isNew ? `<select class="ctl" onchange="changeMemberFamily(${i},this.value)">${MEMBER_FAMILIES.filter(f => f === r.family || !used.includes(f)).map(f => `<option ${f === r.family ? 'selected' : ''}>${f}</option>`).join('')}</select>` : `<b>${r.family}</b>`}</td><td><div class="pills sm">${memberRoles(r.family).map(x => `<button type="button" class="pill ${r.roles.includes(x) ? 'on' : ''}" aria-pressed="${r.roles.includes(x)}" onclick="toggleRowRole(${i},'${x}')">${x}</button>`).join('')}</div></td><td><button class="btn danger sm" onclick="me3.rows[${i}].removed=true;${r.isNew ? `me3.rows.splice(${i},1);` : ''}renderMemberEdit()">移除</button></td></tr>`).join('')}</tbody></table></div>${used.length < MEMBER_FAMILIES.length ? `<button class="btn sm" style="margin-top:10px" onclick="me3.rows.push({family:MEMBER_FAMILIES.find(f=>!me3.rows.filter(r=>!r.removed).map(r=>r.family).includes(f)),roles:[],orig:[],removed:false,isNew:true});renderMemberEdit()">＋ 新增一個家別身份</button>` : ''}`}
+    <div class="hr"></div><div class="row between" style="align-items:flex-start"><div><b>退團</b><p class="small muted" style="margin:2px 0 0">清空本期角色，教案保留在原家。</p></div>${me3.cleared ? `<button class="btn sm" onclick="me3.cleared=false;renderMemberEdit()">取消清空</button>` : `<button class="btn danger sm" onclick="confirmDialog({title:'清空${esc(m.name)}的本期角色？',body:'儲存後，這位成員在 ${state.term} 的所有角色都會移除；家別身份保留作紀錄。',confirmLabel:'清空本期角色',danger:true,onConfirm:()=>{me3.cleared=true;renderMemberEdit()}})">清空本期角色</button>`}</div>
+    <p class="field-error" id="meErr"></p></div>
     <div class="df"><span class="left" id="meChanges">${changes.join('；') || '尚未變更'}</span><button class="btn" onclick="openMember(${m.id})">取消</button><button class="btn primary" onclick="saveMember()">儲存</button></div>`, 'md');
 }
 function toggleRowRole(i, r) { const row = me3.rows[i]; row.roles = row.roles.includes(r) ? row.roles.filter(x => x !== r) : [...row.roles, r]; renderMemberEdit(); }
@@ -1787,6 +1767,7 @@ function saveMember() {
   const kept = me3.rows.filter(r => !r.removed);
   if (!me3.cleared && kept.some(r => !r.roles.length)) { $('meErr').textContent = '每個家別身份至少要有一個角色；不需要的家別請按「移除」。'; return; }
   if (!me3.cleared && !kept.length) { $('meErr').textContent = '至少保留一個家別身份；若成員退團，請用「清空本期角色」。'; return; }
+  if (!me3.cleared && kept.some(r => !memberIdentityValid(r))) return;
   const changes = memberChanges(m);
   const oldName = m.name; m.name = me3.name.trim();
   if (oldName !== m.name) state.lessons.forEach(l => { if (l.author === oldName) l.author = m.name; });
@@ -1797,7 +1778,7 @@ function saveMember() {
 /* ===================== 授權信與認領 (S5 step 04/05) ===================== */
 function openClaim(id) {
   const m = state.members.find(x => x.id === id), lines = m.identities.filter(i => i.roles.length).map(i => `<div><b>${i.family}：</b>${i.roles.join('、')}</div>`).join('');
-  openModal(`<div class="dh"><div><small>${state.term}・授權認領</small><b>授權信與認領頁預覽</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><div class="grid2"><div class="mail"><div class="hd">收件人：${esc(m.email)}<br>主旨：Tutoref｜${state.term}成員權限授權邀請</div><p style="margin-top:0">${esc(m.name.slice(-2))}你好，教案組已邀請你加入 ${state.term}，並指派以下權限：</p>${lines}<p>請點擊下方連結，選擇你要連結的 Tutoref 帳號，登入後確認認領本期身份與角色。</p><span class="btn primary sm">選擇帳號並連結認領</span></div><div class="card" style="margin:0"><div class="row between"><b>由授權連結進入的認領頁</b>${chip('待連結認領', 'active', 1)}</div><p class="small">你正在接受 <b>${state.term}</b> 的授權邀請。</p>${lines}<label style="display:block;margin-top:12px"><span class="flabel">要連結的帳號（由成員自行選擇）</span><input class="ctl full" id="claimAcc" value="${esc(m.email)}"></label><p class="small muted">邀請寄送至 ${esc(m.email)}；這是通知信箱，不會預先建立帳號或決定要連結的帳號。尚無帳號？先自行註冊，再回到此邀請完成認領。</p></div></div></div><div class="df"><button class="btn" onclick="openMember(${m.id})">返回</button><button class="btn proto" onclick="claimMember(${m.id})">Prototype：模擬成員登入並確認認領</button></div>`, 'lg');
+  openModal(`<div class="dh"><div><small>${state.term}・授權認領</small><b>授權信與認領頁預覽</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><div class="grid2"><div class="mail"><div class="hd">收件人：${esc(m.email)}<br>主旨：Tutoref｜${state.term}成員權限授權邀請</div><p style="margin-top:0">${esc(m.name.slice(-2))}你好，教案組已邀請你加入 ${state.term}，並指派以下權限：</p>${lines}<p>請點擊下方連結，選擇你要連結的 Tutoref 帳號，登入後確認認領本期身份與角色。</p><span class="btn primary sm">選擇帳號並連結認領</span></div><div class="card" style="margin:0"><div class="row between"><b>由授權連結進入的認領頁</b>${chip('待連結認領', 'active', 1)}</div><p class="small">你正在接受 <b>${state.term}</b> 的授權邀請。</p>${lines}<label style="display:block;margin-top:12px"><span class="flabel">要連結的帳號（由成員自行選擇）</span><input class="ctl full" id="claimAcc" value="${esc(m.email)}"></label><p class="small muted">尚無帳號？請先註冊，再回來認領。</p></div></div></div><div class="df"><button class="btn" onclick="openMember(${m.id})">返回</button><button class="btn proto" onclick="claimMember(${m.id})">Prototype：模擬成員登入並確認認領</button></div>`, 'lg');
 }
 function claimMember(id) { const m = state.members.find(x => x.id === id); m.status = '已啟用'; m.linked = ($('claimAcc')?.value || m.email).trim(); closeModal(); render(); toast(`${m.name} 已完成認領，帳號狀態為「已啟用」`); }
 
@@ -1806,7 +1787,7 @@ const ADDRESS_BOOK = { 加拿: [['周以晴', 'yiqing@example.com', '舊生'], [
 /* D2（11/23 決議）：通訊錄職務 → 預設角色；教案組長不自動帶 */
 const DUTY_ROLE = { 家長: '家長', 老骨頭: '驗收者', 新生: '撰寫者', 舊生: '撰寫者' };
 const dutyRoles = duty => DUTY_ROLE[(duty || '').trim()] ? [DUTY_ROLE[duty.trim()]] : [];
-const DUTY_TABLE = `<table class="duty-map"><thead><tr><th>通訊錄職務</th><th>預設角色</th></tr></thead><tbody><tr><td>家長</td><td>家長</td></tr><tr><td>老骨頭</td><td>驗收者</td></tr><tr><td>新生、舊生</td><td>撰寫者</td></tr><tr><td>其他或空白</td><td><span class="muted">不帶角色，標「尚未設定角色」</span></td></tr></tbody></table><p class="small muted" style="margin:6px 0 0">教案組長不會自動帶入；需要時在預覽名單逐列加上。</p>`;
+const DUTY_TABLE = `<table class="duty-map"><thead><tr><th>通訊錄職務</th><th>預設角色</th></tr></thead><tbody><tr><td>家長</td><td>家長</td></tr><tr><td>老骨頭</td><td>驗收者</td></tr><tr><td>新生、舊生</td><td>撰寫者</td></tr><tr><td>其他或空白</td><td><span class="muted">不帶角色，標「尚未設定角色」</span></td></tr></tbody></table><p class="small muted" style="margin:6px 0 0"></p>`;
 function startAddMember() { ui.add = { mode: 'single', single: { name: '', email: '', families: [], roles: [] }, file: '', preview: null, fam: '', sent: false, err: '' }; go('member-add'); }
 function addressRows() { return Object.entries(ADDRESS_BOOK).flatMap(([family, rows]) => rows.map(([name, email, duty]) => ({ name, email, family, source: duty, roles: dutyRoles(duty) }))); }
 const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
@@ -1814,31 +1795,33 @@ function previewCheck(row) {
   if (!row.name.trim() || !emailOk(row.email)) return ['欄位或信箱錯誤', 'alert'];
   const ex = state.members.find(m => m.email.toLowerCase() === row.email.toLowerCase());
   if (ex && ex.identities.some(i => i.family === row.family && i.roles.length)) return ['已在成員名單', 'locked'];
-  if (!row.roles.length) return ['尚未設定角色', 'active'];
+  if (!memberIdentityValid(row)) return ['尚未設定角色', 'active'];
   return [ex ? '已有帳號・新增身份' : '可寄送', 'done'];
 }
 ROUTES['member-add'] = function () {
   const a = ui.add || (startAddMember(), ui.add);
   const s = a.single;
-  const step1 = `<div class="card"><div class="card-head"><div><div class="ct">01｜新增成員：單人或匯入通訊錄</div><div class="cd">寄出前不會建立任何資料或寄信。</div></div><div class="seg">${[['single', '單人新增'], ['import', '匯入通訊錄']].map(([k, t]) => `<button class="${a.mode === k ? 'on' : ''}" onclick="ui.add.mode='${k}';renderMain()">${t}</button>`).join('')}</div></div>${a.mode === 'single' ? `<div class="fgrid"><label><span class="flabel">姓名</span><input class="ctl full" value="${esc(s.name)}" oninput="ui.add.single.name=this.value"></label><label><span class="flabel">通知信箱</span><input class="ctl full" type="email" value="${esc(s.email)}" oninput="ui.add.single.email=this.value"></label><div class="span2"><span class="flabel">家別（可複選）</span><div class="pills">${FAMILIES.map(f => `<button type="button" class="pill ${s.families.includes(f) ? 'on' : ''}" aria-pressed="${s.families.includes(f)}" onclick="toggleArr(ui.add.single.families,'${f}')">${f}</button>`).join('')}</div></div><div class="span2"><span class="flabel">角色（可複選，套用到所選家別）</span><div class="pills">${ROLES.map(r => `<button type="button" class="pill ${s.roles.includes(r) ? 'on' : ''}" aria-pressed="${s.roles.includes(r)}" onclick="toggleArr(ui.add.single.roles,'${r}')">${r}</button>`).join('')}</div></div></div><p class="field-error">${esc(a.err)}</p><div class="row" style="justify-content:flex-end"><button class="btn primary" onclick="previewSingle()">預覽名單</button></div>` : `<div class="drop ${a.file ? 'filled' : ''}">${a.file ? esc(a.file) : '通訊錄檔案（.xlsx）'}<small>每個家別一個工作表。職務欄只用來帶預設角色，對應如下：</small>${DUTY_TABLE}</div><div class="row" style="margin-top:12px"><label class="btn">選擇 xlsx 檔案<input type="file" accept=".xlsx" hidden onchange="ui.add.file=this.files[0]&&/\\.xlsx$/i.test(this.files[0].name)?this.files[0].name+'（預覽使用示意資料）':'';renderMain()"></label><button class="btn" onclick="ui.add.file='${state.term.replace(' ', '')}通訊錄.xlsx（示意檔案）';renderMain()">使用示意檔案</button><span style="flex:1"></span><button class="btn primary" ${a.file ? '' : 'disabled'} onclick="ui.add.preview=addressRows();ui.add.fam='';ui.add.sent=false;renderMain()">預覽名單</button></div>`}</div>`;
+  const step1 = `<div class="card"><div class="card-head"><div><div class="ct">01｜新增成員</div><div class="cd"></div></div><div class="seg">${[['single', '單人新增'], ['import', '匯入通訊錄']].map(([k, t]) => `<button class="${a.mode === k ? 'on' : ''}" onclick="ui.add.mode='${k}';renderMain()">${t}</button>`).join('')}</div></div>${a.mode === 'single' ? `<div class="fgrid"><label><span class="flabel">姓名</span><input class="ctl full" value="${esc(s.name)}" oninput="ui.add.single.name=this.value"></label><label><span class="flabel">通知信箱</span><input class="ctl full" type="email" value="${esc(s.email)}" oninput="ui.add.single.email=this.value"></label><div class="span2"><span class="flabel">角色（可複選）</span><div class="pills">${ROLES.map(r => `<button type="button" class="pill ${s.roles.includes(r) ? 'on' : ''}" aria-pressed="${s.roles.includes(r)}" onclick="toggleSingleRole('${r}')">${r}</button>`).join('')}</div></div><div class="span2"><span class="flabel">家別（可複選）</span><div class="pills">${MEMBER_FAMILIES.map(f => `<button type="button" class="pill ${s.families.includes(f) ? 'on' : ''}" aria-pressed="${s.families.includes(f)}" ${(f === '團本') !== s.roles.includes('教案組長') ? 'disabled' : ''} onclick="toggleSingleFamily('${f}')">${f}</button>`).join('')}</div></div></div><p class="field-error">${esc(a.err)}</p><div class="row" style="justify-content:flex-end"><button class="btn primary" onclick="previewSingle()">預覽名單</button></div>` : `<div class="drop ${a.file ? 'filled' : ''}">${a.file ? esc(a.file) : '通訊錄檔案（.xlsx）'}<small>每個家別一個工作表。職務欄只用來帶預設角色，對應如下：</small>${DUTY_TABLE}</div><div class="row" style="margin-top:12px"><label class="btn">選擇 xlsx 檔案<input type="file" accept=".xlsx" hidden onchange="ui.add.file=this.files[0]&&/\\.xlsx$/i.test(this.files[0].name)?this.files[0].name+'（預覽使用示意資料）':'';renderMain()"></label><button class="btn" onclick="ui.add.file='${state.term.replace(' ', '')}通訊錄.xlsx（示意檔案）';renderMain()">使用示意檔案</button><span style="flex:1"></span><button class="btn primary" ${a.file ? '' : 'disabled'} onclick="ui.add.preview=addressRows();ui.add.fam='';ui.add.sent=false;renderMain()">預覽名單</button></div>`}</div>`;
   let step2 = '';
   if (a.preview) {
     const rows = a.preview, people = uniq(rows.map(r => r.email.toLowerCase())), checks = rows.map(previewCheck), dupKeys = rows.map(r => r.email.toLowerCase() + '|' + r.family), dup = new Set(dupKeys).size !== dupKeys.length;
     const bad = checks.filter(c => c[1] === 'alert').length, missing = checks.filter(c => c[0] === '尚未設定角色').length, sendable = checks.filter(c => c[1] === 'done').length;
     const shown = rows.map((r, i) => ({ r, i })).filter(x => !a.fam || x.r.family === a.fam);
-    step2 = `<div class="card"><div class="card-head"><div><div class="ct">02｜預覽名單，同時確認每個人的角色</div><div class="cd">角色已依通訊錄職務帶入預設值（家長 → 家長、老骨頭 → 驗收者、新生／舊生 → 撰寫者；其他或空白不帶角色）。點橢圓選項可加上或取消，例如替老骨頭加上撰寫者。每一列至少要有一個角色才能寄信。</div></div>${a.sent ? chip('已寄出・待認領', 'active') : chip('尚未寄出', 'idle')}</div><div class="steps"><span class="done">01 新增／匯入</span><span class="${a.sent ? 'done' : 'on'}">02 預覽與確認角色</span><span class="${a.sent ? 'done' : ''}">03 寄送授權</span></div><div class="pills" style="margin-bottom:10px">${['', ...uniq(rows.map(r => r.family))].map(f => `<button class="pill ${f === a.fam ? 'on' : ''}" onclick="ui.add.fam='${f}';renderMain()">${f ? `${f}（${rows.filter(r => r.family === f).length}）` : `全部家別（${rows.length}）`}</button>`).join('')}</div><div class="tbl flat" style="max-height:440px;overflow:auto"><table><thead><tr><th>姓名</th><th>通知信箱</th><th>家別</th><th>角色（點選調整）</th><th>檢查結果</th></tr></thead><tbody>${uniq(shown.map(x => x.r.family)).map(f => `<tr class="group"><td colspan="5">${f}家・${shown.filter(x => x.r.family === f).length} 位</td></tr>` + shown.filter(x => x.r.family === f).map(({ r, i }) => `<tr><td><b>${esc(r.name)}</b></td><td class="small muted">${esc(r.email)}</td><td>${r.family}</td><td><div class="pills sm">${ROLES.map(x => `<button type="button" class="pill ${r.roles.includes(x) ? 'on' : ''}" aria-pressed="${r.roles.includes(x)}" ${a.sent ? 'disabled' : ''} onclick="toggleArr(ui.add.preview[${i}].roles,'${x}')">${x}</button>`).join('')}</div>${r.source ? `<small class="muted">預設依通訊錄職務「${esc(r.source)}」${DUTY_ROLE[r.source.trim()] ? '' : '（不在對應表）'}</small>` : r.source === '' ? '<small class="muted">通訊錄職務空白・不帶角色</small>' : ''}</td><td>${chip(...checks[i])}</td></tr>`).join('')).join('')}</tbody></table></div><p class="small" style="margin:10px 0 0">共 ${rows.length} 筆身份／${people.length} 人${bad ? '・含格式錯誤，請返回修改。' : dup ? '・含重複資料，請返回修改。' : missing ? `・${missing} 筆尚未設定角色` : '・檢查通過。'}${checks.some(c => c[0] === '已在成員名單') ? '「已在成員名單」的列不會重複寄信。' : ''}</p><p class="small muted">家別選項只切換檢視；寄信範圍是整份名單。</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="ui.add.preview=null;renderMain()" ${a.sent ? 'disabled' : ''}>返回修改</button><button class="btn primary" ${a.sent || bad || dup || missing || !sendable ? 'disabled' : ''} onclick="openSendAuth()">下一步：確認並寄出授權信</button></div></div>`;
-  } else step2 = `<div class="card empty">在 01 填寫單人成員，或選擇通訊錄後按「預覽名單」，這裡才會顯示名單。</div>`;
+    step2 = `<div class="card"><div class="card-head"><div><div class="ct">02｜確認名單與角色</div><div class="cd">每筆至少選擇一個角色。</div></div>${a.sent ? chip('已寄出・待認領', 'active') : chip('尚未寄出', 'idle')}</div><div class="steps"><span class="done">01 新增／匯入</span><span class="${a.sent ? 'done' : 'on'}">02 預覽與確認角色</span><span class="${a.sent ? 'done' : ''}">03 寄送授權</span></div><div class="pills" style="margin-bottom:10px">${['', ...uniq(rows.map(r => r.family))].map(f => `<button class="pill ${f === a.fam ? 'on' : ''}" onclick="ui.add.fam='${f}';renderMain()">${f ? `${f}（${rows.filter(r => r.family === f).length}）` : `全部家別（${rows.length}）`}</button>`).join('')}</div><div class="tbl flat" style="max-height:440px;overflow:auto"><table><thead><tr><th>姓名</th><th>通知信箱</th><th>家別</th><th>角色（點選調整）</th><th>檢查結果</th></tr></thead><tbody>${uniq(shown.map(x => x.r.family)).map(f => `<tr class="group"><td colspan="5">${memberFamilyLabel(f)}・${shown.filter(x => x.r.family === f).length} 位</td></tr>` + shown.filter(x => x.r.family === f).map(({ r, i }) => `<tr><td><b>${esc(r.name)}</b></td><td class="small muted">${esc(r.email)}</td><td>${r.family}</td><td><div class="pills sm">${memberRoles(r.family).map(x => `<button type="button" class="pill ${r.roles.includes(x) ? 'on' : ''}" aria-pressed="${r.roles.includes(x)}" ${a.sent ? 'disabled' : ''} onclick="toggleArr(ui.add.preview[${i}].roles,'${x}')">${x}</button>`).join('')}</div>${r.source ? `<small class="muted">預設依通訊錄職務「${esc(r.source)}」${DUTY_ROLE[r.source.trim()] ? '' : '（不在對應表）'}</small>` : r.source === '' ? '<small class="muted">通訊錄職務空白・不帶角色</small>' : ''}</td><td>${chip(...checks[i])}</td></tr>`).join('')).join('')}</tbody></table></div><p class="small" style="margin:10px 0 0">共 ${rows.length} 筆身份／${people.length} 人${bad ? '・含格式錯誤，請返回修改。' : dup ? '・含重複資料，請返回修改。' : missing ? `・${missing} 筆尚未設定角色` : '・檢查通過。'}${checks.some(c => c[0] === '已在成員名單') ? '「已在成員名單」的列不會重複寄信。' : ''}</p><p class="small muted">家別選項只切換檢視；寄信範圍是整份名單。</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="ui.add.preview=null;renderMain()" ${a.sent ? 'disabled' : ''}>返回修改</button><button class="btn primary" ${a.sent || bad || dup || missing || !sendable ? 'disabled' : ''} onclick="openSendAuth()">下一步：確認並寄出授權信</button></div></div>`;
+  } else step2 = `<div class="card empty">尚未產生名單。</div>`;
   const step3 = a.sent ? `<div class="banner done"><b>已寄出 ${a.sentCount} 封授權信</b><p>名單已儲存到成員管理，帳號狀態為「待認領」；本人以自己的帳號登入並確認認領後才會顯示「已啟用」。</p></div><div class="row"><button class="btn primary" onclick="ui.memberTab='全部';ui.mstatus=new Set(['待認領']);go('members')">前往成員管理（篩選待認領）</button><button class="btn" onclick="startAddMember()">再新增一批</button></div>` : '';
-  return pageHead('新增成員', `${state.term}・新增／匯入 → 預覽名單＋確認角色 → 統一寄出授權信 → 成員自行認領`, `<button class="btn" onclick="go('members')">返回成員管理</button>`) + step1 + step2 + step3;
+  return pageHead('新增成員', `${state.term}`, `<button class="btn" onclick="go('members')">返回成員管理</button>`) + step1 + step2 + step3;
 };
 function toggleArr(arr, v) { const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); renderMain(); }
 function previewSingle() {
   const s = ui.add.single;
+  if (s.families.length && s.roles.length && s.families.some(f => !memberIdentityValid({family:f, roles:s.roles}))) return;
   ui.add.err = !s.name.trim() ? '請填寫姓名。' : !emailOk(s.email) ? '請填寫正確的通知信箱。' : !s.families.length ? '請至少選擇一個家別。' : !s.roles.length ? '請至少選擇一個角色。' : '';
   if (!ui.add.err) { ui.add.preview = s.families.map(f => ({ name: s.name.trim(), email: s.email.trim(), family: f, source: '', roles: [...s.roles] })); ui.add.fam = ''; ui.add.sent = false; }
   renderMain();
 }
 function openSendAuth() {
+  if (ui.add.preview.some(r => !memberIdentityValid(r))) return;
   const rows = ui.add.preview.filter(r => previewCheck(r)[1] === 'done'), people = uniq(rows.map(r => r.email.toLowerCase()));
   confirmDialog({
     sub: `${state.term}・新增成員`, title: '確認名單並寄出授權信', size: '',
@@ -1913,7 +1896,7 @@ function markAllRead() { unreadAnns().forEach(a => markRead(a.id)); render(); to
 ROUTES.ann = function () {
   const list = state.announcements.filter(isForMe), unread = unreadAnns().length;
   const acts = isManager() ? `<button class="btn primary" onclick="openAnnEditor(activeRound())">＋ 新增公告</button>` : unread ? `<button class="btn" onclick="markAllRead()">全部標為已讀（${unread}）</button>` : '';
-  return pageHead('訊息公告', isManager() ? '發布與查看所有公告；每則公告會標示發送對象。' : '查看教案組發給你的公告；點開公告才會標為已讀。', acts) + (list.map(a => { const un = isUnread(a), open = ui.annExpanded.has(a.id), b = open ? bannerFor(a) : null; return `<div class="card announcement ${un ? 'unread' : ''}"><button class="ann-head" onclick="toggleAnn(${a.id})" aria-expanded="${open}"><span class="title">${un ? chip('新', 'alert', 1) + ' ' : ''}${esc(a.title)}</span><span class="date">${a.date}・教案組・對象：${audienceLabel(a)}</span>${open ? '' : `<span class="ann-preview">${esc(a.body)}</span>`}</button>${open ? `<div class="ann-body">${esc(a.body)}${b ? `<div style="margin-top:10px"><button class="btn primary sm" onclick="bannerGo(${a.id})">${b.cta}</button></div>` : ''}</div>` : ''}</div>`; }).join('') || '<div class="card empty">目前沒有發給你的公告。</div>');
+  return pageHead('訊息公告', isManager() ? '發布與' : '', acts) + (list.map(a => { const un = isUnread(a), open = ui.annExpanded.has(a.id), b = open ? bannerFor(a) : null; return `<div class="card announcement ${un ? 'unread' : ''}"><button class="ann-head" onclick="toggleAnn(${a.id})" aria-expanded="${open}"><span class="title">${un ? chip('新', 'alert', 1) + ' ' : ''}${esc(a.title)}</span><span class="date">${a.date}・教案組・對象：${audienceLabel(a)}</span>${open ? '' : `<span class="ann-preview">${esc(a.body)}</span>`}</button>${open ? `<div class="ann-body">${esc(a.body)}${b ? `<div style="margin-top:10px"><button class="btn primary sm" onclick="bannerGo(${a.id})">${b.cta}</button></div>` : ''}</div>` : ''}</div>`; }).join('') || '<div class="card empty">目前沒有發給你的公告。</div>');
 };
 const ANN_TEMPLATES = {
   schedule: { name: '驗收開始通知', desc: '開放驗收任務', roles: ['驗收者'] },
@@ -1923,7 +1906,7 @@ const ANN_TEMPLATES = {
 };
 function annText(key, round) {
   return {
-    schedule: [`${state.term}${round}開始：驗收任務已開放`, `${round}驗收分配已完成，驗收者請到「我的驗收任務」查看被分配的教案。截止時間另於 LINE 群組公告。`],
+    schedule: [`${state.term}${round}開始：驗收任務已開放`, `${round}驗收分配已完成，驗收者請到「我的驗收任務」查看被分配的教案。`],
     result: [`${state.term}${round}結果公告`, round === '初驗' ? `初驗結果已確認。撰寫者請到「我的驗收任務」查看回饋並標記處理狀態，再到「家內教案 → 總驗」上傳總驗修改版（教案紙、投影片必填；學習單選填）；家長確認後整批送出總驗。` : `總驗結果已確認，通過的教案已收錄到教案檢索。撰寫者可在「我的驗收任務」查看結果；家長可在「家內教案」查看本家結果。`],
     remedial: [`${state.term}補驗通知`, '以下教案需要補驗，請相關撰寫者依回饋修改後，與家長確認重新送件的時間。'],
     general: ['', '']
@@ -1970,6 +1953,37 @@ setStage('submit');
 
 </script>
 <script>
+/* Member-only scope: 團本 is not a lesson family. */
+function memberRoles(family) { return ROLES.filter(r => family === '團本' ? r === '教案組長' : r !== '教案組長'); }
+function memberIdentityValid(row) {
+  return MEMBER_FAMILIES.includes(row.family) && row.roles.length > 0 && row.roles.every(r => memberRoles(row.family).includes(r));
+}
+function memberFamilyLabel(family) { return family === '團本' ? family : family + '家'; }
+function toggleSingleFamily(family) {
+  const s = ui.add.single;
+  if (!MEMBER_FAMILIES.includes(family) || (family === '團本') !== s.roles.includes('教案組長')) return;
+  toggleArr(s.families, family);
+}
+function toggleSingleRole(role) {
+  const s = ui.add.single;
+  if (role === '教案組長') {
+    const on = s.roles.includes(role);
+    s.roles = on ? [] : [role]; s.families = on ? [] : ['團本'];
+  } else {
+    s.roles = s.roles.filter(r => r !== '教案組長');
+    s.families = s.families.filter(f => f !== '團本');
+    const i = s.roles.indexOf(role); i < 0 ? s.roles.push(role) : s.roles.splice(i,1);
+  }
+  renderMain();
+}
+function changeMemberFamily(index, family) {
+  const row = me3.rows[index];
+  if (!MEMBER_FAMILIES.includes(family)) return;
+  row.family = family;
+  row.roles = family === '團本' ? ['教案組長'] : row.roles.filter(r => r !== '教案組長');
+  renderMemberEdit();
+}
+
 /* F01 working overlay. Master/source remain immutable. See CHANGE.md. */
 const F01_FIELDS = [
   ['initialSubmit', '初驗送件截止'], ['initialReview', '初驗驗收截止'],
@@ -1977,7 +1991,8 @@ const F01_FIELDS = [
 ];
 const F01_PHRASE = '新的一期我來啦！';
 let f01Opening = null, f01ModalContext = null, f01WriteContext = null, f01Building = false;
-let f01OldTerm = null, f01Clock = '2027-01-07T20:00';
+let f01OldTerm = null;
+let f01Now = () => Date.now(); // Browser/device clock, as explicitly chosen by Product.
 let f01FocusOrigin = null;
 const f01Base = {
   renderMain, renderProtobar, openModal, closeModal, confirmDialog, isArchived, setStage, defaultRoute,
@@ -1987,11 +2002,12 @@ const f01Base = {
   settings: ROUTES.settings, uploadSamples
 };
 function f01Ready() { return F01_FIELDS.every(([k]) => !!state.schedule?.[k]); }
-function f01Time(v) { return Date.parse(v + ':00+08:00'); }
+function f01Time(v) { return new Date(v).getTime(); }
+function f01Timezone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Taipei'; } catch (_) { return 'Asia/Taipei'; } }
 function f01Gate(kind, round = activeRound()) {
-  if (!f01Ready()) return '本期時程尚未設定完成。請等教案組長設定四個截止時間後再操作。';
+  if (!f01Ready()) return '本期時程尚未設定完成。';
   const key = (round === '初驗' ? 'initial' : 'final') + (kind === 'review' ? 'Review' : 'Submit');
-  if (f01Time(f01Clock) >= f01Time(state.schedule[key])) return `${round}${kind === 'review' ? '驗收' : '送件'}已截止，目前不能${kind === 'review' ? '儲存或送出驗收' : '上傳、換檔或送件'}。`;
+  if (f01Now() >= f01Time(state.schedule[key])) return `${round}${kind === 'review' ? '驗收' : '送件'}已截止，目前不能${kind === 'review' ? '儲存或送出驗收' : '上傳、換檔或送件'}。`;
   return '';
 }
 function f01Check(ctx, kind, round) {
@@ -2038,26 +2054,27 @@ confirmDialog = function (opts) {
 // Preserve previously public content without publishing unapproved old lessons.
 isArchived = l => !!l.publicBeforeCycle || f01Base.isArchived(l);
 function f01Pending() {
-  return ROUNDS.some(r => currentLessons().some(l => isSubmitted(l, r) && !publishedResult(l, r)));
+  return currentLessons().some(l => {
+    if (scopeOf(l, '初驗') !== 'included') return false;
+    if (!publishedResult(l, '初驗')) return true;
+    return scopeOf(l, '總驗') === 'included' && !publishedResult(l, '總驗');
+  });
 }
 function f01ScheduleHtml() {
   const can = has('教案組長'), ready = f01Ready();
-  const filled = F01_FIELDS.filter(([k]) => state.schedule?.[k]).length;
-  const header = `<div class="card-head"><div><div class="ct">本期時程</div><p class="small muted f01-caption">${state.term}・台北時間</p></div>${chip(ready ? '已設定' : '尚未完成', ready ? 'done' : 'idle')}</div>`;
-  if (!can) return `<section class="card" id="f01ScheduleCard">${header}<p>由本期教案組長設定。你目前使用管理帳號，可在這裡查看時程。</p><dl class="kv">${F01_FIELDS.map(([k,label]) => `<dt>${label}</dt><dd>${state.schedule?.[k] ? esc(state.schedule[k].replace('T',' ')) : '<span class="muted">尚未設定</span>'}</dd>`).join('')}</dl><p class="small muted">四項時間設定完成前，驗收相關功能尚未開放。成員管理、驗收標準與教案檢索仍可使用。</p></section>`;
+  const header = `<div class="card-head"><div><div class="ct">本期時程</div><p class="small muted f01-caption">${state.term}・${esc(f01Timezone())}</p></div>${chip(ready ? '已設定' : '尚未完成', ready ? 'done' : 'idle')}</div>`;
+  if (!can) return `<section class="card" id="f01ScheduleCard">${header}<p>由本期教案組長設定。</p><dl class="kv">${F01_FIELDS.map(([k,label]) => `<dt>${label}</dt><dd>${state.schedule?.[k] ? esc(state.schedule[k].replace('T',' ')) : '<span class="muted">尚未設定</span>'}</dd>`).join('')}</dl></section>`;
   return `<section class="card" id="f01ScheduleCard">${header}
-    <p id="f01ScheduleHelp">請依初驗、總驗兩輪填寫時間。四項儲存完整後，驗收相關功能才會依角色與輪次開放。</p>
-    <div class="f01-rounds">${['初驗','總驗'].map((round,i) => `<fieldset class="f01-round"><legend>${round}</legend>${F01_FIELDS.slice(i*2,i*2+2).map(([k,label],j) => `<label class="f01-date"><span class="flabel">${label}<span class="small muted">（必填）</span></span><input class="ctl full" type="datetime-local" id="f01_${k}" value="${esc(state.schedule?.[k] || '')}" aria-describedby="f01ScheduleHelp f01_help_${k}" oninput="f01ScheduleProgress()"><small class="muted" id="f01_help_${k}">${j===0 ? '這一輪的教案送件時間' : '這一輪的驗收完成時間'}</small></label>`).join('')}</fieldset>`).join('')}</div>
-    <p class="f01-form-status" id="f01ScheduleProgress" role="status">已儲存 ${filled}/4 項${ready ? '' : '；尚未開放驗收'}</p>
-    <p class="field-error" id="f01ScheduleError" role="alert"></p><div class="f01-save-row"><span class="small muted">可以先保存部分時間；四項未齊前仍不開放。</span><button class="btn primary" onclick="f01SaveSchedule()">儲存時程</button></div>
-    <p class="f01-proposal-note">工作副本說明：時間順序與截止邊界仍為 Open 試作方案，尚未產品定案。</p></section>`;
+    <div class="f01-rounds">${['初驗','總驗'].map((round,i) => `<fieldset class="f01-round"><legend>${round}</legend>${F01_FIELDS.slice(i*2,i*2+2).map(([k,label],j) => `<label class="f01-date"><span class="flabel">${label}<span class="small muted">（必填）</span></span><input class="ctl full" type="datetime-local" id="f01_${k}" value="${esc(state.schedule?.[k] || '')}" oninput="f01ScheduleProgress()"></label>`).join('')}</fieldset>`).join('')}</div>
+    <p class="f01-form-status" id="f01ScheduleProgress" role="status"></p>
+    <p class="field-error" id="f01ScheduleError" role="alert"></p><div class="f01-save-row"><button class="btn primary" onclick="f01SaveSchedule()">儲存時程</button></div>
+    </section>`;
 }
 function f01ScheduleProgress() {
   if (!$('f01ScheduleProgress')) return;
   const values = F01_FIELDS.map(([k]) => $('f01_' + k).value);
   const changed = F01_FIELDS.some(([k],i) => values[i] !== (state.schedule?.[k] || ''));
-  const missing = F01_FIELDS.filter((_,i) => !values[i]).map(([,label]) => label);
-  $('f01ScheduleProgress').textContent = `已填 ${4-missing.length}/4 項${changed ? '・尚未儲存' : '・與已儲存內容相同'}${missing.length ? '。尚缺：'+missing.join('、') : '。四項齊全，請儲存套用。'}`;
+  $('f01ScheduleProgress').textContent = changed ? '尚未儲存' : '';
   F01_FIELDS.forEach(([k]) => $('f01_' + k).removeAttribute('aria-invalid'));
   $('f01ScheduleError').textContent = '';
 }
@@ -2065,21 +2082,45 @@ ROUTES.settings = function () {
   const m = me();
   return pageHead('設定', `目前期別：${state.term}`) + `<section class="card"><div class="ct">基本資訊</div><dl class="kv"><dt>名稱</dt><dd>${esc(m.name)}</dd><dt>身分</dt><dd>${m.admin ? '管理帳號（可開期）' : [...m.roles].join('、') || '尚無本期身分'}</dd><dt>現行期</dt><dd><strong id="f01ActiveTerm">${state.term}</strong></dd></dl></section>` +
     (m.admin || has('教案組長') ? f01ScheduleHtml() : '') +
-    (m.admin ? `<section class="danger-zone"><h3>期別管理</h3><p>開始新一期後全站立即切換，${state.term} 驗收資料保留但停止修改，暫不提供切回查看。</p><p class="small">這個動作無法自行復原；開錯期需請後台工程師處理。</p><button class="btn danger" onclick="openNewTerm()">開始新的一期</button></section>` : '');
+    (m.admin ? `<section class="card"><div class="ct" style="margin-bottom:12px">期別管理</div><button class="btn danger" onclick="openNewTerm()">開始新的一期</button></section>` : '');
 };
 function f01SaveSchedule() {
-  if (!has('教案組長') || !f01Check(f01Context())) { toast('只有本期教案組長可以設定時程。'); return; }
+  const ctx = f01Context();
+  if (!has('教案組長') || !f01Check(ctx)) { toast('只有本期教案組長可以設定時程。'); return; }
   const d = Object.fromEntries(F01_FIELDS.map(([k]) => [k, $('f01_' + k).value]));
-  const filled = F01_FIELDS.filter(([k]) => d[k]);
-  const invalid = filled.find(([k]) => !Number.isFinite(f01Time(d[k])));
-  const reversed = filled.find(([k], i) => i > 0 && f01Time(d[k]) <= f01Time(d[filled[i - 1][0]]));
+  const missing = F01_FIELDS.filter(([k]) => !d[k]);
+  if (missing.length) {
+    missing.forEach(([k]) => {
+      $('f01_' + k).setAttribute('aria-invalid','true');
+      $('f01_' + k).setAttribute('aria-describedby','f01ScheduleError');
+    });
+    $('f01ScheduleError').textContent = '請填寫四個截止時間後再儲存。';
+    $('f01_' + missing[0][0]).focus(); return;
+  }
+  const invalid = F01_FIELDS.find(([k]) => !Number.isFinite(f01Time(d[k])));
+  const reversed = F01_FIELDS.find(([k], i) => i > 0 && f01Time(d[k]) <= f01Time(d[F01_FIELDS[i - 1][0]]));
   if (invalid || reversed) {
     const [key,label] = invalid || reversed;
-    const input = $('f01_' + key); input.setAttribute('aria-invalid','true'); input.setAttribute('aria-describedby',`f01_help_${key} f01ScheduleError`);
-    $('f01ScheduleError').textContent = invalid ? `${label}：請填寫有效時間。` : `試作時間順序：${label}須晚於前一項截止時間，請調整標示欄位。`;
+    const input = $('f01_' + key); input.setAttribute('aria-invalid','true'); input.setAttribute('aria-describedby','f01ScheduleError');
+    $('f01ScheduleError').textContent = invalid ? `${label}：請填寫有效時間。` : `${label}須晚於前一項截止時間，請調整標示欄位。`;
     input.focus(); return;
   }
-  state.schedule = d; render(); toast(f01Ready() ? '本期時程已儲存。驗收操作仍依角色與輪次條件開放。' : '已保存目前時程；尚缺截止時間，驗收功能仍未開放。');
+  const affected = () => {
+    const now = f01Now();
+    return f01Ready() ? F01_FIELDS.filter(([k]) => now < f01Time(state.schedule[k]) && now >= f01Time(d[k])).map(([,label]) => label.replace('截止','')) : [];
+  };
+  const save = (approved = []) => {
+    if (!f01Check(ctx) || !has('教案組長')) return;
+    const closing = affected();
+    if (closing.some(label => !approved.includes(label))) { confirmSave(closing); return; }
+    state.schedule = { ...d }; render(); toast('本期時程已儲存。');
+  };
+  const confirmSave = closing => confirmDialog({
+    title: '儲存時程', body: `<p>儲存後，${closing.map(esc).join('、')}將立即截止。已保存資料會保留。</p>`,
+    confirmLabel: '儲存變更', cancelLabel: '取消', danger: true,
+    onConfirm: () => save(closing)
+  });
+  save();
 }
 nextTermName = function () {
   const match = /^(\d+)\s+(冬|夏)$/.exec(state.term);
@@ -2092,11 +2133,11 @@ openNewTerm = function () {
   f01FocusOrigin = document.activeElement;
   f01Opening = { ...f01Context(), next, consumed: false };
   openModal(`<div class="dh"><div><small>期別管理</small><h2 id="f01DialogTitle" tabindex="-1">開始新的一期</h2></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db">
-    <div class="f01-cycle-target"><span class="small muted">目前期別 → 系統自動建立的新期別</span><strong>${state.term} → ${next}</strong></div>
-    <div class="f01-impact"><section><h3>立即生效</h3><p>全站切換到 ${next}。${state.term} 停止修改，舊期驗收資料暫不顯示，也無法切回。</p></section><section><h3>資料仍保留</h3><p>舊期資料與已存草稿保留；教案檢索、公開教案與收藏仍可使用。</p></section><section><h3>新期從這裡開始</h3><p>成員需重新新增／匯入；初驗、總驗沿用最後正式採用標準，各為 v1，草稿留舊期。組長另設四個截止時間，完成前驗收不開放。</p></section></div>
-    ${f01Pending() ? '<div class="f01-pending" id="f01PendingWarning"><b>本期仍有未完成驗收，仍可開期</b><p>這些驗收會留在舊期並停止修改，已保存草稿會保留。請確認團隊已準備好切換。</p></div>' : ''}
-    <p class="f01-irreversible"><strong>無法自行復原。</strong>開錯期須請後台工程師處理。</p>
-    <label><span class="flabel">請輸入「新的一期我來啦！」以確認</span><input class="ctl full" id="ntConfirm" aria-describedby="f01PhraseHelp ntErr" autocomplete="off" oninput="syncNewTerm()"></label><p class="small muted" id="f01PhraseHelp">請包含最後的全形驚嘆號「！」；符合後才能建立新期。</p><p id="ntErr" class="field-error" role="alert"></p></div>
+    <div class="f01-cycle-target"><strong>${state.term} → ${next}</strong></div>
+    <ul><li>全站立即切換；舊期停止修改、暫不顯示，資料仍保留。</li><li>成員需重新新增／匯入；驗收標準沿用。</li></ul>
+    ${f01Pending() ? '<div class="banner active" id="f01PendingWarning"><b>本期仍有未完成驗收，仍可開期</b></div>' : ''}
+    <p class="small muted">無法自行復原。開錯期須請後台工程師處理。</p>
+    <label><span class="flabel">請輸入「新的一期我來啦！」以確認</span><input class="ctl full" id="ntConfirm" aria-describedby="ntErr" autocomplete="off" oninput="syncNewTerm()"></label><p id="ntErr" class="field-error" role="alert"></p></div>
     <div class="df"><button class="btn" onclick="closeModal()">取消</button><button class="btn danger solid" id="ntGo" onclick="createTerm()" disabled>建立並切換到 ${next}</button></div>`, 'md');
   $('modalBox').classList.add('f01-cycle-dialog'); $('modalBox').setAttribute('aria-labelledby','f01DialogTitle');
   syncNewTerm(); $('f01DialogTitle').focus();
@@ -2183,7 +2224,7 @@ function f01DemoReset(done = false) {
   state.schedule = { initialSubmit: '2027-01-08T23:59', initialReview: '2027-01-10T23:59', finalSubmit: '2027-01-15T23:59', finalReview: '2027-01-20T23:59' };
   state.cycleHistory = {};
   state.stdDraft['初驗'] = { ...clone(stdCurrent('初驗')), name: '尚未採用的草稿（不應帶到新期）', version: stdCurrent('初驗').version + 1 };
-  f01Clock = '2027-01-07T20:00'; f01OldTerm = null; f01Opening = null;
+  f01OldTerm = null; f01Opening = null;
   ui.persona = 'admin'; ui.route = 'settings'; render();
 }
 function f01LoadMembers() {
@@ -2203,54 +2244,16 @@ function f01OldEditor() {
 function f01TryOldSave() {
   if (!f01Check({ term: f01OldTerm })) $('f01StaleError').textContent = '目前已切換期別。未儲存內容沒有寫入；已保存草稿仍留在舊期。';
 }
-function f01Coach() {
-  let task, observe, why;
-  if (!f01OldTerm) {
-    task = '先按「開始新的一期」，先閱讀確認視窗，暫時不要輸入確認句。';
-    observe = '不用看 spec，你能說出會切到哪一期、舊資料能否再改，以及開錯如何處理嗎？';
-    why = '先驗證資訊是否看得懂，再測試按鈕是否能按。目標期別最醒目、影響分組呈現，確認句放最後，讓重要資訊先被看見。';
-  } else if (me().admin && !state.members.length) {
-    task = '確認目前已切到新期，再從既有「成員管理」新增本期組長。快速試用可用下方工具載入假名單。';
-    observe = '你是否知道開期已成功？是否分得清「新期尚無成員」與「舊資料被刪除」？';
-    why = '成功狀態用期別與資料狀態交代，不增加三個後續入口。此處的引導僅供 prototype 試用，不是正式產品的成功頁。';
-  } else if (has('教案組長') && ui.route === 'settings') {
-    task = '先只填初驗兩項並儲存，觀察狀態；再補總驗兩項、儲存。也試一次把後一項設得比前一項早。';
-    observe = '你能辨別「已填」「已儲存」「驗收已開放」嗎？日期有錯時，是否能直接找到要修改的欄位？';
-    why = '初驗／總驗分組減少一次讀四個相似欄位的負擔；填寫進度與儲存狀態分開，避免把輸入完成誤認為已生效。時間順序仍是 Open 試作。';
-  } else {
-    task = !f01Ready() ? '打開家內教案或驗收任務，再試教案檢索。時程未完成時，兩類功能的狀態應清楚不同。' : '切為撰寫者試上傳，再切家長送件；也可用下方工具模擬舊期頁面送出。';
-    observe = '遇到不能操作時，你是否知道原因、誰能處理，而不是只能反覆點按鈕？';
-    why = '限制操作時說明原因與負責角色；檢索仍可用，避免讓使用者誤以為整個系統關閉。';
-  }
-  return `<aside class="f01-coach" id="f01Coach" aria-label="原型試用引導"><div class="f01-coach-tag">試用導覽・不屬於正式產品</div><p><strong>現在做：</strong>${task}</p><p><strong>幫我觀察：</strong>${observe}</p><details><summary>這一段採用什麼設計考量？</summary><p>${why}</p><p class="small">可以直接回覆「我在＿＿畫面，以為＿＿；因為＿＿，所以不知道下一步」。你不需要先提出解法。</p></details></aside>`;
-}
-function f01DemoPanel() {
-  return `<details class="f01-demo" id="f01Demo"><summary>🧪 F01 試用工具與操作說明（不屬於正式產品）</summary><p>這是完整 v15 的 F01 工作副本，只有瀏覽器記憶體假資料。重整會還原，不會連到測試站或正式站。</p>
-    <ol><li>目前為管理帳號：按設定頁的「開始新的一期」，閱讀提醒，輸入確認句後建立。</li><li>開期後檢查新期；到「成員管理」可實際新增，或用下方工具重新載入新期假名單。這不是產品自動沿用成員。</li><li>用上方「角色預覽」切成教案組長 → 使用者選單 → 設定，填四個截止時間並儲存。也可先只填兩項，觀察驗收仍關閉。</li><li>切為撰寫者，從家內教案嘗試上傳；切為一般角色，可確認教案檢索與收藏仍可使用。</li></ol>
-    <div class="row" style="flex-wrap:wrap"><button class="btn sm" onclick="f01DemoReset(false)">重設：有未完成驗收</button><button class="btn sm" onclick="f01DemoReset(true)">重設：無未完成驗收</button>
-    ${f01OldTerm ? '<button class="btn sm" onclick="f01OldEditor()">模擬舊期頁面送出</button>' : ''}
-    ${f01OldTerm && me().admin && !state.members.length ? '<button class="btn sm" onclick="f01LoadMembers()">試用：重新載入本期假名單</button>' : ''}
-    ${has('教案組長') && ui.route === 'settings' ? '<button class="btn sm" onclick="f01DemoDates()">試用：代填四項日期（仍需儲存）</button>' : ''}</div>
-    <label style="display:block;margin-top:12px">原型模擬時間（台北） <input class="ctl" type="datetime-local" id="f01Clock" value="${f01Clock}" onchange="if(this.value){f01Clock=this.value;renderMain()}"></label>
-    <p class="small"><strong>Open 試作：</strong>日期先採依序遞增；各輪送件截止控制上傳／送件，驗收截止控制草稿／提交；到截止分鐘即鎖定。提醒先判斷已送驗未公布結果。這些細節仍待定案。</p>
-    <p class="small">跨使用者同步、永久保存、後端交易及歸檔 script 未在本機原型驗證；原 v15 其餘功能仍是 Baseline/Open，DQ-005 保持 Open。</p></details>`;
-}
 renderProtobar = function () {
-  f01Base.renderProtobar(); $('protobar').classList.add('f01-protobar'); $('stageSel').closest('label').style.display = 'none';
-  const badge = document.createElement('span'); badge.className = 'small'; badge.textContent = 'F01 工作副本・假資料・重整還原'; $('protobar').insertBefore(badge, $('protobar').lastElementChild);
-  const guide = document.createElement('button'); guide.className = 'btn sm f01-guide-button'; guide.textContent = '試用導覽'; guide.onclick = () => { $('f01Coach')?.scrollIntoView({block:'center'}); }; $('protobar').insertBefore(guide, $('protobar').lastElementChild);
+  f01Base.renderProtobar(); $('stageSel').closest('label').style.display = 'none';
 };
 renderMain = function () {
-  const wasOpen = $('f01Demo')?.open;
   if (!navAvailable(ui.route)) ui.route = defaultRoute();
   if (['family','tasks','admin-review'].includes(ui.route) && !f01Ready()) {
     const title = { family: '家內教案', tasks: '我的驗收任務', 'admin-review': '本期驗收管理' }[ui.route];
-    $('main').innerHTML = pageHead(title, state.term) + '<div class="banner locked"><b>本期時程尚未設定完成</b><p>上傳、送件與驗收暫不開放。成員、驗收標準、設定時程與教案檢索仍可使用。</p></div>';
+    $('main').innerHTML = pageHead(title, state.term) + '<div class="banner locked"><b>本期時程尚未設定完成</b><p>上傳、送件與驗收暫不開放。</p></div>';
   } else f01Base.renderMain();
-  const heading = $('main').querySelector('.ph');
-  if (heading) heading.insertAdjacentHTML('afterend', f01Coach());
-  else $('main').insertAdjacentHTML('afterbegin', f01Coach());
-  $('main').insertAdjacentHTML('beforeend', f01DemoPanel()); if (wasOpen) $('f01Demo').open = true;
+
 };
 f01DemoReset();
 

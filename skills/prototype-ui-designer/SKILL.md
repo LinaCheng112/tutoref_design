@@ -17,9 +17,9 @@ Before drawing or coding, explain the relevant UX diagnosis and preferred design
 
 ## Explanatory copy needs confirmation
 
-Do not turn product rules, meeting decisions, AI rationale, Open notes, source IDs, educational keywords or test instructions into product UI text. Put them in the conversation, spec, CHANGE or wiki. First try names, grouping, defaults and direct status feedback rather than more explanation. Do not treat tooltips or collapsible panels as automatic permission to include unnecessary text.
+Do not turn product rules, meeting decisions, AI rationale, Open notes, source IDs, educational keywords or test instructions into product UI text. Put them in the conversation, spec, CHANGE or wiki. First try names, grouping, defaults and direct status feedback rather than more explanation. Do not treat tooltips or collapsible panels as automatic permission to include unnecessary text. Tutoref trial instructions and design lessons stay in chat or the team guide; do not recreate a prototype coaching panel.
 
-For each proposed new or expanded explanation, hint, warning, banner or prototype-coaching block, show a concrete review item before inserting it: **screen/placement → exact minimal wording → the immediate user decision/risk it supports → why the existing interface is insufficient**. Ask once for the concrete set, and wait for explicit user approval. Generic authorization to improve UI or confirmation of the underlying rule does not approve new explanatory copy. Previously approved wording/placement can be reused; no repeated confirmation is needed for that scope. Continue independent authorized layout or document work while copy approval is pending. This is the user's requested boundary, not a general requirement to approve every routine visual edit.
+For each proposed new or expanded product explanation, hint, warning or banner, show a concrete review item before inserting it: **screen/placement → exact minimal wording → the immediate user decision/risk it supports → why the existing interface is insufficient**. Ask once for the concrete set, and wait for explicit user approval. Generic authorization to improve UI or confirmation of the underlying rule does not approve new explanatory copy. Previously approved wording/placement can be reused; no repeated confirmation is needed for that scope. Continue independent authorized layout or document work while copy approval is pending. This is the user's requested boundary, not a general requirement to approve every routine visual edit.
 
 Necessary consequences must remain accurate and visible, but still propose the wording before adding them. Do not invent product behavior to make copy shorter. If a screen already contains too much text, identify what can be removed or moved into documentation and explain the tradeoff; do not hide essential risks merely to simplify it.
 
@@ -27,11 +27,12 @@ If no change package exists, create a minimal one with scope, sources, Confirmed
 
 ## Design workflow
 
-1. Reuse the existing information architecture, vocabulary, and component patterns unless the change specifically targets them.
+1. Reuse the existing information architecture, vocabulary, tokens and component patterns unless the change specifically targets them. Inspect comparable screens before introducing a custom card background, primary-button color or special warning style. A local visual improvement must still fit the shared pattern; describe any unresolved contrast concern instead of silently replacing the palette.
+   When asked to simplify copy, inspect the relevant list, form, modal and result states together. Remove duplicate consequences and instructions already clear from names/controls; keep necessary effects at the decision point. Explicitly authorized deletion/shortening does not require a second approval cycle; new or expanded explanations still follow the rule above.
 2. Design the complete task, not an isolated screen: entry, context, action, validation, confirmation, result, return path.
 3. Include relevant loading, empty, error, no-permission, disabled, long-content, many-items, and multi-house states.
 4. For batch/destructive/publish actions, show affected scope, what will not change, and recovery. Distinguish `不變更`, `清空`, and `覆蓋`.
-5. Make Open behavior visibly a proposal in working artifacts or `CHANGE.md`; do not place speculative copy as if it were final policy.
+5. Keep Open behavior traceable as a proposal in `CHANGE.md` and the change package; do not place source IDs, internal debate or speculative explanations in product UI. Scope identity options to their actual domain: a member-only scope must not silently enter lesson filters, family counts or submission statistics. Validate dependent choices at both the controls and the final save/preview boundary.
 6. Check keyboard/focus order, labels, non-color status cues, contrast, zoom, and narrow layouts in proportion to the artifact.
 
 ## Deliver

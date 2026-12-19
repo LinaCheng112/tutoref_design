@@ -18,6 +18,6 @@ Prototype 內含示範角色、示範進度與許多以註解標示的 D 編號/
 
 ## 開 working copy
 
-目前 F01 討論版本：[F01 working v1](working/F01-cycle-management-v1/CHANGE.md)／[可操作 HTML](working/F01-cycle-management-v1/prototype.html)。它包含本輪 F01 規則與 UI 提案，仍非已接受的 master；日期細節、舊教學區文案待處理，見 CHANGE。只說「優化 F01」時先辨識這份 working，勿把 v15 master 當成最新提案。
+目前 F01 討論版本：[F01 working v1](working/F01-cycle-management-v1/CHANGE.md)／[可操作 HTML](working/F01-cycle-management-v1/prototype.html)。它包含本輪 F01 規則與 UI 提案，仍非已接受的 master；日期規則與兩處文案已依本輪回答確認，內嵌教學已移除，工程整合與實際試用接受仍待驗證，見 CHANGE。只說「優化 F01」時先辨識這份 working，勿把 v15 master 當成最新提案。
 
 複製 master 到 `working/<Fxx-topic>/`，並在同目錄新增 `CHANGE.md`（範圍、來源、Open、scenario/test IDs）。完成驗證前只分享 working 連結；通過 [promotion 門檻](../docs/collaboration/version-and-handoff.md) 才更新 master。

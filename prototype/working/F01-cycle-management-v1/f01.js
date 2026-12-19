@@ -5,7 +5,8 @@ const F01_FIELDS = [
 ];
 const F01_PHRASE = '新的一期我來啦！';
 let f01Opening = null, f01ModalContext = null, f01WriteContext = null, f01Building = false;
-let f01OldTerm = null, f01Clock = '2027-01-07T20:00';
+let f01OldTerm = null;
+let f01Now = () => Date.now(); // Browser/device clock, as explicitly chosen by Product.
 let f01FocusOrigin = null;
 const f01Base = {
   renderMain, renderProtobar, openModal, closeModal, confirmDialog, isArchived, setStage, defaultRoute,
@@ -15,11 +16,12 @@ const f01Base = {
   settings: ROUTES.settings, uploadSamples
 };
 function f01Ready() { return F01_FIELDS.every(([k]) => !!state.schedule?.[k]); }
-function f01Time(v) { return Date.parse(v + ':00+08:00'); }
+function f01Time(v) { return new Date(v).getTime(); }
+function f01Timezone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Taipei'; } catch (_) { return 'Asia/Taipei'; } }
 function f01Gate(kind, round = activeRound()) {
-  if (!f01Ready()) return '本期時程尚未設定完成。請等教案組長設定四個截止時間後再操作。';
+  if (!f01Ready()) return '本期時程尚未設定完成。';
   const key = (round === '初驗' ? 'initial' : 'final') + (kind === 'review' ? 'Review' : 'Submit');
-  if (f01Time(f01Clock) >= f01Time(state.schedule[key])) return `${round}${kind === 'review' ? '驗收' : '送件'}已截止，目前不能${kind === 'review' ? '儲存或送出驗收' : '上傳、換檔或送件'}。`;
+  if (f01Now() >= f01Time(state.schedule[key])) return `${round}${kind === 'review' ? '驗收' : '送件'}已截止，目前不能${kind === 'review' ? '儲存或送出驗收' : '上傳、換檔或送件'}。`;
   return '';
 }
 function f01Check(ctx, kind, round) {
@@ -66,26 +68,27 @@ confirmDialog = function (opts) {
 // Preserve previously public content without publishing unapproved old lessons.
 isArchived = l => !!l.publicBeforeCycle || f01Base.isArchived(l);
 function f01Pending() {
-  return ROUNDS.some(r => currentLessons().some(l => isSubmitted(l, r) && !publishedResult(l, r)));
+  return currentLessons().some(l => {
+    if (scopeOf(l, '初驗') !== 'included') return false;
+    if (!publishedResult(l, '初驗')) return true;
+    return scopeOf(l, '總驗') === 'included' && !publishedResult(l, '總驗');
+  });
 }
 function f01ScheduleHtml() {
   const can = has('教案組長'), ready = f01Ready();
-  const filled = F01_FIELDS.filter(([k]) => state.schedule?.[k]).length;
-  const header = `<div class="card-head"><div><div class="ct">本期時程</div><p class="small muted f01-caption">${state.term}・台北時間</p></div>${chip(ready ? '已設定' : '尚未完成', ready ? 'done' : 'idle')}</div>`;
-  if (!can) return `<section class="card" id="f01ScheduleCard">${header}<p>由本期教案組長設定。你目前使用管理帳號，可在這裡查看時程。</p><dl class="kv">${F01_FIELDS.map(([k,label]) => `<dt>${label}</dt><dd>${state.schedule?.[k] ? esc(state.schedule[k].replace('T',' ')) : '<span class="muted">尚未設定</span>'}</dd>`).join('')}</dl><p class="small muted">四項時間設定完成前，驗收相關功能尚未開放。成員管理、驗收標準與教案檢索仍可使用。</p></section>`;
+  const header = `<div class="card-head"><div><div class="ct">本期時程</div><p class="small muted f01-caption">${state.term}・${esc(f01Timezone())}</p></div>${chip(ready ? '已設定' : '尚未完成', ready ? 'done' : 'idle')}</div>`;
+  if (!can) return `<section class="card" id="f01ScheduleCard">${header}<p>由本期教案組長設定。</p><dl class="kv">${F01_FIELDS.map(([k,label]) => `<dt>${label}</dt><dd>${state.schedule?.[k] ? esc(state.schedule[k].replace('T',' ')) : '<span class="muted">尚未設定</span>'}</dd>`).join('')}</dl></section>`;
   return `<section class="card" id="f01ScheduleCard">${header}
-    <p id="f01ScheduleHelp">請依初驗、總驗兩輪填寫時間。四項儲存完整後，驗收相關功能才會依角色與輪次開放。</p>
-    <div class="f01-rounds">${['初驗','總驗'].map((round,i) => `<fieldset class="f01-round"><legend>${round}</legend>${F01_FIELDS.slice(i*2,i*2+2).map(([k,label],j) => `<label class="f01-date"><span class="flabel">${label}<span class="small muted">（必填）</span></span><input class="ctl full" type="datetime-local" id="f01_${k}" value="${esc(state.schedule?.[k] || '')}" aria-describedby="f01ScheduleHelp f01_help_${k}" oninput="f01ScheduleProgress()"><small class="muted" id="f01_help_${k}">${j===0 ? '這一輪的教案送件時間' : '這一輪的驗收完成時間'}</small></label>`).join('')}</fieldset>`).join('')}</div>
-    <p class="f01-form-status" id="f01ScheduleProgress" role="status">已儲存 ${filled}/4 項${ready ? '' : '；尚未開放驗收'}</p>
-    <p class="field-error" id="f01ScheduleError" role="alert"></p><div class="f01-save-row"><span class="small muted">可以先保存部分時間；四項未齊前仍不開放。</span><button class="btn primary" onclick="f01SaveSchedule()">儲存時程</button></div>
-    <p class="f01-proposal-note">工作副本說明：時間順序與截止邊界仍為 Open 試作方案，尚未產品定案。</p></section>`;
+    <div class="f01-rounds">${['初驗','總驗'].map((round,i) => `<fieldset class="f01-round"><legend>${round}</legend>${F01_FIELDS.slice(i*2,i*2+2).map(([k,label],j) => `<label class="f01-date"><span class="flabel">${label}<span class="small muted">（必填）</span></span><input class="ctl full" type="datetime-local" id="f01_${k}" value="${esc(state.schedule?.[k] || '')}" oninput="f01ScheduleProgress()"></label>`).join('')}</fieldset>`).join('')}</div>
+    <p class="f01-form-status" id="f01ScheduleProgress" role="status"></p>
+    <p class="field-error" id="f01ScheduleError" role="alert"></p><div class="f01-save-row"><button class="btn primary" onclick="f01SaveSchedule()">儲存時程</button></div>
+    </section>`;
 }
 function f01ScheduleProgress() {
   if (!$('f01ScheduleProgress')) return;
   const values = F01_FIELDS.map(([k]) => $('f01_' + k).value);
   const changed = F01_FIELDS.some(([k],i) => values[i] !== (state.schedule?.[k] || ''));
-  const missing = F01_FIELDS.filter((_,i) => !values[i]).map(([,label]) => label);
-  $('f01ScheduleProgress').textContent = `已填 ${4-missing.length}/4 項${changed ? '・尚未儲存' : '・與已儲存內容相同'}${missing.length ? '。尚缺：'+missing.join('、') : '。四項齊全，請儲存套用。'}`;
+  $('f01ScheduleProgress').textContent = changed ? '尚未儲存' : '';
   F01_FIELDS.forEach(([k]) => $('f01_' + k).removeAttribute('aria-invalid'));
   $('f01ScheduleError').textContent = '';
 }
@@ -93,21 +96,45 @@ ROUTES.settings = function () {
   const m = me();
   return pageHead('設定', `目前期別：${state.term}`) + `<section class="card"><div class="ct">基本資訊</div><dl class="kv"><dt>名稱</dt><dd>${esc(m.name)}</dd><dt>身分</dt><dd>${m.admin ? '管理帳號（可開期）' : [...m.roles].join('、') || '尚無本期身分'}</dd><dt>現行期</dt><dd><strong id="f01ActiveTerm">${state.term}</strong></dd></dl></section>` +
     (m.admin || has('教案組長') ? f01ScheduleHtml() : '') +
-    (m.admin ? `<section class="danger-zone"><h3>期別管理</h3><p>開始新一期後全站立即切換，${state.term} 驗收資料保留但停止修改，暫不提供切回查看。</p><p class="small">這個動作無法自行復原；開錯期需請後台工程師處理。</p><button class="btn danger" onclick="openNewTerm()">開始新的一期</button></section>` : '');
+    (m.admin ? `<section class="card"><div class="ct" style="margin-bottom:12px">期別管理</div><button class="btn danger" onclick="openNewTerm()">開始新的一期</button></section>` : '');
 };
 function f01SaveSchedule() {
-  if (!has('教案組長') || !f01Check(f01Context())) { toast('只有本期教案組長可以設定時程。'); return; }
+  const ctx = f01Context();
+  if (!has('教案組長') || !f01Check(ctx)) { toast('只有本期教案組長可以設定時程。'); return; }
   const d = Object.fromEntries(F01_FIELDS.map(([k]) => [k, $('f01_' + k).value]));
-  const filled = F01_FIELDS.filter(([k]) => d[k]);
-  const invalid = filled.find(([k]) => !Number.isFinite(f01Time(d[k])));
-  const reversed = filled.find(([k], i) => i > 0 && f01Time(d[k]) <= f01Time(d[filled[i - 1][0]]));
+  const missing = F01_FIELDS.filter(([k]) => !d[k]);
+  if (missing.length) {
+    missing.forEach(([k]) => {
+      $('f01_' + k).setAttribute('aria-invalid','true');
+      $('f01_' + k).setAttribute('aria-describedby','f01ScheduleError');
+    });
+    $('f01ScheduleError').textContent = '請填寫四個截止時間後再儲存。';
+    $('f01_' + missing[0][0]).focus(); return;
+  }
+  const invalid = F01_FIELDS.find(([k]) => !Number.isFinite(f01Time(d[k])));
+  const reversed = F01_FIELDS.find(([k], i) => i > 0 && f01Time(d[k]) <= f01Time(d[F01_FIELDS[i - 1][0]]));
   if (invalid || reversed) {
     const [key,label] = invalid || reversed;
-    const input = $('f01_' + key); input.setAttribute('aria-invalid','true'); input.setAttribute('aria-describedby',`f01_help_${key} f01ScheduleError`);
-    $('f01ScheduleError').textContent = invalid ? `${label}：請填寫有效時間。` : `試作時間順序：${label}須晚於前一項截止時間，請調整標示欄位。`;
+    const input = $('f01_' + key); input.setAttribute('aria-invalid','true'); input.setAttribute('aria-describedby','f01ScheduleError');
+    $('f01ScheduleError').textContent = invalid ? `${label}：請填寫有效時間。` : `${label}須晚於前一項截止時間，請調整標示欄位。`;
     input.focus(); return;
   }
-  state.schedule = d; render(); toast(f01Ready() ? '本期時程已儲存。驗收操作仍依角色與輪次條件開放。' : '已保存目前時程；尚缺截止時間，驗收功能仍未開放。');
+  const affected = () => {
+    const now = f01Now();
+    return f01Ready() ? F01_FIELDS.filter(([k]) => now < f01Time(state.schedule[k]) && now >= f01Time(d[k])).map(([,label]) => label.replace('截止','')) : [];
+  };
+  const save = (approved = []) => {
+    if (!f01Check(ctx) || !has('教案組長')) return;
+    const closing = affected();
+    if (closing.some(label => !approved.includes(label))) { confirmSave(closing); return; }
+    state.schedule = { ...d }; render(); toast('本期時程已儲存。');
+  };
+  const confirmSave = closing => confirmDialog({
+    title: '儲存時程', body: `<p>儲存後，${closing.map(esc).join('、')}將立即截止。已保存資料會保留。</p>`,
+    confirmLabel: '儲存變更', cancelLabel: '取消', danger: true,
+    onConfirm: () => save(closing)
+  });
+  save();
 }
 nextTermName = function () {
   const match = /^(\d+)\s+(冬|夏)$/.exec(state.term);
@@ -120,11 +147,11 @@ openNewTerm = function () {
   f01FocusOrigin = document.activeElement;
   f01Opening = { ...f01Context(), next, consumed: false };
   openModal(`<div class="dh"><div><small>期別管理</small><h2 id="f01DialogTitle" tabindex="-1">開始新的一期</h2></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db">
-    <div class="f01-cycle-target"><span class="small muted">目前期別 → 系統自動建立的新期別</span><strong>${state.term} → ${next}</strong></div>
-    <div class="f01-impact"><section><h3>立即生效</h3><p>全站切換到 ${next}。${state.term} 停止修改，舊期驗收資料暫不顯示，也無法切回。</p></section><section><h3>資料仍保留</h3><p>舊期資料與已存草稿保留；教案檢索、公開教案與收藏仍可使用。</p></section><section><h3>新期從這裡開始</h3><p>成員需重新新增／匯入；初驗、總驗沿用最後正式採用標準，各為 v1，草稿留舊期。組長另設四個截止時間，完成前驗收不開放。</p></section></div>
-    ${f01Pending() ? '<div class="f01-pending" id="f01PendingWarning"><b>本期仍有未完成驗收，仍可開期</b><p>這些驗收會留在舊期並停止修改，已保存草稿會保留。請確認團隊已準備好切換。</p></div>' : ''}
-    <p class="f01-irreversible"><strong>無法自行復原。</strong>開錯期須請後台工程師處理。</p>
-    <label><span class="flabel">請輸入「新的一期我來啦！」以確認</span><input class="ctl full" id="ntConfirm" aria-describedby="f01PhraseHelp ntErr" autocomplete="off" oninput="syncNewTerm()"></label><p class="small muted" id="f01PhraseHelp">請包含最後的全形驚嘆號「！」；符合後才能建立新期。</p><p id="ntErr" class="field-error" role="alert"></p></div>
+    <div class="f01-cycle-target"><strong>${state.term} → ${next}</strong></div>
+    <ul><li>全站立即切換；舊期停止修改、暫不顯示，資料仍保留。</li><li>成員需重新新增／匯入；驗收標準沿用。</li></ul>
+    ${f01Pending() ? '<div class="banner active" id="f01PendingWarning"><b>本期仍有未完成驗收，仍可開期</b></div>' : ''}
+    <p class="small muted">無法自行復原。開錯期須請後台工程師處理。</p>
+    <label><span class="flabel">請輸入「新的一期我來啦！」以確認</span><input class="ctl full" id="ntConfirm" aria-describedby="ntErr" autocomplete="off" oninput="syncNewTerm()"></label><p id="ntErr" class="field-error" role="alert"></p></div>
     <div class="df"><button class="btn" onclick="closeModal()">取消</button><button class="btn danger solid" id="ntGo" onclick="createTerm()" disabled>建立並切換到 ${next}</button></div>`, 'md');
   $('modalBox').classList.add('f01-cycle-dialog'); $('modalBox').setAttribute('aria-labelledby','f01DialogTitle');
   syncNewTerm(); $('f01DialogTitle').focus();
@@ -211,7 +238,7 @@ function f01DemoReset(done = false) {
   state.schedule = { initialSubmit: '2027-01-08T23:59', initialReview: '2027-01-10T23:59', finalSubmit: '2027-01-15T23:59', finalReview: '2027-01-20T23:59' };
   state.cycleHistory = {};
   state.stdDraft['初驗'] = { ...clone(stdCurrent('初驗')), name: '尚未採用的草稿（不應帶到新期）', version: stdCurrent('初驗').version + 1 };
-  f01Clock = '2027-01-07T20:00'; f01OldTerm = null; f01Opening = null;
+  f01OldTerm = null; f01Opening = null;
   ui.persona = 'admin'; ui.route = 'settings'; render();
 }
 function f01LoadMembers() {
@@ -231,53 +258,15 @@ function f01OldEditor() {
 function f01TryOldSave() {
   if (!f01Check({ term: f01OldTerm })) $('f01StaleError').textContent = '目前已切換期別。未儲存內容沒有寫入；已保存草稿仍留在舊期。';
 }
-function f01Coach() {
-  let task, observe, why;
-  if (!f01OldTerm) {
-    task = '先按「開始新的一期」，先閱讀確認視窗，暫時不要輸入確認句。';
-    observe = '不用看 spec，你能說出會切到哪一期、舊資料能否再改，以及開錯如何處理嗎？';
-    why = '先驗證資訊是否看得懂，再測試按鈕是否能按。目標期別最醒目、影響分組呈現，確認句放最後，讓重要資訊先被看見。';
-  } else if (me().admin && !state.members.length) {
-    task = '確認目前已切到新期，再從既有「成員管理」新增本期組長。快速試用可用下方工具載入假名單。';
-    observe = '你是否知道開期已成功？是否分得清「新期尚無成員」與「舊資料被刪除」？';
-    why = '成功狀態用期別與資料狀態交代，不增加三個後續入口。此處的引導僅供 prototype 試用，不是正式產品的成功頁。';
-  } else if (has('教案組長') && ui.route === 'settings') {
-    task = '先只填初驗兩項並儲存，觀察狀態；再補總驗兩項、儲存。也試一次把後一項設得比前一項早。';
-    observe = '你能辨別「已填」「已儲存」「驗收已開放」嗎？日期有錯時，是否能直接找到要修改的欄位？';
-    why = '初驗／總驗分組減少一次讀四個相似欄位的負擔；填寫進度與儲存狀態分開，避免把輸入完成誤認為已生效。時間順序仍是 Open 試作。';
-  } else {
-    task = !f01Ready() ? '打開家內教案或驗收任務，再試教案檢索。時程未完成時，兩類功能的狀態應清楚不同。' : '切為撰寫者試上傳，再切家長送件；也可用下方工具模擬舊期頁面送出。';
-    observe = '遇到不能操作時，你是否知道原因、誰能處理，而不是只能反覆點按鈕？';
-    why = '限制操作時說明原因與負責角色；檢索仍可用，避免讓使用者誤以為整個系統關閉。';
-  }
-  return `<aside class="f01-coach" id="f01Coach" aria-label="原型試用引導"><div class="f01-coach-tag">試用導覽・不屬於正式產品</div><p><strong>現在做：</strong>${task}</p><p><strong>幫我觀察：</strong>${observe}</p><details><summary>這一段採用什麼設計考量？</summary><p>${why}</p><p class="small">可以直接回覆「我在＿＿畫面，以為＿＿；因為＿＿，所以不知道下一步」。你不需要先提出解法。</p></details></aside>`;
-}
-function f01DemoPanel() {
-  return `<details class="f01-demo" id="f01Demo"><summary>🧪 F01 試用工具與操作說明（不屬於正式產品）</summary><p>這是完整 v15 的 F01 工作副本，只有瀏覽器記憶體假資料。重整會還原，不會連到測試站或正式站。</p>
-    <ol><li>目前為管理帳號：按設定頁的「開始新的一期」，閱讀提醒，輸入確認句後建立。</li><li>開期後檢查新期；到「成員管理」可實際新增，或用下方工具重新載入新期假名單。這不是產品自動沿用成員。</li><li>用上方「角色預覽」切成教案組長 → 使用者選單 → 設定，填四個截止時間並儲存。也可先只填兩項，觀察驗收仍關閉。</li><li>切為撰寫者，從家內教案嘗試上傳；切為一般角色，可確認教案檢索與收藏仍可使用。</li></ol>
-    <div class="row" style="flex-wrap:wrap"><button class="btn sm" onclick="f01DemoReset(false)">重設：有未完成驗收</button><button class="btn sm" onclick="f01DemoReset(true)">重設：無未完成驗收</button>
-    ${f01OldTerm ? '<button class="btn sm" onclick="f01OldEditor()">模擬舊期頁面送出</button>' : ''}
-    ${f01OldTerm && me().admin && !state.members.length ? '<button class="btn sm" onclick="f01LoadMembers()">試用：重新載入本期假名單</button>' : ''}
-    ${has('教案組長') && ui.route === 'settings' ? '<button class="btn sm" onclick="f01DemoDates()">試用：代填四項日期（仍需儲存）</button>' : ''}</div>
-    <label style="display:block;margin-top:12px">原型模擬時間（台北） <input class="ctl" type="datetime-local" id="f01Clock" value="${f01Clock}" onchange="if(this.value){f01Clock=this.value;renderMain()}"></label>
-    <p class="small"><strong>Open 試作：</strong>日期先採依序遞增；各輪送件截止控制上傳／送件，驗收截止控制草稿／提交；到截止分鐘即鎖定。提醒先判斷已送驗未公布結果。這些細節仍待定案。</p>
-    <p class="small">跨使用者同步、永久保存、後端交易及歸檔 script 未在本機原型驗證；原 v15 其餘功能仍是 Baseline/Open，DQ-005 保持 Open。</p></details>`;
-}
 renderProtobar = function () {
-  f01Base.renderProtobar(); $('protobar').classList.add('f01-protobar'); $('stageSel').closest('label').style.display = 'none';
-  const badge = document.createElement('span'); badge.className = 'small'; badge.textContent = 'F01 工作副本・假資料・重整還原'; $('protobar').insertBefore(badge, $('protobar').lastElementChild);
-  const guide = document.createElement('button'); guide.className = 'btn sm f01-guide-button'; guide.textContent = '試用導覽'; guide.onclick = () => { $('f01Coach')?.scrollIntoView({block:'center'}); }; $('protobar').insertBefore(guide, $('protobar').lastElementChild);
+  f01Base.renderProtobar(); $('stageSel').closest('label').style.display = 'none';
 };
 renderMain = function () {
-  const wasOpen = $('f01Demo')?.open;
   if (!navAvailable(ui.route)) ui.route = defaultRoute();
   if (['family','tasks','admin-review'].includes(ui.route) && !f01Ready()) {
     const title = { family: '家內教案', tasks: '我的驗收任務', 'admin-review': '本期驗收管理' }[ui.route];
-    $('main').innerHTML = pageHead(title, state.term) + '<div class="banner locked"><b>本期時程尚未設定完成</b><p>上傳、送件與驗收暫不開放。成員、驗收標準、設定時程與教案檢索仍可使用。</p></div>';
+    $('main').innerHTML = pageHead(title, state.term) + '<div class="banner locked"><b>本期時程尚未設定完成</b><p>上傳、送件與驗收暫不開放。</p></div>';
   } else f01Base.renderMain();
-  const heading = $('main').querySelector('.ph');
-  if (heading) heading.insertAdjacentHTML('afterend', f01Coach());
-  else $('main').insertAdjacentHTML('afterbegin', f01Coach());
-  $('main').insertAdjacentHTML('beforeend', f01DemoPanel()); if (wasOpen) $('f01Demo').open = true;
+
 };
 f01DemoReset();

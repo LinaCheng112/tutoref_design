@@ -1,5 +1,8 @@
 # F01 開期流程 working v1
 
+本檔保留歷次實作當時的紀錄，後續章節優先；現行提交範圍與驗證見 [本輪交付](../../../docs/collaboration/release-20261219-f01-trial.md)。歷史的「尚未 commit／push」不代表交付後的遠端狀態，請以 Git 紀錄與實際回報查核。
+
+
 日期：2026-12-19（Asia/Taipei）。狀態：**Working，待使用者實際試用；不 promotion 到 master**。
 
 ## Why / Scope
@@ -64,3 +67,38 @@
 **後續使用者修正優先於前述引導方式：**原型內現存的藍色導覽、試用工具與部分長說明，是前幾輪的舊提案，不能視為已核准的產品文案。本次只整理交付，不自行新增或刪改這些 UI。下一輪應先在對話提出哪些保留／移出／精簡及確切文案位置，再依使用者確認修改。此項及日期 Open 未解決前，禁止 promotion 到 master；不可用既有 41 項功能通過宣稱符合新的文案確認流程。
 
 Prototype & UI Designer 與 Feature Refinement Mentor 增補設計理由及引導要求。Skill Creator 的 quick_validate.py 因此環境缺 PyYAML 無法執行，改用 Ruby YAML 檢查 frontmatter、名稱、描述與檔案路徑；這不是行為品質驗證。
+
+
+## 2026-12-19 本輪試行：移除原型內教學
+
+使用者明確要求移除試用教學與內部討論，之後由聊天說明。本次移除 F01 藍色導覽、導覽按鈕、試用工具面板、工作副本徽章、日期 Open 註記及試作標籤；保留操作所需的既有確認後果、錯誤與狀態回饋。沒有另建教學頁或把文字收合回產品內。原有角色預覽保留作為切換測試角色的控制，內部情境 helper 僅供測試腳本呼叫。
+
+這次變更只清理呈現；使用者本輪確認的規則尚待下一步整理設計方案並更新實作，不能把目前允許部分儲存、固定模擬時間、舊未完成判斷視為最新已確認行為。時間來源／時區語意仍需澄清；本輪不新增準備完成度相依檢查。此前 41 項結果僅代表舊版本，新的檢查結果需另行執行。master/source 不變。
+
+本次清理後以本機 Chrome headless 執行 41 項回歸，全部通過、無頁面 JavaScript runtime error；新增呈現檢查確認沒有導覽、工具面板、內部註記及徽章。[清理驗證結果](validation/cleanup-results.json)。這不代表尚未更新的產品規則已通過新規格驗收。build 驗證 master checksum 不變，git diff --check 通過。Node 語法檢查因主機 Node／macOS 動態函式庫不相容未能執行，已以 Chrome 實際執行驗證。
+
+
+## 2026-12-19 本輪確認後實作（優先於上方歷史紀錄）
+
+範圍：[F01-R11／R13–R20](../../../docs/features/F01-cycle-management.md)、[SRC-F01-TRIAL-20261219](../../../docs/sources/F01-review-20261219.md)。四項時程一起儲存、嚴格遞增；缺項不儲存且保留原時程與當前輸入。依使用者選 B，以瀏覽器／電腦現在時間和本地時區判斷，到達截止分鐘即停止相應寫入；工作 HTML 不再使用固定模擬時間。組長改日期若會立即關閉操作，先以核准文案確認；取消不改，確認後套用，原資料不撤銷。舊頁面拒絕寫入時保留輸入。未完成提醒涵蓋已存在且應參與的教案，包括未交、待驗與尚需總驗；排除 scope 明確排除與已公布最終結果。沒有新增成員／標準準備完成度門檻。
+
+核准文案只有兩處：缺項按儲存時「請填寫四個截止時間後再儲存。」；立即關閉操作的儲存前確認「儲存後，〈受影響階段〉將立即截止。已保存資料會保留。」及「取消」「儲存變更」。簡化已填 n/4 進度，只保留必要的未儲存回饋；教學／內部討論仍只在聊天。
+
+DQ-003 產品規則已 Confirmed；後端整合、跨裝置時間資料、永久保存、跨使用者切期、歸檔 script 未驗證。現有資料模型無法推算尚未建立教案的缺交人數；不替 DQ-007 發明終止狀態。DQ-005 維持 Open，F02-B 產品驗收維持 Blocked。上述歷史日期 Open、部分儲存、固定模擬時間與內嵌教學設計已被本節取代；歷史結果不刪除。沒有更新 source/master，沒有操作 dev/prod。
+
+六欄交付摘要：Why/Scope 是降低第一版狀態與教學負擔；Confirmed changes 為本節規則／核准文案；Prototype 是同目錄 prototype.html；Data/edge cases 含完整儲存、立即關閉確認、原資料與輸入保留；Acceptance 見 validation/README.md；Open/non-blocking 為上列工程整合與其他功能決策。畫面仍待使用者實際接受，不 promotion。
+
+本輪驗證：Chrome headless 59/59 通過、頁面 runtime errors 為 0；見 [現行結果](validation/approved-results.json)。測試／日期說明見 [驗證 README](validation/README.md)。
+
+交付檢查：本輪修改 Markdown 的 89 個本機檔案連結皆可解析到存在檔案；git diff --check 通過；source/master SHA-256 皆與原始基準一致。尚未 commit／push，等待本輪操作回饋。
+
+
+## 2026-12-19 試用回饋：團本、全原型精簡與視覺一致性
+
+依 [SRC-UI-COPY-20261219](../../../docs/sources/prototype-copy-review-20261219.md)，在這份 working 中精簡全原型 UI 文案。詳細診斷與項目見 [審查](../../../docs/ui/prototype-copy-review.md)、copy-edits.json；建置時 polish.py 對不可變 master 的記憶體副本套用確切替換，找不到來源即停止，不修改 master。members.js 提供團本選項與角色互斥／驗證；團本只出現在成員身分，不加入 FAMILIES，組長不再綁實際家別。
+
+F01 設定區只留期別操作，確認 modal 縮為目標期別與兩點影響、未完成提醒及不可自行復原；刪除全形驚嘆號教學，確認句仍需完全相符。移除本輪之前額外的綠色卡片／主按鈕，統一回用共用 pattern。沒有新增說明 banner 或教學區。部分儲存、截止時間及舊資料規則不變。
+
+目前本機 Chrome 87/87 通過、0 runtime errors；413 次可見角色／階段／route 走查涵蓋 13 routes，見 validation/polish-results.json。這是功能與呈現檢查，不代表正式環境與完整易用性驗收。DQ-005 仍 Open，F02-B 仍 Blocked；source/master 不變；尚未 commit／push。
+
+本輪最終交付檢查：63 筆文案刪減資料／Python 語法有效；修改與新建 Markdown 的 117 個本機檔案連結有效。87 項全通過，source/master checksum 不變。尚未 commit／push。

@@ -14,3 +14,5 @@
 預設用繁體中文與自然語言。只改當次範圍，保留 master prototype，未獲明確指示不得宣稱產品決策已確認。
 
 需求討論同時帶入相關 UIUX／行為原則，白話說明適用理由、限制與延伸問題，連結 `docs/ui/uiux-wiki.html#詞條ID`；AI 先讀 `skills/feature-refinement-mentor/references/uiux/index.md`，再只讀相關詞條 Markdown；不預載整份 HTML、JSON 或 PDF。要判斷畫面時才看對應示意／截圖。教學與內部邏輯放在對話、spec 或 wiki。新增／擴寫 prototype 說明、提示、警告或教學文字前，先提出確切措辭、位置與必要性，等使用者明確確認後再加入；已核准的文案範圍不用重複詢問。一般改 UI 授權不代表核准額外說明文字。
+
+本輪試行回饋：試用教學與內部討論只在聊天／團隊文件說明，不重建原型教學區；先比較既有頁面的樣式與文案，刪減重複後果，不增加未授權的相依防呆。已授權的刪減可執行，新增／擴寫必要說明仍先核准。教學入口：`docs/collaboration/team-guide.html`。

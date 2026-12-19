@@ -12,3 +12,5 @@
 先從 [scenario matrix](../docs/validation/scenario-matrix.md) 選情境，用 ID 對照 `scenarios.json` 的 `scenarios`。依 `actors` 找操作者，依 `focus` 找本次要用的成員、教案或指派。驗收輪次可從指派的 `round` 確認。
 
 F02 試行使用 `S02-04A`（無既有指派）與 `S02-04B`（有未完成指派）。JSON 可直接用於文字走查。若在 HTML prototype 裡實測，先確認或建立相同前置條件，再記錄使用的版本與資料。
+
+F01 working 的團本案例沿用 master 的合成名單，在工作副本中將組長阿凱改為團本身分；不修改 master seed、不把團本加入真實教學家別。新增同人團本／電光雙身分與不合法角色案例在 [polish-checks.js](../prototype/working/F01-cycle-management-v1/validation/polish-checks.js)；這些是新增情境，不改 F02-B 未決的預期。

@@ -1,5 +1,7 @@
 # F01：在需求討論中主動做 UIUX 分析
 
+**歷史討論示範：以下保留當時尚未回答的提案，不是現在要重問的問題。後續使用者已確認四項完整一起儲存、日期順序、B 電腦時鐘、截止與修改邊界，並要求教學只在聊天說明、不新增準備完成度檢查。現行規則以 [F01 spec](../features/F01-cycle-management.md) 為準。**
+
 這是 Feature Refinement Mentor 的討論示範，示範 AI 在讀完資料後應如何提出判斷；不要求使用者先操作找問題。2026-12-19 整理。
 
 依據：[F01 spec](../features/F01-cycle-management.md)、[決策狀態](../collaboration/decision-queue.md)與 [working 原型原始碼](../../prototype/working/F01-cycle-management-v1/f01.js)。本輪讀取規格與程式，不宣稱新增了瀏覽器觀察或使用者測試。以下把既有呈現的設計理由與新提案分開；所有新提案均未升級為 Confirmed。

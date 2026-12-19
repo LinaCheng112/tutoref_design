@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從一句功能需求到交付開發：通用步驟、填空提示、F01 完整範例與 F02 未決案例。">
+  <title>Tutoref 團隊使用教學</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f5f0; --paper: #fffdfa; --ink: #202828; --muted: #475856;
+      --line: #d9dfd5; --dark: #172b27; --accent: #28594a; --tint: #e8efe5;
+      --warm: #fbeddc; --warm-ink: #724016; --focus: #8a470c;
+      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 5.5rem; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.7 var(--sans); }
+    a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: .2rem; }
+    h1, h2, h3, p { margin: 0; }
+    h2 { font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.24; letter-spacing: -.035em; }
+    h3 { font-size: 1.08rem; line-height: 1.45; }
+    p + p { margin-top: .7rem; }
+    ul, ol { margin: .6rem 0 0; padding-inline-start: 1.3rem; }
+    li + li { margin-top: .35rem; }
+    code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; background: #edf0ea; padding: .1em .25em; border-radius: .25rem; }
+    .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); width: 100%; }
+    .skip { position: absolute; top: .5rem; left: -100vw; padding: .4rem .8rem; background: var(--paper); z-index: 5; }
+    .skip:focus { left: .5rem; }
+    .site-nav { position: sticky; top: 0; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.3rem; min-height: 3.55rem; }
+    .logotype { font-weight: 800; letter-spacing: -.04em; color: var(--dark); white-space: nowrap; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .15rem .35rem; align-items: center; }
+    .nav-links a { text-decoration: none; padding: .35rem .45rem; font-size: .86rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--dark); text-decoration: underline; }
+    .hero { background: var(--dark); color: #f6f4e9; padding-block: clamp(2.6rem, 7vw, 5.25rem); }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .9fr); gap: clamp(1.6rem, 5vw, 4rem); align-items: center; }
+    .kicker { color: #c0d4c8; font-size: .84rem; font-weight: 700; letter-spacing: .04em; }
+    h1 { font-size: clamp(2rem, 7vw, 5rem); letter-spacing: -.05em; line-height: 1.07; margin-top: .4rem; }
+    .title-phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
+    .hero-lead { color: #e1e9df; font-size: clamp(1rem, 2.1vw, 1.18rem); margin-top: 1.15rem; max-width: 32em; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.1rem; margin-top: 1.65rem; }
+    .hero-actions a { color: #edf5e9; font-size: .92rem; }
+    .hero-actions .primary { padding: .6rem 1rem; background: #e5eddb; color: var(--dark); border-radius: .48rem; font-weight: 750; text-decoration: none; }
+    .hero-actions .primary:hover { background: #fffdfa; }
+    .hero-rule { border-top: 1px solid #6b867a; border-bottom: 1px solid #6b867a; padding: 1rem 0; color: #e1e9df; }
+    .hero-rule dt { font-weight: 750; color: #fffdfa; }
+    .hero-rule dd { margin: 0 0 .7rem; font-size: .91rem; }
+    .hero-rule dd:last-child { margin-bottom: 0; }
+    main { padding-block: .5rem 1.8rem; }
+    main > section { padding-block: clamp(1.75rem, 3.5vw, 3rem); border-bottom: 1px solid var(--line); }
+    .section-lead { margin: .55rem 0 1.1rem; color: var(--muted); max-width: 50rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .card, .callout { background: var(--paper); border: 1px solid var(--line); border-radius: .72rem; padding: 1.1rem 1.2rem; min-width: 0; }
+    .card h3 + p, .callout h3 + p { margin-top: .35rem; }
+    .callout { margin-top: 1rem; background: var(--tint); }
+    .callout.warm { background: var(--warm); border-color: #e7d3b6; color: var(--warm-ink); }
+    .callout.warm a { color: #64380f; }
+    .quiet { color: var(--muted); }
+    .intro { max-width: 56rem; }
+    .intro p + p { margin-top: .85rem; }
+    .stage-index { display: flex; flex-wrap: wrap; gap: .35rem .8rem; list-style: none; padding: 0; margin: 1rem 0; font-size: .92rem; }
+    .stage-index li { margin: 0; }
+    .stage { margin: 1rem 0 0; background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; padding: clamp(1rem, 3vw, 1.6rem); }
+    .stage:target { border-color: #7c9a89; }
+    .stage h3 { font-size: clamp(1.18rem, 3vw, 1.55rem); }
+    .stage h4 { margin: 1rem 0 .2rem; line-height: 1.45; }
+    .stage-head { display: flex; align-items: baseline; gap: .55rem .7rem; flex-wrap: wrap; margin-bottom: .6rem; }
+    .stage-head .tag { margin: 0; }
+    .stage .grid { margin-top: .85rem; }
+    .stage .grid .card { background: var(--bg); }
+    .stage-meta { color: var(--muted); margin-bottom: .42rem; }
+    .next { margin-top: .9rem; padding: .65rem .8rem; border-inline-start: .24rem solid #5e8876; background: var(--tint); }
+    .report { margin-top: .65rem; padding: .7rem .85rem; background: var(--bg); border-left: .24rem solid var(--line); }
+    .flow-map { display: grid; gap: .8rem; margin-top: 1rem; }
+    .flow-lane { display: grid; grid-template-columns: minmax(4rem, .65fr) minmax(0, 5fr); gap: .65rem; align-items: center; }
+    .flow-lane > strong { color: var(--accent); }
+    .flow-nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.18rem; list-style: none; padding: 0; margin: 0; }
+    .flow-nodes.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .flow-nodes li { margin: 0; position: relative; }
+    .flow-nodes li + li::before { content: "→"; position: absolute; left: -.99rem; top: .54rem; color: var(--accent); }
+    .flow-nodes a { display: block; min-height: 2.75rem; padding: .48rem .62rem; background: var(--paper); color: var(--dark); border: 1px solid var(--line); border-radius: .48rem; text-decoration: none; font-weight: 750; }
+    .flow-nodes a:hover, .flow-nodes a[aria-current="location"] { background: var(--tint); border-color: #7c9a89; }
+    .unblock { margin: .8rem 0 0; font-size: .91rem; }
+    .case-list { display: grid; gap: .68rem; margin-top: 1.05rem; }
+    .case { margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; }
+    .case > summary { padding: .8rem 1rem; }
+    .case[open] > summary { border-bottom: 1px solid var(--line); }
+    .case-body { padding: .4rem clamp(.8rem, 2.4vw, 1.3rem) 1.1rem; }
+    .case-body > p:first-child { margin-top: .55rem; }
+    .case-steps { padding-inline-start: 1.48rem; }
+    .case-steps li { padding: .18rem .15rem; }
+    .template-lead { margin: .85rem 0 0; color: var(--muted); }
+    .compact-stage h3 { font-size: clamp(1.18rem, 3vw, 1.4rem); }
+    .term-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 1rem 0 0; }
+    .term-grid .card { padding: .85rem; }
+    .term-grid dt { color: var(--dark); font-weight: 800; }
+    .term-grid dd { margin: .25rem 0 0; font-size: .9rem; }
+    .icon { display: inline-block; margin-inline-end: .2em; }
+    .beginner-check { margin-top: .85rem; }
+    .beginner-check summary { width: fit-content; }
+    .template-intro { margin-bottom: 1rem; }
+    .template-intro ol { margin-top: .45rem; }
+    .interview-steps { display: flex; flex-wrap: wrap; gap: .35rem .55rem; padding: 0; margin: .5rem 0 .75rem; list-style: none; }
+    .interview-steps li { margin: 0; padding: .17rem .58rem; border-radius: .35rem; background: var(--tint); color: var(--dark); font-size: .9rem; }
+    .interview-example { margin: .6rem 0 0; }
+    .interview-example div { padding: .43rem 0; border-bottom: 1px solid var(--line); }
+    .interview-example div:last-child { border-bottom: 0; }
+    .interview-example dt { font-weight: 750; color: var(--accent); }
+    .interview-example dd { margin: 0; }
+    .blank { white-space: nowrap; }
+    .steps { list-style: none; counter-reset: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; padding: 0; margin-top: 1.15rem; }
+    .steps li { margin-top: 0; counter-increment: start; }
+    .steps li::before { content: counter(start); display: inline-grid; place-items: center; min-width: 1.55rem; height: 1.55rem; margin-bottom: .5rem; background: var(--tint); color: var(--accent); border-radius: .35rem; font-size: .86rem; font-weight: 800; }
+    .repo { margin: .3rem 0 0; }
+    .repo-row { display: grid; grid-template-columns: minmax(13rem, .72fr) minmax(0, 1.45fr); gap: .9rem; padding: .64rem .15rem; border-bottom: 1px solid var(--line); }
+    .repo-row:last-child { border-bottom: 0; }
+    .repo dt { font-weight: 700; min-width: 0; }
+    .repo dd { margin: 0; }
+    .subhead { margin: 1.32rem 0 .58rem; }
+    details { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .6rem; }
+    summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+    details > p { margin-top: .55rem; }
+    .prompt { position: relative; margin-top: .78rem; border: 1px solid var(--line); border-radius: .6rem; background: #f0f3ed; padding: .7rem .8rem .8rem; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .55rem; }
+    .prompt-head span { font-weight: 700; color: var(--muted); font-size: .84rem; }
+    .copy { border: 1px solid #9aac9e; border-radius: .4rem; background: var(--paper); color: var(--dark); padding: .3rem .65rem; cursor: pointer; font: inherit; font-size: .83rem; }
+    .copy:hover { background: var(--tint); }
+    pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .91rem/1.62 var(--sans); }
+    .tag { display: inline-block; color: var(--accent); background: var(--tint); border-radius: .3rem; padding: .08rem .4rem; font-size: .83rem; font-weight: 750; margin-bottom: .45rem; }
+    .tag.open { color: var(--warm-ink); background: var(--warm); }
+    .status-list { display: grid; gap: .65rem; padding: 0; list-style: none; }
+    .status-list li { margin: 0; }
+    .checklist { padding-left: 1.35rem; }
+    .checklist li::marker { color: var(--accent); }
+    footer { padding-block: 0 2.3rem; color: var(--muted); font-size: .87rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 730px) {
+      .site-nav { position: static; }
+      .nav-row { align-items: flex-start; flex-wrap: wrap; padding-block: .55rem; }
+      .nav-links { margin-left: -.42rem; }
+      .hero-inner, .grid, .steps { grid-template-columns: 1fr; }
+      .term-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-rule { margin-block: 0; }
+      .repo-row { grid-template-columns: 1fr; gap: .18rem; }
+      html { scroll-padding-top: 1rem; }
+    }
+    @media (max-width: 520px) {
+      .flow-lane { grid-template-columns: 1fr; gap: .2rem; }
+      .flow-nodes { gap: .9rem; }
+      .flow-nodes li + li::before { left: -.77rem; top: .61rem; font-size: .85rem; }
+      .flow-nodes a { min-height: 2.7rem; padding: .48rem .3rem; font-size: .83rem; text-align: center; }
+    }
+    @media print {
+      body, .hero, .card, .callout, .prompt { background: #fff; color: #000; }
+      .site-nav, .hero-actions, .copy, .skip { display: none !important; }
+      .wrap { max-width: none; padding-inline: 0; }
+      .hero { padding-block: 0 1rem; }
+      .hero-inner { display: block; }
+      .hero-rule { display: none; }
+      .kicker, .hero-lead, a { color: #222; }
+      .card, .prompt, .repo-row, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">跳至主要內容</a>
+  <header class="site-nav">
+    <nav class="wrap nav-row" aria-label="頁內導覽">
+      <a class="logotype" href="#top">Tutoref　團隊教學</a>
+      <div class="nav-links">
+        <a href="#map">流程圖</a><a href="#workflow">步驟與填空模板</a><a href="#f01-example">F01 工作範例</a><a href="#cases">F02 未決案例</a><a href="#repo">Repo 地圖</a><a href="#skills">Skills 與附件</a><a href="#rules">注意事項</a>
+      </div>
+    </nav>
+  </header>
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="kicker">AI-assisted Collaboration v1 · UI/UX × Product × 開發</p>
+        <h1>Tutoref <span class="title-phrase">團隊使用教學</span></h1>
+        <p class="hero-lead">要改既有功能，給 AI 功能名稱或規格路徑就能開始。AI 先讀目前原型與相關設計原則，說明問題、建議和原因，再一次列出需要你決定的問題。</p>
+        <div class="hero-actions">
+          <a class="primary" href="#phase-1">用一句話開始</a>
+          <a href="#map">找我現在的步驟</a>
+        </div>
+      </div>
+      <dl class="hero-rule">
+        <dt>第一句要多具體？</dt><dd>「請帶我優化 F01」就可以。知道要改善什麼時，可以順手補一句。</dd>
+        <dt>會議要決定什麼？</dt><dd>最多三題真正阻擋下一步的問題。Product Decision owner 與 UI/UX、開發討論後定案。</dd>
+        <dt>交付給誰？</dt><dd>開發收到一份 change package，看得到規則、畫面、測試與未決項。</dd>
+      </dl>
+    </div>
+  </div>
+  <main class="wrap" id="content">
+    <section id="map" aria-labelledby="map-title">
+      <h2 id="map-title">流程圖</h2>
+      <p class="section-lead">點你正在做的步驟，直接查看用哪個 skill、怎麼下提示，以及何時算完成。</p>
+      <nav class="flow-map" aria-label="雙週工作流程">
+        <div class="flow-lane"><strong>第 1 週</strong><ol class="flow-nodes">
+          <li><a href="#phase-1">1 看現況</a></li><li><a href="#phase-2">2 定範圍</a></li><li><a href="#phase-3">3 畫提案</a></li><li><a href="#phase-4">4 查來源</a></li>
+        </ol></div>
+        <div class="flow-lane"><strong>第 2 週</strong><ol class="flow-nodes three" start="5">
+          <li><a href="#phase-5">5 記決定</a></li><li><a href="#phase-6">6 跑測試</a></li><li><a href="#phase-7">7 交給開發</a></li>
+        </ol></div>
+      </nav>
+      <p class="unblock"><strong>會議還沒決定？</strong> 已確認的部分可以繼續做。未決的部分可以先看畫面、比較方案，正式驗收先記為 <code>Blocked</code>（暫時無法驗收）。</p>
+    </section>
+    <section id="start" aria-labelledby="start-title">
+      <h2 id="start-title">第一次用，先準備什麼？</h2>
+      <div class="intro">
+        <p class="section-lead">以前 UI/UX 主要靠同一份互動原型和開發溝通。多人一起改畫面時，會議決議、Notion 與畫面可能各自更新。開發看到一個按鈕，往往還得追問它是不是已定案、會動到哪些資料、什麼情況下算做對。</p>
+        <p>現在大家把規格、原型和測試放在一起：規格說產品要怎麼做，原型讓人試操作，測試說明要怎麼確認做對。AI 可以幫忙整理和提案，產品規則由團隊負責人確認。</p>
+      </div>
+      <dl class="term-grid" aria-label="新手常用詞">
+        <div class="card"><dt><span class="icon" aria-hidden="true">📁</span>Repo</dt><dd>像團隊的共用資料夾。規格、原型和決策紀錄都在這裡。</dd></div>
+        <div class="card"><dt><span class="icon" aria-hidden="true">📘</span>Skill</dt><dd>像給 AI 的工作手冊，說明這類任務要怎麼做。</dd></div>
+        <div class="card"><dt><span class="icon" aria-hidden="true">📝</span>Prompt</dt><dd>像你這次派給 AI 的工作紙，寫上題目、資料和想拿到的結果。</dd></div>
+        <div class="card"><dt><span class="icon" aria-hidden="true">📦</span>交付包</dt><dd>像給下一位接手者的資料袋，把規則、畫面、測試和待決問題放在一起。</dd></div>
+      </dl>
+      <h3 class="subhead">先開一個 AI 對話</h3>
+      <ol class="steps">
+        <li class="card"><h3>給功能名稱或路徑</h3><p>在能讀 Tutoref repo 的對話輸入「請帶我優化 F01」。如果只有一個還沒對到功能的新點子，用<a href="#new-idea-interview">備用訪談</a>。</p></li>
+        <li class="card"><h3>先看 AI 整理的現況</h3><p>確認目前原型的角色、入口、操作和結果是否符合你看到的樣子。AI 也會指出哪些地方跟規格不一樣、哪些還沒決定。</p></li>
+        <li class="card"><h3>按編號一次回答</h3><p>把 AI 列出的問題一次答完，不知道的寫「待確認」。AI 收到後會整理你的回答和還沒解決的事，再接著討論<a href="#phase-2">本輪範圍</a>。</p></li>
+      </ol>
+      <details class="beginner-check">
+        <summary>AI 回得不太對，怎麼問第二次？</summary>
+        <ul>
+          <li><strong>它好像沒讀到檔案：</strong>「請先列出你實際看得到的檔名。看不到的資料請告訴我，我再補。」</li>
+          <li><strong>它把猜測說成定案：</strong>「請指出這條規則出自哪裡。找不到決策紀錄的項目先標 Open。」</li>
+          <li><strong>它一下子提了很多改動：</strong>「這輪先處理我填的範圍。其他想法請列到『之後再做』。」</li>
+        </ul>
+      </details>
+    </section>
+    <section id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">每一步怎麼做</h2>
+      <div class="callout template-intro">
+        <h3><span class="icon" aria-hidden="true">📝</span>在同一個對話接著聊就好</h3>
+        <p>步驟 1 給功能就能開始。後面的填空模板適合換對話、交給另一位隊友，或你想明確指定要做什麼時使用。同一個對話已經講過的資料，請 AI 沿用即可。</p>
+      </div>
+      <article class="stage compact-stage" id="phase-1" aria-labelledby="phase-1-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 01</span><h3 id="phase-1-title">現況｜給一個功能，先看它現在怎麼運作</h3></div>
+        <p class="stage-meta"><strong>誰：</strong>提出需求的人或 UI/UX。<strong>適用 skill：</strong>Feature Refinement Mentor。</p>
+        <p>在能讀 Tutoref repo 的對話，給功能名稱、Fxx 或規格路徑，三選一即可。AI 先讀規格和現有原型，列出誰從哪裡進去、按了什麼、會看到什麼結果，再帶你看差異和未決問題。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>最短開頭</span><button class="copy" type="button" data-copy="general-open" hidden>複製一句話</button></div>
+          <pre id="general-open">請帶我優化 <span class="blank">＿＿＿＿</span>。</pre>
+        </div>
+        <div class="report"><strong>你會先收到：</strong>目前 prototype 的流程、規格差異、UIUX 改善建議與原因，再列目前需要你回答的完整編號清單。已確認的規則不重問。你一次回答後，AI 才接著整理共識、待確認事項與修改方向。</div>
+        <p class="template-lead">若需要提醒 AI，可以補一句：「先讀規格、prototype 與相關原則，分析實際流程、UIUX 問題及建議，再一次列出未決問題。我會按編號一次回答，答完再一起討論修改方向。」只有聊天介面時，附該功能規格和原型 HTML 或相關畫面；有多少資料就先看多少。</p>
+        <details class="beginner-check" id="new-idea-interview">
+          <summary>還沒有對應功能或舊畫面？用備用訪談</summary>
+          <p>先說你想做什麼，AI 會依下面的項目一次整理需要你回答的問題。有資料可查的部分由 AI 先查。</p>
+        <ul class="interview-steps" aria-label="AI 訪談檢查清單">
+          <li>👤 誰要做？</li><li>🚧 目前卡在哪？</li><li>🎯 怎樣算做到了？</li><li>🔄 可能影響誰或什麼資料？</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>新點子訪談｜只填第一行</span><button class="copy" type="button" data-copy="general-interview" hidden>複製訪談提示</button></div>
+          <pre id="general-interview">我想做或改善的事：<span class="blank">＿＿＿＿</span>
+
+請用繁體中文幫我釐清需求。先讀現有資料與相關 UIUX 原則，說明現況、問題與改善建議，再一次列出目前需要我回答的完整問題清單，讓我能按編號一次回答。「不知道」的答案先記待確認。問題請用白話，簡述背景，必要時給選項。
+
+請自己用這份清單檢查：誰會用、在什麼情況下需要、現在卡在哪、做到什麼算成功、可能影響哪些人或資料。已經回答或有資料可查的項目就跳過，可能影響下一步的才問。若能讀 Tutoref repo，請依 Feature Refinement Mentor 的指引，先讀相關規格再問；讀不到也可以直接開始。
+
+請等我答完這批問題，再整理「需求、已知、待確認、建議先做哪一段」。回答後若發現新的疑問，請一起列出，並說明為什麼還需要問。現在請列出整份問題清單。</pre>
+        </div>
+        <details class="beginner-check">
+          <summary>看看整批提問和回答的樣子</summary>
+          <dl class="interview-example">
+<div><dt>你</dt><dd>請帶我優化開始新的一期。</dd></div>
+<div><dt>AI</dt><dd>我先讀 F01 與 working prototype，說明目前流程及改善建議。已確認由管理帳號開期，不再詢問權限；需要新決定的問題會一次列出。</dd></div>
+<div><dt>你</dt><dd>這輪保留產品規則，先刪掉重複說明、沿用其他頁面的樣式。</dd></div>
+<div><dt>AI</dt><dd>依授權精簡現有文案；若還需新增說明，先給確切文字與位置讓你確認。</dd></div>
+</dl>
+        </details>
+        </details>
+        <p class="next"><strong>可以往下走了：</strong>你確認 AI 找對功能和原型，也挑出要先改的那一段。還沒定案的地方列成待確認，等有人能決定再處理。</p>
+      </article>
+      <article class="stage compact-stage" id="phase-2" aria-labelledby="phase-2-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 02</span><h3 id="phase-2-title">定範圍｜寫清楚這輪做哪些事</h3></div>
+        <p class="stage-meta"><strong>誰：</strong>負責需求的 UI/UX。<strong>Skill：</strong>沿用 Feature Refinement Mentor。</p>
+        <p>接著回 AI「我想先改這一段」，它就能沿用上一步的現況和討論，整理這輪要改的操作、預期結果與待確認問題。下方模板在需要另開對話或請隊友接手時再用。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>填空模板｜寫清楚本輪範圍</span><button class="copy" type="button" data-copy="general-refine" hidden>複製提示</button></div>
+          <pre id="general-refine">請延續剛才的現況整理和討論，幫我把本輪要先做的部分寫清楚。
+
+上一步的摘要（同一個對話可填「沿用上面」）：<span class="blank">＿＿＿＿</span>
+本輪從哪一步做到哪一步：<span class="blank">＿＿＿＿</span>
+這輪先不做的事：<span class="blank">＿＿＿＿</span>
+可參考的規格或決策紀錄：<span class="blank">＿＿＿＿</span>
+
+請寫一個正常操作的情境，再寫一個容易失敗或誤操作的情境。每個情境都要說明使用者做了什麼、我們應該看到什麼。請附上規則的來源，標明是已確認（Confirmed）、目前看到的做法（Baseline），或尚待決定（Open）。需要產品負責人回答的事，請寫成具體問句。</pre>
+        </div>
+        <p class="next"><strong>可以往下走了：</strong>交付包草稿寫清楚這輪做什麼、依據哪些規則、要試哪些情境、還有什麼需要問。把它交給負責設計的人。</p>
+      </article>
+      <article class="stage compact-stage" id="phase-3" aria-labelledby="phase-3-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 03</span><h3 id="phase-3-title">畫提案｜把步驟變成看得見的畫面</h3></div>
+        <p class="stage-meta"><strong>誰：</strong>負責畫面的 UI/UX。<strong>Skill：</strong>Prototype &amp; UI Designer。</p>
+        <p>把交付包草稿、現有畫面和 UI 指引交給 AI。想試點擊流程，就請它在工作副本做原型。工作副本像影印本，試改都放在這份副本。只有聊天介面，可以先請 AI 逐頁描述。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>填空模板｜做一份畫面提案</span><button class="copy" type="button" data-copy="general-design" hidden>複製提示</button></div>
+          <pre id="general-design">請用 Prototype &amp; UI Designer（skills/prototype-ui-designer/SKILL.md）做一份畫面提案。
+
+本輪範圍和已確認的規則（可貼交付包）：<span class="blank">＿＿＿＿</span>
+要示範的使用情境：<span class="blank">＿＿＿＿</span>
+現有畫面或 UI 指引：<span class="blank">＿＿＿＿</span>
+本次變更編號（要建立工作副本時填）：<span class="blank">＿＿＿＿</span>
+
+請先讀相關 UIUX 原則、對照既有元件與配色，說明設計建議及原因。教學留在對話；新增說明文字先提確切文案與位置讓我確認。請從使用者進入畫面開始，一步一步說明他能做什麼、下一個畫面會看到什麼，並補上相關的取消、無權限或失敗情況。還沒定案的地方標成「提案」。若你能編輯 repo，請把試作放在 prototype/working/ 下本次編號的資料夾。若只能讀附件，請在對話裡給我逐步的畫面說明和文案。</pre>
+        </div>
+        <p class="next"><strong>可以往下走了：</strong>隊友能照著畫面或文字把情境走一遍，也能分辨哪些行為還在提案階段。</p>
+      </article>
+      <article class="stage compact-stage" id="phase-4" aria-labelledby="phase-4-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 04</span><h3 id="phase-4-title">查來源｜文件和畫面說法不同時怎麼辦？</h3></div>
+        <p class="stage-meta"><strong>誰：</strong>本輪負責人，必要時請開發補觀察。<strong>Skill：</strong>Spec Reconciler，來源有衝突或缺口時使用。</p>
+        <p>把不同的說法一起貼給 AI，例如舊規格的一段文字和當前畫面的提示。記得附版本或日期。資料一致時，寫下核對結果即可。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>填空模板｜比對兩種說法</span><button class="copy" type="button" data-copy="general-reconcile" hidden>複製提示</button></div>
+          <pre id="general-reconcile">請用 Spec Reconciler（skills/spec-reconciler/SKILL.md）幫我比對這兩份資料。
+
+我想確認的問題：<span class="blank">＿＿＿＿</span>
+資料一（內容、出處、日期或版本）：<span class="blank">＿＿＿＿</span>
+資料二（內容、出處、日期或版本）：<span class="blank">＿＿＿＿</span>
+
+請說明每份資料各自指什麼情況，兩者是否真的矛盾，哪個說法有確定的決策紀錄、哪個只是目前看見的做法。都沒有定案時，請保留兩份來源，把會擋住下一步的問題、可選方案和各自的影響整理成會議待決事項。</pre>
+        </div>
+        <p class="next"><strong>可以往下走了：</strong>拿到最多三個值得帶去會議的問題，每題都有來源、選項和影響。</p>
+      </article>
+      <article class="stage compact-stage" id="phase-5" aria-labelledby="phase-5-title">
+        <div class="stage-head"><span class="tag">第 2 週 · 05</span><h3 id="phase-5-title">記決定｜把會議結果寫下來</h3></div>
+        <p class="stage-meta"><strong>誰：</strong>Product Decision owner 與 UI/UX、開發。<strong>Skill：</strong>人做決定，AI 可整理紀錄。要再比對來源時沿用 Spec Reconciler。</p>
+        <p>會議上由產品負責人和團隊討論。會後把原始紀錄貼給 AI，請它整理哪些已決定、哪些還要再問，以及接下來誰負責。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>填空模板｜整理會議決議</span><button class="copy" type="button" data-copy="general-decide" hidden>複製提示</button></div>
+          <pre id="general-decide">請根據我提供的會議紀錄，幫我整理要貼回待決事項清單的內容。
+
+本輪的工作範圍或待決事項編號：<span class="blank">＿＿＿＿</span>
+會議紀錄（原文、連結或附件名稱）：<span class="blank">＿＿＿＿</span>
+
+已決定的事，請寫下結論、誰決定、何時決定、哪些情況適用，以及要更新哪些規格、畫面或測試。沒決定的事請保留 Open，記下誰跟進、下一步和目前卡住哪個情境。紀錄沒寫到的資訊請標「待補」。最後告訴我，這輪有哪些情境可以先做。</pre>
+        </div>
+        <p class="next"><strong>可以往下走了：</strong>測試的人知道每個情境的預期結果，或清楚知道它還在等哪個決定。</p>
+      </article>
+      <article class="stage compact-stage" id="phase-6" aria-labelledby="phase-6-title">
+        <div class="stage-head"><span class="tag">第 2 週 · 06</span><h3 id="phase-6-title">跑測試｜照步驟操作，記下看到什麼</h3></div>
+        <p class="stage-meta"><strong>誰：</strong>UI/UX 或協助測試的開發。<strong>Skill：</strong>UX Validation &amp; Handoff。</p>
+        <p>用假資料照情境操作，記下版本、步驟和結果。只有文字或截圖時，可以先一起檢查流程和文案，紀錄標「設計走查」。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>填空模板｜整理操作結果</span><button class="copy" type="button" data-copy="general-validate" hidden>複製提示</button></div>
+          <pre id="general-validate">請用 UX Validation &amp; Handoff（skills/ux-validation-handoff/SKILL.md）幫我整理測試紀錄。
+
+測試環境與畫面版本：<span class="blank">＿＿＿＿</span>
+要測的規格或情境編號：<span class="blank">＿＿＿＿</span>
+操作角色與使用的假資料：<span class="blank">＿＿＿＿</span>
+實際做過的步驟、看到的結果或截圖：<span class="blank">＿＿＿＿</span>
+
+請按情境列出預期與實際結果，附上我提供的證據。實測符合就標 Pass，不符合就標 Fail。卡在決策、環境或權限時標 Blocked 並寫原因。若規格和畫面互相矛盾就標 Question。沒有實際操作時，先整理文字走查和待測步驟，執行結果留待實測。</pre>
+        </div>
+        <p class="next"><strong>可以往下走了：</strong>別人看紀錄就能照做一次，也看得出哪些真的測過、哪些還沒測或暫時不能測。</p>
+      </article>
+      <article class="stage compact-stage" id="phase-7" aria-labelledby="phase-7-title">
+        <div class="stage-head"><span class="tag">第 2 週 · 07</span><h3 id="phase-7-title">交給開發｜整理同一份交付包</h3></div>
+        <p class="stage-meta"><strong>誰：</strong>本輪負責人與開發。<strong>Skill：</strong>沿用 UX Validation &amp; Handoff。</p>
+        <p>把前幾步的紀錄交給 AI 彙整。開發收到後，要能找到畫面、知道這輪要做什麼、怎麼測，以及哪些要等決策。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>填空模板｜整理開發交付包</span><button class="copy" type="button" data-copy="general-handoff" hidden>複製提示</button></div>
+          <pre id="general-handoff">請用 UX Validation &amp; Handoff 幫我整理一份給開發的交付包草稿。
+
+本輪需求和範圍：<span class="blank">＿＿＿＿</span>
+已確認的規則或決策紀錄：<span class="blank">＿＿＿＿</span>
+設計檔案或畫面連結與版本：<span class="blank">＿＿＿＿</span>
+測試情境與紀錄：<span class="blank">＿＿＿＿</span>
+還沒決定的事或要交給誰跟進：<span class="blank">＿＿＿＿</span>
+
+請分成六欄：本輪目的與範圍、確定要實作的規則、畫面和版本、資料與例外、測試步驟與結果、待決事項和下一步。附上檔案位置或證據，讓開發能自己重跑。先回覆草稿供團隊確認。</pre>
+        </div>
+        <p class="next"><strong>這輪完成了：</strong>開發能照交付包重現情境，未決事項有人接手。工作副本通過驗收並獲團隊接受後，才納入共用原型。</p>
+      </article>
+    </section>
+<section id="f01-example" aria-labelledby="f01-example-title">
+<h2 id="f01-example-title">真實工作範例：從「開始新的一期」走到交付</h2>
+<p>以下回顧這輪已完成的討論。日期與團本規則現在已確認，不需要重新回答；展開後可對照自己在哪一步。</p>
+<details class="beginner-check"><summary>展開 F01 完整流程與可直接貼上的提示</summary>
+<h3>1 看現況：只給一個需求</h3>
+<div class="prompt"><div class="prompt-head"><span>Feature Refinement Mentor</span><button class="copy" data-copy="f01-start" hidden>複製提示</button></div><pre id="f01-start">請帶我優化 docs/features/F01-cycle-management.md。</pre></div>
+<p>AI 應先讀 spec、目前 working 與設計原則，解釋開期流程，再指出重複文案、局部配色與時程狀態的問題。你不需要先找錯或填寫完整需求表。</p>
+<h3>2 定範圍：一次回答真正未決的問題</h3>
+<p>本輪已確認：管理帳號自動開下一期；舊資料保留、舊驗收 UI 隱藏；四項時程必須一起儲存且嚴格依序；使用電腦時間，到達截止分鐘即關閉相應操作。不新增成員或標準準備完成度檢查。</p>
+<p>若換成另一個需求，AI 會先查已知資料，只把仍需決策的問題一次列出。你可以回答「照建議」「改為……」或「待確認」。</p>
+<h3>3 畫提案：先收斂，再更新 working</h3>
+<p>Prototype &amp; UI Designer 會重新讀相關原則。這輪採用既有卡片與按鈕、刪除重複解說，教學只在聊天中進行。選教案組長時自動選團本；另一個家別角色用另一筆身分設定。</p>
+<p>新增說明文案仍先提案。本輪已核准缺項提示及改時程會立即截止時的確認；不必逐次重新核准相同文字。已授權的刪減與既有樣式重用可直接執行。</p>
+<h3>4 查來源：只有發現衝突時才插入</h3>
+<p>Spec Reconciler 比較來源與適用範圍。例如舊教學提過「部分時程可儲存」，已由本輪「四項完整一起儲存」取代；保留歷史證據，但不再把舊規則教給新成員。</p>
+<h3>5 記決定：規則和畫面接受分開</h3>
+<p>AI 同步 spec、來源及 decision queue。本輪 DQ-003 已 Confirmed；DQ-005 仍 Open，F02-B 的產品驗收仍 Blocked。確認規則不代表正式環境與畫面易用性都已驗收。</p>
+<h3>6 跑驗證：操作與觀察都有記錄</h3>
+<ol><li>開啟 <a href="../../prototype/working/F01-cycle-management-v1/prototype.html">working prototype</a>；本機假資料，重整會還原。</li>
+<li>以管理帳號開始新期，確認下一期、提醒與確認句；成功後留在設定。</li>
+<li>到成員管理新增「組長阿凱」，角色選教案組長，家別自動為團本。此姓名是角色預覽的假資料對應，不是產品限制；若要完成模擬認領，可從成員資訊開啟認領預覽。</li>
+<li>上方角色預覽切為教案組長 → 使用者選單 → 設定。先缺項儲存，再補齊四項；四項日期請設定為目前電腦時間之後且嚴格依序。</li>
+<li>把仍未截止的日期改成現在之前：應先確認影響；取消維持原時程，確認才套用。</li></ol>
+<p>自動化已驗證 87 項，另有 13 routes／7 階段／角色的 413 次頁面走查，以及桌面與 390px 視窗檢視。這些不等於完整使用者測試或正式站驗收；可看 <a href="../../prototype/working/F01-cycle-management-v1/validation/README.md">驗證說明</a>。</p>
+<h3>7 交給開發：同一包資料可重現</h3>
+<p>UX Validation &amp; Handoff 將 <a href="../features/F01-cycle-management.md">F01</a>、<a href="../features/F02-member-management.md">團本規則</a>、working 版本、實際結果與工程限制放入交付摘要。commit／push 依授權執行，合併及 master promotion 另行接受，不會因檢查通過就自動進行。</p>
+</details></section>
+
+    <section id="cases" aria-labelledby="cases-title">
+      <h2 id="cases-title">工作情境範例</h2>
+      <p class="section-lead">這些是用既有 repo 文件練習的情境。遇到相似需求時，展開要看的案例。</p>
+      <div class="case-list">
+        <details class="case" id="case-cycle">
+          <summary>開始新的一期｜先看建立前要確認什麼</summary>
+          <div class="case-body">
+            <p><strong>情境：</strong>教案組長準備建立下一期，希望在建立前看懂對既有資料、時程與成員的影響。整個需求可能碰到 F01 期別、F02 成員、F03 驗收標準和 F09 歷史。這輪可先聚焦 F01 的「填寫新一期資訊 → 看見影響 → 確認或取消」。</p>
+            <div class="prompt">
+              <div class="prompt-head"><span>給 AI 的完整開頭</span><button class="copy" type="button" data-copy="case-cycle-prompt" hidden>複製提示</button></div>
+              <pre id="case-cycle-prompt">請帶我優化 docs/features/F01-cycle-management.md。</pre>
+            </div>
+            <div class="report">
+              <p><strong>AI 第一輪回覆範例：</strong>在瀏覽器試走 v15 原型時，教案組管理帳號可從「設定 → 期別管理 → 開始新的一期」進入。先選學年度和營期，再輸入期別名稱才可以建立。取消會留在原期。用假資料建立 27 夏後，畫面顯示新期有 0 位成員，27 冬轉為唯讀。表單沒有時程欄位。</p>
+              <p>F01 規格的候選角色是教案組長，v15 的組長帳號在設定裡看不到開期按鈕。規格也提到設定時程，原型裡沒有對應欄位。接下來 AI 會一次列出相關問題，涵蓋開期權限、時程、舊資料保留、新期成員與標準如何帶入，以及取消或開錯期怎麼處理。你按編號回答後，再一起討論要修改的流程。</p>
+            </div>
+            <ol class="case-steps">
+              <li><strong>釐清：</strong>選「確認前取消」和「建立失敗」兩個情境。先列出誰可開期、影響到哪些資料、哪些尚未確認。</li>
+              <li><strong>設計：</strong>請 Prototype &amp; UI Designer 做開期資訊、影響確認與失敗提示。舊資料去向、成員及標準是否帶入，標為待確認。</li>
+              <li><strong>對齊與決策：</strong>請 Spec Reconciler 比對舊版流程和 v15 的時程差異。Product 談 DQ-001／002／003／009 中真正會阻擋這輪的題目。</li>
+              <li><strong>驗證與交付：</strong>請 UX Validation &amp; Handoff 記錄退出或失敗時畫面是否還顯示原期別。涉及保存、清空或切換規則的正式驗收等決策與可測版本到位。</li>
+            </ol>
+            <p><a href="../features/F01-cycle-management.md">查看 F01 規格</a></p>
+          </div>
+        </details>
+        <details class="case" id="case-initial">
+          <summary>進行初驗驗收｜先看驗收者怎麼填寫和送出</summary>
+          <div class="case-body">
+            <p><strong>情境：</strong>驗收者要找到初驗任務，依適用標準檢視教案、填結果並送出。整段還會遇到 F05 指派、F03 標準、F07 後續修正。若對方說的「初驗」還包含送件、分派或結果公告，先確認這次要改善的是哪一位使用者的工作。</p>
+            <div class="prompt">
+              <div class="prompt-head"><span>用功能名稱開始</span><button class="copy" type="button" data-copy="case-initial-prompt" hidden>複製提示</button></div>
+              <pre id="case-initial-prompt">請帶我優化「進行初驗驗收」這段流程。</pre>
+            </div>
+            <ol class="case-steps">
+              <li><strong>釐清：</strong>以「已拿到任務的驗收者開教案到送出結果」為一個可試行的範圍。先選正常填寫送出、送出失敗兩個情境。</li>
+              <li><strong>設計：</strong>請 Prototype &amp; UI Designer 呈現任務入口、教案與標準版本、填寫區及成功／失敗回饋。</li>
+              <li><strong>對齊與決策：</strong>請 Spec Reconciler 對照 F06、v15 與舊里程碑，標出草稿時機、取消或撤回、多人驗收等仍需確認的部分。Product 確認本輪哪些行為能當驗收標準。</li>
+              <li><strong>驗證與交付：</strong>請 UX Validation &amp; Handoff 記錄用的是哪一版教案和標準，以及成功與失敗的畫面。未定案的送出狀態或權限另記 Blocked。</li>
+            </ol>
+            <p><a href="../features/F06-review-workspace.md">查看 F06 規格</a></p>
+          </div>
+        </details>
+        <details class="case" id="case-f02">
+          <summary>移除本期最後角色｜F02 從開題到交付的完整示範</summary>
+          <div class="case-body">
+      <p>這是一個已經切好的試行子題，適合看每一步實際會寫什麼。要探索新的題目，可以先用上面的通用開題 prompt 再進到這種粒度。</p>
+      <div class="callout">
+        <h3>你接到的需求</h3>
+        <p>教案組長維護本期成員。有位成員中途退團，他在這一期只有「驗收者」一個角色。F02 是成員管理，組長在這裡移除角色；F05 是驗收分配，組長在這裡把教案指派給驗收者。移除最後角色會影響 F05 的新指派資格，也可能牽涉這個人原本還沒做完的任務。</p>
+        <p><strong>DEC-001 已確認：</strong>本期沒有角色就不能參與驗收，因此移除後不得再新增指派。<strong>DQ-005 仍待決策：</strong>原本的未完成指派、名下教案與已完成紀錄要怎麼處理。DQ 是 decision queue（待決事項清單）的編號。本例從頭到尾保留這一題為 Open。</p>
+      </div>
+      <ol class="stage-index" aria-label="工作流程步驟">
+        <li><a href="#step-1">1. 開題</a></li><li><a href="#step-2">2. 釐清</a></li><li><a href="#step-3">3. 設計</a></li><li><a href="#step-4">4. 對齊來源</a></li><li><a href="#step-5">5. 決策</a></li><li><a href="#step-6">6. 驗證</a></li><li><a href="#step-7">7. 交付</a></li>
+      </ol>
+
+      <article class="stage" id="step-1" aria-labelledby="step-1-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 步驟 1</span><h3 id="step-1-title">開題：把一句需求變成這輪的工作範圍</h3></div>
+        <p class="stage-meta"><strong>誰做：</strong>UI/UX、Product 一起啟動，約 30 分鐘。這一步可先由人填，AI 只協助整理。</p>
+        <ol>
+          <li>指定一位本輪負責人（change owner），負責整理交付包；指定一位產品決策負責人（decision owner），負責確認決策。兩個名稱指團隊工作分工。教案組長是受測的產品角色。</li>
+          <li>用 <code>F02-role-removal-v1</code> 作為範例 change ID。範圍是單一成員移除本期最後角色，並檢查有無既有指派的差異。批次編輯、停用帳號、跨期歷史列為範圍外。</li>
+          <li>選兩個情境。<strong>A：</strong>該成員沒有既有指派或名下教案，檢查之後能否被新指派。<strong>B：</strong>該成員有一筆未完成指派，先釐清怎麼處理才合理。</li>
+        </ol>
+        <div class="prompt">
+          <div class="prompt-head"><span>可選｜請 AI 整理開題紀錄</span><button class="copy" type="button" data-copy="start-prompt" hidden>複製提示</button></div>
+          <pre id="start-prompt">請用繁體中文整理一張 F02 開題紀錄，change ID 用 F02-role-removal-v1。目標：教案組長移除單一成員本期最後角色後，確認他不能被新指派驗收。範圍外：批次編輯、帳號停用、跨期歷史。列出 A 無既有指派、B 有未完成指派。A 的規則引用 DEC-001；B 的處置保留 DQ-005／Open。留兩個空欄給團隊填本輪負責人與決策負責人。先只回覆草稿。</pre>
+        </div>
+        <p class="next"><strong>完成這一步：</strong>團隊同意範圍與分工，把開題紀錄放到交付包草稿，交給步驟 2。</p>
+      </article>
+
+      <article class="stage" id="step-2" aria-labelledby="step-2-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 步驟 2</span><h3 id="step-2-title">釐清：找出已知規則與真正要問的問題</h3></div>
+        <p class="stage-meta"><strong>誰做：</strong>負責需求的 UI/UX，和步驟 3 的設計者各有 60–90 分鐘分工。<strong>用哪個 skill：</strong>Feature Refinement Mentor。</p>
+        <p><strong>準備給 AI：</strong>開題紀錄、<a href="../features/F02-member-management.md">F02</a>、<a href="../features/F05-review-assignment.md">F05</a>、<a href="decision-queue.md#dq-005">DQ-005</a>、全域規則與資料關係。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>貼給 Feature Refinement Mentor</span><button class="copy" type="button" data-copy="mentor-prompt" hidden>複製提示</button></div>
+          <pre id="mentor-prompt">請讀 skills/feature-refinement-mentor/SKILL.md，根據附上的開題紀錄、F02、F05 和 decision queue，整理 F02-role-removal-v1。請寫出教案組長處理退團的入口、操作、預期與例外。用 Confirmed／Baseline／Open 分列每項規則並附來源。把 A 無既有指派和 B 有未完成指派分開。對 DQ-005 提出最多三種方案和各自對組長、驗收者、資料的影響。最後給我兩個情境的驗收草稿及一個要交給 Product 決策的問題。先回覆，不改 repo。</pre>
+        </div>
+        <div class="report"><strong>你應拿到的例子：</strong>「A：移除後不能在新的指派作業中被選到（DEC-001）。B：原任務可能需要阻擋、移轉或取消，哪個方案可接受？（DQ-005，Open）。」如果 AI 說「系統會自動取消」，請它改回候選方案。</div>
+        <p class="next"><strong>完成這一步：</strong>UI/UX 確認來源與狀態，將兩條路徑和待決問句交給畫提案的人。</p>
+      </article>
+
+      <article class="stage" id="step-3" aria-labelledby="step-3-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 步驟 3</span><h3 id="step-3-title">設計：畫出可走查的流程</h3></div>
+        <p class="stage-meta"><strong>誰做：</strong>另一位 UI/UX 可與步驟 2 並行整理元件和畫面，等範圍確認後完成提案。<strong>用哪個 skill：</strong>Prototype &amp; UI Designer。</p>
+        <p><strong>準備給 AI：</strong>步驟 2 的規則與情境、F02 交付包、UI 元件和互動指引、情境矩陣、假資料，以及目前原型或相關截圖。要做 HTML 時，請 AI 從 master 建立 <code>prototype/working/F02-role-removal-v1/</code> 的工作副本，並把範圍和狀態寫入 <code>CHANGE.md</code>。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>貼給 Prototype &amp; UI Designer</span><button class="copy" type="button" data-copy="designer-prompt" hidden>複製提示</button></div>
+          <pre id="designer-prompt">請讀 skills/prototype-ui-designer/SKILL.md，根據附上的 F02 交付包、情境和現有畫面，做一份工作提案。A 請呈現成員列表、編輯、清空本期角色、確認、儲存結果和返回指派名單，並說明取消及失敗要如何呈現。B 請用文字或標 proposal 的畫面顯示受影響的未完成指派，列出候選處置，先不做實際儲存或改派。可以編輯檔案時，只在 prototype/working/F02-role-removal-v1/ 裡產出，保留 source 和 master。只有聊天附件時，請回傳逐步畫面說明、文案和待決欄。</pre>
+        </div>
+        <div class="report"><strong>畫面說明範例：</strong>A 的確認窗寫「清空該成員本期角色」，讓組長知道變更對象。B 的提案先顯示「這位驗收者尚有 1 筆未完成初驗」，接著列出該教案和討論中的選項。</div>
+        <p class="next"><strong>完成這一步：</strong>交出 working 路徑或可讀的文字流程。B 的畫面能供討論，產品行為仍待決。</p>
+      </article>
+
+      <article class="stage" id="step-4" aria-labelledby="step-4-title">
+        <div class="stage-head"><span class="tag">第 1 週 · 步驟 4</span><h3 id="step-4-title">對齊來源：把會議要決定的事收斂成一題</h3></div>
+        <p class="stage-meta"><strong>誰做：</strong>本輪負責人，安排約 30 分鐘整合，請開發補充目前實作與限制。<strong>用哪個 skill：</strong>Spec Reconciler。</p>
+        <p><strong>準備給 AI：</strong>F02／F05、決策紀錄、來源登記、實際看到的畫面和原文。例如，若原型文案顯示既有教案留在原家，摘錄那段並標明原型版本，再和 DQ-005 比對。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>貼給 Spec Reconciler</span><button class="copy" type="button" data-copy="reconciler-prompt" hidden>複製提示</button></div>
+          <pre id="reconciler-prompt">請讀 skills/spec-reconciler/SKILL.md，比對附上的 F02、F05、DEC-001、DQ-005 及原型畫面。逐條寫來源、版本、原文摘要、適用範圍和狀態。請分清楚「不能新指派」「既有未完成指派如何處置」和「名下教案／已完成紀錄怎麼保留」。把原型觀察標 Baseline，保留 DQ-005 為 Open。給我一段可貼到會議議程的待決題，附選項、受影響的人、待確認的工程限制與哪些檔案要同步。未提供的來源請註明。</pre>
+        </div>
+        <div class="report"><strong>會議小抄範例：</strong>「驗收者退團時仍有一筆待完成初驗，組長要先移轉、可以取消，還是需阻擋退團？三案分別會讓誰接手？若該驗收者有草稿，誰能看它？」</div>
+        <p class="next"><strong>完成這一步：</strong>將問句、選項與證據放到 decision queue。沒有足夠來源的地方直接寫未知。</p>
+      </article>
+
+      <article class="stage" id="step-5" aria-labelledby="step-5-title">
+        <div class="stage-head"><span class="tag">第 2 週 · 步驟 5</span><h3 id="step-5-title">決策：人決定，AI 整理紀錄</h3></div>
+        <p class="stage-meta"><strong>誰做：</strong>Product Decision owner 與 UI/UX、開發會議討論，約 45 分鐘。若需核對來源，可再用 Spec Reconciler。</p>
+        <ol>
+          <li>用步驟 4 的小抄，先講要決定哪件事，再比較誰接手、草稿如何處理、是否通知。開發補可行性及失敗時如何維持一致。</li>
+          <li>若會議有正式決定，記錄結論、決策者、日期、範圍與來源，請負責人確認後再更新規格和測試。若無決議，寫「未決／下一步／負責人」。</li>
+          <li>本範例採尚未定案的情況。A 依 DEC-001 繼續，B 保留 Open，先完成提案走查。</li>
+        </ol>
+        <div class="prompt">
+          <div class="prompt-head"><span>會後貼給 AI 整理會議紀錄</span><button class="copy" type="button" data-copy="decision-prompt" hidden>複製提示</button></div>
+          <pre id="decision-prompt">請只根據附上的會議紀錄整理結果。列出已確認事項、適用範圍、決策者與來源，以及仍待決的題目、負責人和下一步。本輪 DQ-005 仍為 Open。A 依 DEC-001 繼續走查；B 的產品驗收標為 Blocked · DQ-005。請產出可貼回 decision queue 和交付包的短紀錄，無正式結論的欄位請留待確認。</pre>
+        </div>
+        <p class="next"><strong>完成這一步：</strong>每個待決項都有下一步。設計與驗收的人清楚知道哪些可以往前走。</p>
+      </article>
+
+      <article class="stage" id="step-6" aria-labelledby="step-6-title">
+        <div class="stage-head"><span class="tag">第 2 週 · 步驟 6</span><h3 id="step-6-title">驗證：實測 A，走查 B</h3></div>
+        <p class="stage-meta"><strong>誰做：</strong>UI/UX 或協助測試的開發，連同會後修正預留 60–90 分鐘。<strong>用哪個 skill：</strong>UX Validation &amp; Handoff。</p>
+        <p><strong>準備給 AI：</strong>working 路徑與版本、會議紀錄、<a href="../validation/test-cases.md">測試步驟</a>、<a href="../../fixtures/scenarios.json">假資料</a>、實際操作紀錄或截圖。下方是操作教學，結果要按當次實測填寫。</p>
+        <div class="grid">
+          <div class="card">
+            <h4>A｜S02-04A · TC-F02-04A</h4>
+            <ol>
+              <li>在本機開 working HTML。如果從 v15 基準起步，先選「教案組長」和「初驗分配」。先建立或確認等同 <code>member-reviewer-unassigned</code> 的假資料：唯一角色是驗收者，無既有指派、無名下教案，且可指派到目標教案。JSON 提供前置條件，原型使用自己的示範資料。</li>
+              <li>到本期驗收管理的初驗分配，開「編輯分配」並在目標教案按「調整」。確認該成員可選，取消關閉，保留前置狀態。</li>
+              <li>進入成員管理，點開該成員並按「編輯」。點「清空本期角色」，在確認窗再按一次，最後按「儲存」。切回同一份教案的調整視窗。清空前後都保持同一個示範進度，切換進度會重設資料。</li>
+              <li>記錄清空前可選、清空後不可作為新指派的證據。如果沒能重現前置條件，記 Blocked 並說明缺什麼。如果只看文字或截圖，記為設計走查。</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h4>B｜S02-04B · TC-F02-04B</h4>
+            <ol>
+              <li>讀假資料：組長 <code>member-lead</code> 要移除 <code>member-reviewer</code> 的最後角色。他在 <code>lesson-ready</code> 有一筆未完成初驗 <code>assignment-open</code>。</li>
+              <li>用文字或提案畫面模擬組長按下清空之前看到的資訊：受影響的教案、指派數、任務狀態，以及可能的下一步。</li>
+              <li>逐個問：若先阻擋，組長去哪裡處理？若移轉，新人由誰挑？若取消，如何提示仍需有人驗收，以及哪些紀錄保留？記錄代價、待確認問題與選項。</li>
+              <li>把走查結果寫回交付包。B 的產品驗收維持 <strong>Blocked · DQ-005</strong>，等待正式決策後再補預期與測試。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span>貼給 UX Validation &amp; Handoff</span><button class="copy" type="button" data-copy="pilot-prompt" hidden>複製提示</button></div>
+          <pre id="pilot-prompt">請讀 skills/ux-validation-handoff/SKILL.md，依附上的 F02 交付包、測試案例、假資料和操作紀錄整理驗證。A 分別記錄「儲存前候選名單」「移除並儲存」「再開同一教案的候選名單」，若實測確立前後差異才判 Pass。只讀文字時標設計走查，說明尚未實測哪些步驟。B 列出走查過的候選處置及對任務、草稿與審查人的影響，產品驗收標 Blocked · DQ-005。每條都記錄版本、環境、角色、資料 ID、觀察和證據。</pre>
+        </div>
+        <p class="next"><strong>完成這一步：</strong>有一份可追溯的 A 紀錄，以及 B 的設計走查與阻擋。原型結果只涵蓋本次測試的版本和資料，正式環境的權限與資料處理需另行驗證。</p>
+      </article>
+
+      <article class="stage" id="step-7" aria-labelledby="step-7-title">
+        <div class="stage-head"><span class="tag">第 2 週 · 步驟 7</span><h3 id="step-7-title">交付：把開發需要的資訊收進一份文件</h3></div>
+        <p class="stage-meta"><strong>誰做：</strong>本輪負責人與開發確認，約 30 分鐘。<strong>用哪個 skill：</strong>延用 UX Validation &amp; Handoff。</p>
+        <p><strong>準備給 AI：</strong>步驟 1 的範圍、步驟 3 的畫面、步驟 5 的決策紀錄、步驟 6 的結果。交付包只更新這一輪有變動的欄位。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>貼給 UX Validation &amp; Handoff 整理交付包</span><button class="copy" type="button" data-copy="handoff-prompt" hidden>複製提示</button></div>
+          <pre id="handoff-prompt">請延用 UX Validation &amp; Handoff，把附上的 F02 範圍、畫面、決策與驗證紀錄整理成 change package 六欄：目的與範圍、Confirmed 規則、畫面與版本、資料與例外、情境及實測結果、阻擋與非阻擋事項。A 只填實際觀察，B 明寫 Blocked · DQ-005，供開發評估方案。列出需同步的檔案，以及下一個負責人與動作。先給我預覽與差異，等我確認要提交的檔案後再做版本操作。</pre>
+        </div>
+        <div class="report"><strong>開發收到的摘要範例：</strong>「本輪只處理 F02 單人退團。DEC-001 確認移除最後角色後不能新指派。畫面在 <code>prototype/working/F02-role-removal-v1/</code>（若只有文字，附其位置）。A 依實測填結果，B 列走查與 DQ-005 等待決策。指定 Product 與開發確認既有指派的處置，再補驗收。」</div>
+        <p class="next"><strong>完成這一步：</strong>開發能用同一組情境重現，待決項有人接手。需要更新 repo 時，先核對變更範圍和版本差異，再依團隊約定提交。已通過驗收且獲接受的 working 版本才納入 master。</p>
+      </article>
+      <p class="section-lead">第 3–4 週由另一位同事挑一個 F02 小題重跑。回顧這輪是否減少開發追問、會議時間或漏掉的情境，以及哪些步驟可以簡化。<a href="trial-guide.md">四週試行指南</a> · <a href="biweekly-workflow.md">雙週流程原文</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="repo" aria-labelledby="repo-title">
+      <h2 id="repo-title">Repo 地圖</h2>
+      <p class="section-lead">F01、F02 這些是功能文件的編號。要查產品規則，先看相關規格及決策紀錄，再用原型和測試對照。</p>
+      <dl class="repo">
+        <div class="repo-row"><dt><a href="../product"><code>docs/product/</code></a></dt><dd>產品脈絡、角色、詞彙、業務流程、資料關係與全域規則。先確認術語和跨功能影響。</dd></div>
+        <div class="repo-row"><dt><a href="../features"><code>docs/features/</code></a></dt><dd>F01–F09 功能規格。試行用到 F02 成員管理及 F05 驗收分配。</dd></div>
+        <div class="repo-row"><dt><a href="../ui"><code>docs/ui/</code></a>、<a href="../../prototype"><code>prototype/</code></a></dt><dd>元件、互動與審查指引，以及 HTML 原型。<code>source/</code> 保存原始檔，<code>master/</code> 是基準，<code>working/&lt;change-id&gt;/</code> 放本輪提案和 <code>CHANGE.md</code>。</dd></div>
+        <div class="repo-row"><dt><a href="../validation"><code>docs/validation/</code></a>、<a href="../../fixtures"><code>fixtures/</code></a></dt><dd>驗證策略、情境與步驟，以及受控假資料。用情境 ID 對照 <code>scenarios.json</code>。</dd></div>
+        <div class="repo-row"><dt><a href="."><code>docs/collaboration/</code></a>、<a href="../sources"><code>docs/sources/</code></a></dt><dd>雙週流程、版本規則、決策清單，以及 Notion、原型、會議紀錄等證據的索引與限制。</dd></div>
+        <div class="repo-row"><dt><a href="../examples"><code>docs/examples/</code></a>、<a href="../../skills"><code>skills/</code></a></dt><dd>交付範本與四個 AI 工作指引。根目錄 <code>AGENTS.md</code> 和 <code>CLAUDE.md</code> 是各工具的入口。</dd></div>
+      </dl>
+    </section>
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">四個 skills 怎麼選</h2>
+      <p class="section-lead">一次選一個最符合當下任務的 skill，完成後再接下一步。「純聊天附件」可展開查看 F02 的額外材料。</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Feature Refinement Mentor</h3>
+          <p>要優化既有功能時，給功能或規格路徑即可。AI 先找原型與規格、讀相關設計原則，主動分析問題與建議，再列完整問題清單。你一次回答後，再一起討論修改方向。<a href="#phase-1">看一句話開頭</a>。</p>
+          <p><a href="../../skills/feature-refinement-mentor/SKILL.md">開啟 SKILL.md</a></p>
+          <details><summary>純聊天附件</summary><p>全域規則、資料關係。遇到衝突，附來源登記與相關原始段落。</p></details>
+        </article>
+        <article class="card">
+          <h3>Prototype &amp; UI Designer</h3>
+          <p>範圍已清楚，準備做畫面時使用。產出 working proposal，包含入口、操作後結果、空畫面、錯誤或無權限等相關狀態。</p>
+          <p><a href="../../skills/prototype-ui-designer/SKILL.md">開啟 SKILL.md</a></p>
+          <details><summary>純聊天附件</summary><p>F02 change package、元件與互動指引、情境矩陣、假資料 JSON、prototype 基準及 working 規則。若要修改既有畫面，再附截圖或 HTML。</p></details>
+        </article>
+        <article class="card">
+          <h3>UX Validation &amp; Handoff</h3>
+          <p>有提案或可操作版本後使用。按情境走查、記錄實際觀察、標示阻擋，整理開發接手需要的資料。</p>
+          <p><a href="../../skills/ux-validation-handoff/SKILL.md">開啟 SKILL.md</a></p>
+          <details><summary>純聊天附件</summary><p>F02 change package、本次提案或畫面與版本、情境矩陣、測試案例、驗證策略、假資料說明與 JSON、UX 審查指引及交付格式。</p></details>
+        </article>
+        <article class="card">
+          <h3>Spec Reconciler</h3>
+          <p>來源不一致或改動理由不明時使用。對齊適用範圍與版本，保留雙方證據，列出需決策的項目與要同步的檔案。</p>
+          <p><a href="../../skills/spec-reconciler/SKILL.md">開啟 SKILL.md</a></p>
+          <details><summary>純聊天附件</summary><p>狀態與來源規則、來源登記、詞彙表，加上要比較的兩方原始段落和日期或版本。缺原文時標明「未取得」。</p></details>
+        </article>
+      </div>
+      <h3 class="subhead">需要補資料時，選你現在的使用環境</h3>
+      <p>對話能讀 repo 時，先給<a href="#phase-1">功能名稱或規格路徑</a>。如果 AI 無法讀到原型，附上 HTML 或幾張相關畫面就能對照。</p>
+      <ul>
+        <li><strong>Codex 有 repo 存取：</strong>開 repo 根目錄，明確請它讀指定的 <code>skills/…/SKILL.md</code>。有原生 skill 支援時，也可用像 <code>$feature-refinement-mentor</code> 的名稱。</li>
+        <li><strong>Claude Code 有 repo 存取：</strong>從 repo 根目錄開啟，依 <code>CLAUDE.md</code> 指定要讀的 skill 和 Fxx 範圍。</li>
+        <li><strong>純聊天：</strong>附 <code>START-HERE.md</code>、產品脈絡、AI 協作規則、對應 Fxx spec 和相關決策狀態。F02 用 F02 規格與 DQ-005，碰到指派資格加 F05。再附選中的 <code>SKILL.md</code> 和卡片內的材料。貼教學 prompt 時，可把「讀取路徑」改成「讀我附上的同名檔案」，再貼上一步的產出。只有文字或截圖時，請 AI 回傳可貼回文件的提案或走查結果。</li>
+      </ul>
+      <p class="section-lead"><a href="ai-rules.md">開啟純聊天附件的逐檔連結與載入指引</a></p>
+    </section>
+    <section id="rules" aria-labelledby="rules-title">
+      <p>AI 應先讀原則索引與相關詞條，主動說明建議原因；產品畫面不放試用教學、來源／Open 註記或內部設計討論。<a href="../ui/uiux-wiki.html">查 UIUX 小百科</a>。</p><h2 id="rules-title">注意事項與完成前檢查</h2>
+      <div class="grid" style="margin-top: 1.05rem;">
+        <article class="card">
+          <h3>規則狀態怎麼判讀</h3>
+          <ul class="status-list">
+            <li><strong>Confirmed</strong>｜已定案，有決策者與來源，依該決策的適用條件實作。</li>
+            <li><strong>Baseline</strong>｜原型或既有流程目前觀察到的樣子，可供比較。</li>
+            <li><strong>Open</strong>｜缺資料、來源衝突或需選擇。記錄不同說法與影響，交負責人決策。</li>
+          </ul>
+          <p>原型、Notion 和線上行為若不同，先留下各自的來源、版本與適用範圍。開會確認後才更新規則狀態。</p>
+        </article>
+        <article class="card">
+          <h3>測試紀錄怎麼寫</h3>
+          <ul class="status-list">
+            <li><strong>Pass</strong>｜實際結果符合寫明的預期，並註明規則成熟度。</li>
+            <li><strong>Fail</strong>｜實際結果不同，記錄步驟與畫面。</li>
+            <li><strong>Blocked</strong>｜缺決策、環境或權限，寫明卡在哪裡。</li>
+            <li><strong>Question</strong>｜來源或行為不一致，交由 Spec Reconciler 整理。</li>
+          </ul>
+        </article>
+      </div>
+      <ul class="checklist">
+        <li>一輪只變更本次範圍，相關說明指到同一份規格。版本精修使用 <code>change/&lt;Fxx&gt;-&lt;topic&gt;</code> 分支，可請 AI 摘要 diff，再依團隊授權 commit 或 push。</li>
+        <li>畫面探索留在 <code>prototype/working/</code>。<code>source/</code> 保留原檔，<code>master/</code> 依驗收與接受流程更新。</li>
+        <li>測試使用假資料。成員姓名、信箱、真實教案與憑證留在受控環境，避免貼入 AI 或提交到 repo。</li>
+        <li>區分原型、dev 與正式環境的證據。涉及寫入的驗證安排在授權的測試環境，正式環境只查獲准的唯讀項目。</li>
+        <li>交付前核對規格、原型、假資料與測試的版本和連結。工作時間、開發追問與重開決策數可用來做首輪回顧。</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap"><p>本教學與同一 checkout 的規格／skills 一起使用；整理日期 2026-12-19。<a href="release-20261219-f01-trial.md">本輪交付範圍與驗證</a>。教學與百科可供人閱讀，AI 只按需載入原則 Markdown，不必每次讀完整 HTML。</p></footer>
+  <div id="copy-status" class="visually-hidden" role="status"></div>
+  <script>
+    const flowLinks = document.querySelectorAll(".flow-nodes a");
+    function reflectFlowLocation() {
+      flowLinks.forEach((link) => {
+        if (link.hash === window.location.hash) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    reflectFlowLocation();
+    window.addEventListener("hashchange", reflectFlowLocation);
+
+    function copyFallback(source, button) {
+      const field = document.createElement("textarea");
+      field.value = source.textContent;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.append(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch { /* Select the visible text below. */ }
+      field.remove();
+      button.focus();
+      if (!copied) {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      return copied;
+    }
+    document.querySelectorAll("button[data-copy]").forEach((button) => {
+      const source = document.getElementById(button.dataset.copy);
+      const status = document.getElementById("copy-status");
+      const originalLabel = button.textContent;
+      button.hidden = false;
+      let resetTimer;
+      button.addEventListener("click", async () => {
+        let copied = false;
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(source.textContent);
+            copied = true;
+          }
+        } catch { /* Use the local-file fallback. */ }
+        if (!copied) copied = copyFallback(source, button);
+        button.textContent = copied ? "已複製" : "已選取文字";
+        status.textContent = copied ? "已複製提示文字。" : "已選取提示文字，請按複製。";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { button.textContent = originalLabel; }, 2100);
+      });
+    });
+  </script>
+</body>
+</html>

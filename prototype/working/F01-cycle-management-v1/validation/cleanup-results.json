@@ -1,0 +1,169 @@
+{
+  "checks": [
+    {
+      "name": "initial render and no script error",
+      "result": "Pass"
+    },
+    {
+      "name": "automatic 27 winter to summer without editable term",
+      "result": "Pass"
+    },
+    {
+      "name": "pending warning precedes phrase input",
+      "result": "Pass"
+    },
+    {
+      "name": "wrong punctuation disabled",
+      "result": "Pass"
+    },
+    {
+      "name": "cancel preserves records and members",
+      "result": "Pass"
+    },
+    {
+      "name": "create switches term with empty new members and schedule",
+      "result": "Pass"
+    },
+    {
+      "name": "old records and drafts preserved",
+      "result": "Pass"
+    },
+    {
+      "name": "only adopted standard copied as v1",
+      "result": "Pass"
+    },
+    {
+      "name": "public search and favorites retained, unapproved not exposed",
+      "result": "Pass"
+    },
+    {
+      "name": "no old acceptance listing or extra success shortcuts",
+      "result": "Pass"
+    },
+    {
+      "name": "duplicate create is ignored",
+      "result": "Pass"
+    },
+    {
+      "name": "stale form rejected without snapshot mutation",
+      "result": "Pass"
+    },
+    {
+      "name": "admin cannot edit schedule",
+      "result": "Pass"
+    },
+    {
+      "name": "leader has schedule but not create button",
+      "result": "Pass"
+    },
+    {
+      "name": "direct non-admin create also rejected",
+      "result": "Pass"
+    },
+    {
+      "name": "partial schedule saved but operations remain closed",
+      "result": "Pass"
+    },
+    {
+      "name": "invalid proposal date order is rejected",
+      "result": "Pass"
+    },
+    {
+      "name": "four complete dates save",
+      "result": "Pass"
+    },
+    {
+      "name": "current-term upload opens after schedule complete",
+      "result": "Pass"
+    },
+    {
+      "name": "upload actually creates a new-term lesson",
+      "result": "Pass"
+    },
+    {
+      "name": "parent can really submit new-term family after setup",
+      "result": "Pass"
+    },
+    {
+      "name": "proposal exact deadline blocks upload",
+      "result": "Pass"
+    },
+    {
+      "name": "missing schedule blocks upload",
+      "result": "Pass"
+    },
+    {
+      "name": "missing schedule blocks family submit",
+      "result": "Pass"
+    },
+    {
+      "name": "search remains available while gated",
+      "result": "Pass"
+    },
+    {
+      "name": "favorites remains available",
+      "result": "Pass"
+    },
+    {
+      "name": "no pending warning for completed cycle",
+      "result": "Pass"
+    },
+    {
+      "name": "previously published current lessons remain searchable",
+      "result": "Pass"
+    },
+    {
+      "name": "24 summer proposes 25 winter",
+      "result": "Pass"
+    },
+    {
+      "name": "valid reviewer can open current task: {\"ws\":{\"round\":\"初驗\",\"id\":2,\"dirty\":false,\"locked\":false,\"f01Context\":{\"term\":\"27 冬\",\"persona\":\"reviewer\"}},\"toast\":\"已切換為「驗收者」\",\"term\":\"27 冬\",\"assign\":{\"初驗\":true,\"總驗\":false},\"clock\":\"2027-01-07T20:00\",\"ready\":true,\"roles\":[\"驗收者\"],\"id\":2}",
+      "result": "Pass"
+    },
+    {
+      "name": "proposal deadline rechecked before saving review",
+      "result": "Pass"
+    },
+    {
+      "name": "missing schedule blocks review entry",
+      "result": "Pass"
+    },
+    {
+      "name": "no runtime errors",
+      "result": "Pass"
+    },
+    {
+      "name": "dialog announces its name and starts before confirmation input",
+      "result": "Pass"
+    },
+    {
+      "name": "tab remains inside opening dialog",
+      "result": "Pass"
+    },
+    {
+      "name": "cancel restores focus to opening control",
+      "result": "Pass"
+    },
+    {
+      "name": "schedule is grouped into initial and final rounds",
+      "result": "Pass"
+    },
+    {
+      "name": "draft progress distinguishes unsaved data and missing dates",
+      "result": "Pass"
+    },
+    {
+      "name": "invalid date identifies and focuses the field",
+      "result": "Pass"
+    },
+    {
+      "name": "product view has no coaching, demo panel or internal proposal notes",
+      "result": "Pass"
+    },
+    {
+      "name": "no runtime errors after UI review",
+      "result": "Pass"
+    }
+  ],
+  "errors": []
+}

@@ -9,5 +9,7 @@ setup = '''<meta http-equiv="Content-Security-Policy" content="font-src none; co
 html = html.replace('<head>', '<head>' + setup)
 checks = (here / 'browser-checks.js').read_text()
 ui_checks = (here / 'ui-review-checks.js').read_text()
-html = html.replace('</body>', '<script>' + checks + '</script><script>' + ui_checks + '</script></body>')
+approved_checks = (here / 'approved-rules-checks.js').read_text()
+polish_checks = (here / 'polish-checks.js').read_text()
+html = html.replace('</body>', '<script>' + checks + '</script><script>' + ui_checks + '</script><script>' + approved_checks + '</script><script>' + polish_checks + '</script></body>')
 Path(sys.argv[1]).write_text(html)

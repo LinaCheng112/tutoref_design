@@ -17,3 +17,5 @@
 | Change package | 一次設計變更交給開發與測試的最小完整說明 | v1 collaboration rule |
 
 若同一詞在不同來源有不同意思，先新增另一列或註記歧義，不直接改掉舊定義。
+
+「團本」：成員身分中供跨家別教案組長使用的選項，僅限此角色；不表示一個新的教學家別。`Confirmed · SRC-UI-COPY-20261219`，見 [F02](../features/F02-member-management.md)。

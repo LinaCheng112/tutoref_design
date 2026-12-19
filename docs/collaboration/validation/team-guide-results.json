@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "name": "seven workflow steps are available",
+      "result": "Pass"
+    },
+    {
+      "name": "F01 real example is collapsed by default",
+      "result": "Pass"
+    },
+    {
+      "name": "real example expands",
+      "result": "Pass"
+    },
+    {
+      "name": "real example collapses",
+      "result": "Pass"
+    },
+    {
+      "name": "flow highlights current step",
+      "result": "Pass"
+    },
+    {
+      "name": "every copy control has a prompt",
+      "result": "Pass"
+    },
+    {
+      "name": "generic opening keeps variable input blank",
+      "result": "Pass"
+    },
+    {
+      "name": "copy button uses its complete prompt",
+      "result": "Pass"
+    },
+    {
+      "name": "blocked clipboard offers selected text fallback",
+      "result": "Pass"
+    },
+    {
+      "name": "principle wiki and working prototype are linked",
+      "result": "Pass"
+    },
+    {
+      "name": "no page runtime errors",
+      "result": "Pass"
+    }
+  ],
+  "errors": []
+}

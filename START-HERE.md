@@ -2,6 +2,8 @@
 
 這套 v1 把「互動式 prototype 是主要溝通橋樑」改成「Functional Prototype + 輕量 living spec + 可重複驗證」。不要求成員寫程式，也不要求一次補完所有舊資料。
 
+先看 [團隊圖文教學](docs/collaboration/team-guide.html)：通用步驟與填空提示在前，F01 完整工作範例／F02 未決案例需要時展開。
+
 ## 第一次使用（15 分鐘）
 
 1. 讀 [產品脈絡](docs/product/context.md) 與 [AI 協作規則](docs/collaboration/ai-rules.md)。

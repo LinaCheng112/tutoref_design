@@ -18,6 +18,7 @@
 | F02-R10 | v15 baseline 不做批量成員編輯；成員狀態為已啟用/待認領；新增或匯入後寄授權認領 | Baseline · SRC-CHANGELOG-V15；與早期 US 的批量方向衝突 |
 | F02-R11 | v15 目前同期多家每家一列；D1 建議全部成員改一人一列，但編輯/匯入仍每家一列 | Current Baseline + Open proposal · SRC-CHANGELOG-V15 |
 | F02-R12 | 通訊錄職務到角色的預設對應 | Open；D2 標「要做」但尚未有 Confirmed decision record |
+| F02-R13 | 教案組長為跨家別角色，使用「團本」身分；團本僅限教案組長，其他角色使用實際家別。團本不列入教案家別或繳交統計 | Confirmed · [SRC-UI-COPY-20261219](../sources/prototype-copy-review-20261219.md) |
 
 ## Functional flow
 
@@ -42,3 +43,9 @@
 認領流程是否已確定、帳號狀態完整值、一人一列、是否取消批次成員編輯、通訊錄角色對應、權限與稽核。
 
 [DQ-005](../collaboration/decision-queue.md#dq-005) 為 `Open`。F02-R7 已確認移除最後角色後不能參與驗收。成員名下教案、既有指派與已完成紀錄如何處理仍待決策。
+
+## 團本 working 更新（2026-12-19）
+
+本次承接 F01 試用的跨家別組長問題，更新 [F01 working](../../prototype/working/F01-cycle-management-v1/CHANGE.md) 中的成員新增、預覽、編輯、列表／篩選及假資料。先選角色；選教案組長即選團本，其他家別不適用。團本的角色選項僅含教案組長；一般家別不提供教案組長角色。預覽、寄送及儲存亦檢查組合，不能只靠按鈕限制。另一筆一般家別身分仍可設定其他角色，不改一人多身分模型。
+
+測試僅在本機假資料；授權信沒有實際寄送。認領／通訊錄解析仍為既有 Baseline/Open，不因本次更動升級。移除最後角色的處置仍為 DQ-005 Open，F02-B 產品驗收 Blocked。

@@ -1,3 +1,7 @@
+// Deterministic clock injection belongs only to validation, not the working UI.
+const f01OriginalReset = f01DemoReset;
+f01DemoReset = (...args) => { f01Now = () => f01Time('2027-01-07T20:00'); f01OriginalReset(...args); };
+f01Now = () => f01Time('2027-01-07T20:00');
 const checks = [];
 const assert = (name, ok) => { checks.push({name, result: ok ? 'Pass' : 'Fail'}); if (!ok) throw Error(name); };
 const role = k => { const s=$('personaSel');s.value=k;s.dispatchEvent(new Event('change')); };
@@ -27,19 +31,19 @@ try {
   f01LoadMembers(); role('leader');go('settings');
   assert('leader has schedule but not create button',!$('f01_initialSubmit').disabled && ![...$('main').querySelectorAll('button')].some(b=>b.textContent==='開始新的一期'));
   openNewTerm();assert('direct non-admin create also rejected',!$('modal').classList.contains('open'));
-  $('f01_initialSubmit').value='2027-02-01T23:59';f01SaveSchedule();assert('partial schedule saved but operations remain closed',!f01Ready() && !!f01Gate('submit'));
-  f01DemoDates();$('f01_initialReview').value='2027-01-01T23:59';f01SaveSchedule();assert('invalid proposal date order is rejected',!!$('f01ScheduleError').textContent && !f01Ready());
+  $('f01_initialSubmit').value='2027-02-01T23:59';f01SaveSchedule();assert('partial schedule rejected without persisting any date',!f01Ready() && Object.keys(state.schedule).length===0 && $('f01ScheduleError').textContent==='請填寫四個截止時間後再儲存。');
+  f01DemoDates();$('f01_initialReview').value='2027-01-01T23:59';f01SaveSchedule();assert('invalid date order is rejected',!!$('f01ScheduleError').textContent && !f01Ready());
   f01DemoDates();f01SaveSchedule();assert('four complete dates save',f01Ready());
   role('writer');go('family');openUpload({entry:'family'});assert('current-term upload opens after schedule complete',$('modal').classList.contains('open') && !!up);
   up.step='preview';renderUpload();[...$('modalBox').querySelectorAll('button')].find(b=>b.textContent==='確認上傳').click();const uploaded=state.lessons[state.lessons.length-1];assert('upload actually creates a new-term lesson',uploaded.term===state.term && uploaded.title==='星星的顏色');closeModal();
   role('parent');go('family');openSubmitFamily();$('confirmGo').click();assert('parent can really submit new-term family after setup',submission('初驗','電光')?.ids.includes(uploaded.id));role('writer');go('family');
-  f01Clock=state.schedule.initialSubmit;openUpload({entry:'family'});assert('proposal exact deadline blocks upload',!$('modal').classList.contains('open') && $('toast').textContent.includes('已截止'));
+  f01Now=()=>f01Time(state.schedule.initialSubmit);openUpload({entry:'family'});assert('exact deadline blocks upload',!$('modal').classList.contains('open') && $('toast').textContent.includes('已截止'));
   state.schedule={};openUpload({entry:'family'});assert('missing schedule blocks upload',!$('modal').classList.contains('open') && $('toast').textContent.includes('尚未設定完成'));
   role('parent');go('family');openSubmitFamily();assert('missing schedule blocks family submit',!$('confirm').classList.contains('open'));
   role('writer');go('search');assert('search remains available while gated',$('main').textContent.includes('教案檢索'));go('favorites');assert('favorites remains available',$('main').textContent.includes('已收藏教案'));
-  f01DemoReset(true);const published=state.lessons.filter(isArchived).map(l=>l.id).join();openCycle();assert('no pending warning for completed cycle',!$('f01PendingWarning'));enter(F01_PHRASE);$('ntGo').click();assert('previously published current lessons remain searchable',state.lessons.filter(isArchived).map(l=>l.id).join()===published);
+  f01DemoReset(true);currentLessons().forEach(l=>{if(!publishedResult(l,'總驗'))state.scope['初驗'][l.id]='excluded';});const published=state.lessons.filter(isArchived).map(l=>l.id).join();openCycle();assert('no pending warning for completed cycle',!$('f01PendingWarning'));enter(F01_PHRASE);$('ntGo').click();assert('previously published current lessons remain searchable',state.lessons.filter(isArchived).map(l=>l.id).join()===published);
   f01DemoReset();state.term='24 夏';state.terms[0].name='24 夏';openCycle();assert('24 summer proposes 25 winter',$('modalBox').textContent.includes('24 夏 → 25 冬'));closeModal();
-  f01DemoReset();role('reviewer');go('tasks');const l=currentLessons().find(l=>assignedNames(l,'初驗').includes(me().name));openWorkspace(l.id,'初驗');assert('valid reviewer can open current task: '+JSON.stringify({ws,toast:$('toast').textContent,term:state.term,assign:state.assignPublished,clock:f01Clock,ready:f01Ready(),roles:[...me().roles],id:l.id}),!!ws && $('modal').classList.contains('open'));const rec=JSON.stringify(state.records);f01Clock=state.schedule.initialReview;saveDraftWs();assert('proposal deadline rechecked before saving review',JSON.stringify(state.records)===rec && $('toast').textContent.includes('已截止'));
+  f01DemoReset();role('reviewer');go('tasks');const l=currentLessons().find(l=>assignedNames(l,'初驗').includes(me().name));openWorkspace(l.id,'初驗');assert('valid reviewer can open current task: '+JSON.stringify({ws,toast:$('toast').textContent,term:state.term,assign:state.assignPublished,now:f01Now(),ready:f01Ready(),roles:[...me().roles],id:l.id}),!!ws && $('modal').classList.contains('open'));const rec=JSON.stringify(state.records);f01Now=()=>f01Time(state.schedule.initialReview);saveDraftWs();assert('deadline rechecked before saving review',JSON.stringify(state.records)===rec && $('toast').textContent.includes('已截止'));
   closeAllOverlays();state.schedule={};openWorkspace(l.id,'初驗');assert('missing schedule blocks review entry',!$('modal').classList.contains('open'));
   assert('no runtime errors',window.f01Errors.length===0);
 } catch(e){checks.push({exception:String(e),stack:e.stack});}

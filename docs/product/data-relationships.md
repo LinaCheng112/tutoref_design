@@ -34,7 +34,7 @@ LessonPlan
 
 ## 需決策的關係
 
-- 角色是否綁定 house membership，或獨立綁定 cycle？
+- 教案組長的跨家別身分已確認以「團本」呈現；其他角色與 house membership 的完整後端模型仍待工程對接。
 - 同期多家時，驗收者角色是每家一份或全期一份？
 - LessonPlan 的作者、家別、期別與版本模型為何？
 - 前一期資料全部保存、停止寫入、舊驗收 UI 暫時隱藏；公開教案檢索及收藏保留。`Confirmed · SRC-F01-REVIEW`；未來回看模型仍待定。
@@ -42,3 +42,7 @@ LessonPlan
 - assignment 是固定 A/B、可變集合，或由輪次設定？
 - publication、announcement、notification 是否同 transaction/同狀態？
 - current file、送件快照、總驗快照與最終歸檔版的權威順序？
+
+## 團本範圍
+
+`Confirmed · SRC-UI-COPY-20261219`：團本是成員 UI 的跨家別身分選項，僅教案組長可用；不建立新的教學家別，不列入教案家別與應交家數。這是產品概念補充，不要求以 House 實體儲存團本。來源與限制見 [F02](../features/F02-member-management.md)。
