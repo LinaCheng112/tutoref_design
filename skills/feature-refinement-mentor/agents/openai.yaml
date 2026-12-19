@@ -1,4 +1,4 @@
 interface:
   display_name: "Feature Refinement Mentor"
-  short_description: "Turn rough features into testable, sourced proposals"
-  default_prompt: "Use $feature-refinement-mentor to clarify this Tutoref feature without treating open rules as decided."
+  short_description: "Teach UX reasoning while refining product requirements"
+  default_prompt: "Use $feature-refinement-mentor to teach the relevant UX principles, recommend improvements with reasons and tradeoffs, and batch my decisions; propose explanatory prototype copy for approval before inserting it."

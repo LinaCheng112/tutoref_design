@@ -1,5 +1,5 @@
-# Master baseline
+# Prototype master
 
-目前 `prototype_1123.html` 是 v1 啟動基準，與 source 完全相同。`master` 表示團隊共同檢視的基準，不表示其中每條邏輯都 Confirmed。
+目前請使用 [prototype.html](prototype.html)，接受範圍及證據見 [ACCEPTANCE.md](ACCEPTANCE.md)。人類仍從根目錄 [團隊工作台](../../index.html) 開啟，不需自己挑檔名。
 
-更新 master 時需在 commit/change package 寫明來源、決策、scenario/test 結果與前一版本；不可直接在這個檔案上進行未確認的探索。
+`prototype_1123.html` 是保留的歷史 v15，不是目前 master 入口；原始附件仍在 source。新 master 以接受範圍為準，不表示所有繼承功能均 Confirmed。後續設計先改 working，通過接受／驗證與授權後才再次 promotion。

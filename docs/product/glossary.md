@@ -4,7 +4,7 @@
 |---|---|---|
 | 一期 / 期別 | 一段有獨立時程、成員配置與驗收資料的運作週期 | Baseline · SRC-US-01 |
 | 家 / 家別 | 成員與教案的分組單位；同一人在同期可能屬於多家 | Baseline · SRC-US-01 |
-| 教案組長 | 管理期別、成員、標準與驗收分配的角色 | Baseline · SRC-US-01 |
+| 教案組長 | 管理本期成員、標準、時程與驗收；開期權限屬管理帳號 | 其他能力 Baseline；F01 權限 Confirmed · SRC-F01-REVIEW |
 | 家長 | 家別負責角色；完整權限與責任待確認 | Open |
 | 撰寫者 | 撰寫或提交教案的人 | Baseline · SRC-CONV-01 |
 | 驗收者 | 依標準檢查教案並提出結果的人 | Baseline · SRC-CONV-01 |
@@ -17,3 +17,5 @@
 | Change package | 一次設計變更交給開發與測試的最小完整說明 | v1 collaboration rule |
 
 若同一詞在不同來源有不同意思，先新增另一列或註記歧義，不直接改掉舊定義。
+
+「團本」：成員身分中供跨家別教案組長使用的選項，僅限此角色；不表示一個新的教學家別。`Confirmed · SRC-UI-COPY-20261219`，見 [F02](../features/F02-member-management.md)。

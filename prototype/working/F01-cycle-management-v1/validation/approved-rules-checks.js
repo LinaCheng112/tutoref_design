@@ -1,0 +1,40 @@
+// Additional checks for the user-confirmed F01 rules, 2026-12-19.
+try {
+ f01DemoReset();
+ const nativeNow=Date.now(); const originalNow=f01Now; f01Now=()=>Date.now();
+ assert('runtime clock reads device time',Math.abs(f01Now()-nativeNow)<1000);
+ f01Now=originalNow;
+ assert('input dates use browser local timezone',f01Time('2027-01-07T20:00')===new Date(2027,0,7,20,0).getTime());
+ const item=currentLessons().find(l=>scopeOf(l,'初驗')==='included');
+ const isolate=()=>{ currentLessons().forEach(l=>state.scope['初驗'][l.id]='excluded');state.scope['初驗'][item.id]='included';state.scope['總驗'][item.id]='included'; };
+ isolate();state.submissions['初驗']={};state.resultsPublished['初驗']=false;
+ assert('unsubmitted required lesson triggers pending warning',f01Pending());
+ state.resultsPublished['初驗']=true;state.results['初驗'][item.id]={value:'通過',confirmed:true};state.resultsPublished['總驗']=false;
+ assert('initial complete but final unsubmitted triggers pending warning',f01Pending());
+ state.scope['總驗'][item.id]='excluded';assert('explicitly excluded final work is not pending',!f01Pending());
+ state.scope['總驗'][item.id]='included';state.resultsPublished['總驗']=true;state.results['總驗'][item.id]={value:'通過',confirmed:true};
+ assert('published final outcome is not pending',!f01Pending());
+ f01DemoReset();start();f01OldEditor();$('f01StaleText').value='保留我輸入的內容';const oldSnapshot=JSON.stringify(state.cycleHistory);f01TryOldSave();
+ assert('rejected stale form retains unsaved input without writing',$('f01StaleText').value==='保留我輸入的內容' && JSON.stringify(state.cycleHistory)===oldSnapshot);closeModal();
+ f01LoadMembers();role('leader');go('settings');f01DemoDates();f01SaveSchedule();
+ const before=JSON.stringify(state.schedule), records=JSON.stringify(state.records);
+ $('f01_initialSubmit').value='2027-01-01T12:00';f01SaveSchedule();
+ assert('immediate closing asks before changing schedule',$('confirm').classList.contains('open') && JSON.stringify(state.schedule)===before && $('confirmBox').textContent.includes('儲存後，初驗送件將立即截止。已保存資料會保留。'));
+ closeConfirm();assert('cancel keeps schedule and typed values',JSON.stringify(state.schedule)===before && $('f01_initialSubmit').value==='2027-01-01T12:00');
+ f01SaveSchedule();$('confirmGo').click();
+ assert('confirmed closing changes deadline and preserves records',state.schedule.initialSubmit==='2027-01-01T12:00' && JSON.stringify(state.records)===records && !!f01Gate('submit','初驗'));
+ $('f01_initialSubmit').value='2027-02-01T23:59';f01SaveSchedule();
+ assert('extending deadline does not ask unnecessary confirmation',!$('confirm').classList.contains('open') && !f01Gate('submit','初驗'));
+ const complete=JSON.stringify(state.schedule);$('f01_finalReview').value='';f01SaveSchedule();
+ assert('partial edit preserves previously saved complete schedule',JSON.stringify(state.schedule)===complete && $('f01_finalReview').getAttribute('aria-invalid')==='true');
+ go('settings');f01Now=()=>f01Time(state.schedule.initialSubmit)-1;
+ assert('one millisecond before cutoff remains open',!f01Gate('submit','初驗'));
+ f01Now=()=>f01Time(state.schedule.initialSubmit);
+ assert('exact minute cutoff closes submit actions',!!f01Gate('submit','初驗'));
+ f01Now=()=>f01Time(state.schedule.initialReview);
+ assert('exact review cutoff closes draft and final review writes',!!f01Gate('review','初驗'));
+ assert('no preparation dependencies beyond complete schedule',f01Ready() && !state.assignPublished['初驗'] && !state.assignPublished['總驗']);
+ assert('no added tutorial or internal notes in product',!$('f01Coach') && !$('f01Demo') && !document.querySelector('.f01-proposal-note,.f01-guide-button'));
+ assert('no runtime errors for approved-rule checks',window.f01Errors.length===0);
+} catch(e) { checks.push({exception:String(e),stack:e.stack}); }
+$('f01-test-results').textContent=JSON.stringify({checks,errors:window.f01Errors},null,2);

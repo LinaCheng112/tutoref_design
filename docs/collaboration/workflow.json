@@ -1,0 +1,180 @@
+{
+  "roles": [
+    {
+      "id": "ux",
+      "name": "UIUX 組員",
+      "description": "自行整理並決定本輪方向／規則，做畫面、走查原型、維護交付包。可一人主責或兩人共作，不強制固定 A/B。"
+    },
+    {
+      "id": "lead",
+      "name": "UIUX 組長",
+      "description": "第 5 步接受設計與交付範圍、第 8 步確認 UX 結果；第 2 步不介入，交由組員自行決定。"
+    },
+    {
+      "id": "dev",
+      "name": "開發／測試成員",
+      "description": "提早補技術現況／可行性；實作並在 dev 執行案例、回報差異；依既有工程權責合併與部署。"
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "owner": "ux",
+      "title": "整理這輪需求",
+      "skill": "Feature Refinement Mentor",
+      "input": "功能名稱或 Fxx spec；目前原型",
+      "action": "用一句需求開始。AI 先讀現況與原則、主動分析 UX，再一次提出真正未決的問題。",
+      "output": "本輪範圍草案＋建議／問題清單",
+      "receiver": "UIUX 組員進入第 2 步；開發可提早補可行性",
+      "gate": "問題有背景、已知規則不重問，組員可一次回答並決定方向。",
+      "prompt": "請帶我優化＿＿＿＿。先看現況與 UX 問題，再一次列出需要我決定的問題。",
+      "wiki": "mental-models"
+    },
+    {
+      "id": 2,
+      "owner": "ux",
+      "title": "確認方向與產品規則",
+      "skill": "沿用 Mentor；來源互斥才用 Spec Reconciler",
+      "input": "第 1 步問題與方案；開發／業務補充",
+      "action": "組員自行一次回答與討論，決定本輪方向、範圍與規則，不需組長介入或審核；缺乏業務事實的項目先查證或留 Open，不憑空補答案。",
+      "output": "確認規則／來源＋Open＋設計範圍",
+      "receiver": "負責設計的 UIUX 組員（可同一人接著做）",
+      "gate": "本輪可設計部分清楚；需新文案時由 AI 先提確切文字／位置，不逐項重問已批准內容。",
+      "prompt": "我的回答：＿＿＿＿。本輪先做＿＿＿＿，其餘保留 Open。請整理共識，依已授權部分繼續。",
+      "wiki": "error-prevention"
+    },
+    {
+      "id": 3,
+      "owner": "ux",
+      "title": "製作可操作的設計",
+      "skill": "Prototype & UI Designer",
+      "input": "第 2 步同意的範圍；spec 與目前 working",
+      "action": "AI 重讀相關原則、沿用元件與配色。更新這輪 spec／working，必要說明先核准，教學留在工作台和聊天。",
+      "output": "spec＋working＋CHANGE",
+      "receiver": "一起走查的 UIUX 成員；開發／測試可加入",
+      "gate": "入口、成功、取消與相關例外可走；Open 不偽裝定案，版本可識別。",
+      "prompt": "請依同意的範圍更新 spec 和 working，讓我們走查。特別注意＿＿＿＿；不要改 master。",
+      "wiki": "minimalist-design"
+    },
+    {
+      "id": 4,
+      "owner": "ux",
+      "title": "走查設計與整理交付包",
+      "skill": "UX Validation & Handoff",
+      "input": "第 3 步 spec／working；本輪受控假資料",
+      "action": "組員與 AI 走完整任務；可邀開發／測試補例外。產生 test cases，記錄環境／版本與實際結果；正式功能未做就寫未測。",
+      "output": "交付包：規則／原型／案例／結果／限制",
+      "receiver": "UIUX 組長接受設計；開發／測試先讀包提疑問",
+      "gate": "本輪設計問題已修正或明列阻擋。畫面問題回 3；規則問題回 2。",
+      "prompt": "請走查這輪修改，整理一份交付包與 test cases。區分本機結果、dev 未測及阻擋，指出下一位要做什麼。",
+      "wiki": "system-status"
+    },
+    {
+      "id": 5,
+      "owner": "lead",
+      "title": "接受設計與確認交付範圍",
+      "skill": "Validation 協助整理；接受由 UIUX 組長決定",
+      "input": "交付包＋working＋走查結果與剩餘問題",
+      "action": "實際接受這輪畫面、確認哪些可交工程。符合門檻且明確授權時升 prototype master，記接受範圍；不用等開發完成。",
+      "output": "接受範圍／版本＋可實作與待決清單",
+      "receiver": "開發／測試成員；需修正則退回 2 或 3",
+      "gate": "會影響本輪的阻擋不能藏在其他 Open 裡；不能把整份原型都宣稱 Confirmed。",
+      "prompt": "我接受＿＿＿＿範圍的設計。請核對證據並記錄接受版本；＿＿＿＿仍待決。只有符合門檻且我授權的部分才能升 master。",
+      "wiki": "user-control"
+    },
+    {
+      "id": 6,
+      "owner": "dev",
+      "title": "依接受範圍實作",
+      "skill": "使用既有工程工具；不要求跑四個設計 skills",
+      "input": "交付包＋接受版本／範圍＋spec＋案例",
+      "action": "確認可實作部分與工程限制，再實作。估算與技術討論可提早開始；規則問題回 2、UX 問題回 3，不自行補產品規則。",
+      "output": "dev 版本／PR＋實作差異／限制",
+      "receiver": "測試成員；UIUX 成員協助比對畫面",
+      "gate": "能指出測試版本、完成範圍與未完成項，不把原型 Pass 當 API 或交易已通過。",
+      "prompt": "（需要 AI 協助時）請依＿＿＿＿交付包核對實作範圍，列出工程未知與測試版本；產品規則不自行決定。",
+      "wiki": "consistency"
+    },
+    {
+      "id": 7,
+      "owner": "dev",
+      "title": "在 dev 測試並分類回報",
+      "skill": "既有測試方法；可用 Validation 整理結果",
+      "input": "第 6 步 dev 版本＋test cases＋受控資料",
+      "action": "照案例執行，記實際觀察／證據。程式缺陷回 6；設計問題回 3；規則不明回 2。修正後重跑相關案例。",
+      "output": "測試／複測結果＋分類問題與證據",
+      "receiver": "開發修程式；UIUX 組員修 UX／處理第 2 步規則問題",
+      "gate": "每案有版本、預期、實際與結果；未決寫 Blocked，未測就寫未測。",
+      "prompt": "請整理＿＿＿＿版本的案例結果，分類成程式缺陷、UX 問題與規則待決；保留證據，說明各自退回哪一步。",
+      "wiki": "error-recovery"
+    },
+    {
+      "id": 8,
+      "owner": "lead",
+      "title": "確認 UX 結果與剩餘處置",
+      "skill": "Validation 協助比對；UIUX 組長確認 UX 結果",
+      "input": "dev 結果＋修正差異＋未解項；組員提供 UX 比對",
+      "action": "核對實作是否符合接受設計、確認 UX 結果；規則問題回第 2 步由組員處理。技術驗收與部署仍依開發／測試既有權責。",
+      "output": "UX 確認／修正清單＋同步規格／案例",
+      "receiver": "開發／測試成員依既有流程處理合併與上線",
+      "gate": "未通過就回對應責任步驟，不以設計 master 已存在略過 dev 驗證。",
+      "prompt": "請比對＿＿＿＿的 dev 結果與接受設計，整理符合、需修正及仍待決的項目，讓我一次確認。",
+      "wiki": "system-status"
+    },
+    {
+      "id": 9,
+      "owner": "dev",
+      "title": "依既有權責交付並回收問題",
+      "skill": "工程發布流程；不屬於這四個設計 skills",
+      "input": "工程測試／審查與發布授權；UX 結果及已知限制",
+      "action": "依既有流程合併、部署與核對版本；不是自動執行。將回饋／新問題回到第 1 步，已知缺陷仍回第 6 步。",
+      "output": "交付版本／發布紀錄＋回饋待辦",
+      "receiver": "UIUX 組員整理下一輪；組長參與排序",
+      "gate": "prototype master、Git main、正式環境各自有紀錄與授權，不互相代替。",
+      "prompt": "請整理這輪交付版本、限制與後續待辦，將新需求交回 UIUX，既有缺陷保留原追蹤連結。",
+      "wiki": "match-real-world"
+    }
+  ],
+  "returns": [
+    {
+      "from": 2,
+      "to": 1,
+      "label": "需要補資料"
+    },
+    {
+      "from": 4,
+      "to": 3,
+      "label": "畫面需修改"
+    },
+    {
+      "from": 5,
+      "to": 3,
+      "label": "尚未接受"
+    },
+    {
+      "from": 7,
+      "to": 6,
+      "label": "程式缺陷"
+    },
+    {
+      "from": 7,
+      "to": 3,
+      "label": "UX 問題"
+    },
+    {
+      "from": 7,
+      "to": 2,
+      "label": "規則待決"
+    },
+    {
+      "from": 8,
+      "to": 7,
+      "label": "修正後再驗"
+    },
+    {
+      "from": 9,
+      "to": 1,
+      "label": "下一輪回饋"
+    }
+  ]
+}

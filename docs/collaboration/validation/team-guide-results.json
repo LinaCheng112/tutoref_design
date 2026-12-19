@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "name": "nine linked role handoff steps exist",
+      "result": "Pass"
+    },
+    {
+      "name": "ux sees owned steps and other handoffs remain visible",
+      "result": "Pass"
+    },
+    {
+      "name": "lead sees owned steps and other handoffs remain visible",
+      "result": "Pass"
+    },
+    {
+      "name": "dev sees owned steps and other handoffs remain visible",
+      "result": "Pass"
+    },
+    {
+      "name": "all role view resets highlighting",
+      "result": "Pass"
+    },
+    {
+      "name": "flow selection opens matching instructions",
+      "result": "Pass"
+    },
+    {
+      "name": "real F01 example is initially collapsed",
+      "result": "Pass"
+    },
+    {
+      "name": "example can expand",
+      "result": "Pass"
+    },
+    {
+      "name": "example can collapse",
+      "result": "Pass"
+    },
+    {
+      "name": "all nine role prompts are available",
+      "result": "Pass"
+    },
+    {
+      "name": "copy prompt works without touching real clipboard",
+      "result": "Pass"
+    },
+    {
+      "name": "clipboard denial selects complete prompt for manual copy",
+      "result": "Pass"
+    },
+    {
+      "name": "wiki starts unloaded in same hub",
+      "result": "Pass"
+    },
+    {
+      "name": "step keyword opens embedded wiki at correct anchor",
+      "result": "Pass"
+    },
+    {
+      "name": "current prototype is a direct actionable link",
+      "result": "Pass"
+    },
+    {
+      "name": "implementation rework and rule return paths are explicit",
+      "result": "Pass"
+    },
+    {
+      "name": "no hub runtime errors",
+      "result": "Pass"
+    }
+  ],
+  "errors": []
+}

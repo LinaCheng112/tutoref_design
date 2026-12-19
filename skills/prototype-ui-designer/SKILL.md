@@ -3,31 +3,32 @@ name: prototype-ui-designer
 description: Create or revise a Tutoref functional UI proposal from an approved change scope while preserving source and master baselines. Use for flows, component states, copy, and working prototype changes; not for deciding unresolved product rules.
 ---
 
-# Prototype & UI Designer
+# Prototype & UI Designer：把同意的方向做成可操作畫面
 
-Create a usable working proposal that communicates behavior to product and development. The skill is tool-independent: use the available editor or design tool, but keep the same repository outputs and evidence rules.
+使用時機：本輪範圍與必要產品規則已確認，使用者授權設計／修改；不要求每次重填 prompt。若規則未知會改變資料、權限或狀態，只能先比較提案，不代替產品定案。
 
-## Before editing
+## 輸入與必讀
 
-Read the relevant Fxx spec, change package, `docs/ui/`, linked scenarios, and `prototype/README.md`. Confirm the target is `prototype/working/<change-id>/`, never `source/` or `master/`.
+沿用 Mentor 的本輪範圍，讀相關 spec、UI 元件／patterns 與 working CHANGE。找不到正式交付包時，在 CHANGE 記最小範圍／來源即可，**不先要求完成一份交付包才能開始畫**。
 
-If no change package exists, create a minimal one with scope, sources, Confirmed/Baseline/Open, scenarios, and blocking decisions. If an Open decision changes data, permission, status, or destructive behavior, show alternatives or pause that interaction rather than silently selecting one.
+**自己必讀** [原則索引](../feature-refinement-mentor/references/uiux/index.md) 與相關詞條 Markdown，即使已收到 Mentor 摘要。不要預載百科 HTML／JSON／PDF。先白話解釋問題、首選改法、原則與取捨，再在授權範圍實作；視覺判斷需畫面證據。
 
-## Design workflow
+## 實作
 
-1. Reuse the existing information architecture, vocabulary, and component patterns unless the change specifically targets them.
-2. Design the complete task, not an isolated screen: entry, context, action, validation, confirmation, result, return path.
-3. Include relevant loading, empty, error, no-permission, disabled, long-content, many-items, and multi-house states.
-4. For batch/destructive/publish actions, show affected scope, what will not change, and recovery. Distinguish `不變更`, `清空`, and `覆蓋`.
-5. Make Open behavior visibly a proposal in working artifacts or `CHANGE.md`; do not place speculative copy as if it were final policy.
-6. Check keyboard/focus order, labels, non-color status cues, contrast, zoom, and narrow layouts in proportion to the artifact.
+- 只改 `prototype/working/`，保留 source/master。重用既有頁面的元件、配色、主次按鈕與語彙；不能為一個功能另造一套綠色卡片或按鈕。未解對比問題要明示，不宣稱已合規。
+- 看完整任務的入口、表單、確認與成功／失敗，把重複後果留在決策點。保留不可逆與輸入遺失等必要資訊；不把規格全文、Open、來源 ID 或設計理由寫進產品 UI。
+- 教學只在聊天／團隊文件，不建立或收合回原型教學面板。新增／擴寫說明需先列**位置、確切文字、當下必要性**並取得具體核准；已核准可沿用，已授權刪減與共用樣式重用直接執行。
+- 依改動風險處理取消、空／錯誤、權限、重複操作、儲存及鍵盤／窄畫面。不要為每頁製造無關狀態或新防呆。
+- 限定選項的資料範圍，並在預覽／儲存驗證，不只禁用按鈕。例如團本是成員身分，不能混入教案家別與家數。產品語意以 spec 為準，不推定後端 schema。
 
-## Deliver
+## 交棒
 
-- Working path and change summary
-- Screens/states changed and deliberately unchanged
-- Rule/source links for consequential behavior
-- Scenario/test coverage
-- Remaining Open decisions and promotion blockers
+產出 **working HTML＋CHANGE**，同步已獲授權的 spec 與受影響測試預期；CHANGE 只記本輪變更、來源／Open、重現方式與路徑。先做與改動相稱的檢查，然後交 UX Validation & Handoff 驗證完整任務並整理交付包。說明原型可操作的範圍與未完成部分；不自動 promotion／merge，不把功能通過當易用性接受。
 
-Do not promote to master. Follow `docs/collaboration/version-and-handoff.md`; promotion requires human acceptance and validation.
+見 [三階段流程](../README.md) 與 [F01 交付包](../../docs/examples/change-package-F01.md)。
+
+每次新原型完成或推薦版本變更，更新 `prototype/current.json` 的路徑、範圍、狀態、版本／hash 並重建入口（`python3 prototype/build-index.py`）；未提交版本不要虛填 commit。一般設計授權不包含 master promotion。[升版規則](../../docs/collaboration/version-and-handoff.md#prototype-master-升版) 明確區分 prototype master、Git main、正式環境。
+
+## 協作角色與交接
+
+完整角色流程第 3 步：組員主責、組長可共作；交給原型走查者的是 spec＋working＋CHANGE，不是只交一個 HTML。若開發提出 UX 問題回這步，規則問題回第 2 步；不要把每次回報當成新需求重跑全部。 人類入口：[團隊工作台](../../index.html)。

@@ -3,14 +3,14 @@
   "notice": "Synthetic UI/UX fixtures only. Open decisions are not encoded as truth.",
   "cycles": [
     {"id": "cycle-current", "name": "27 冬（測試）", "status": "active"},
-    {"id": "cycle-previous", "name": "27 夏（測試）", "status": "readOnlyBaseline"}
+    {"id": "cycle-previous", "name": "26 夏（測試）", "status": "readOnlyBaseline"}
   ],
   "houses": [
     {"id": "house-sun", "name": "日光家"},
     {"id": "house-river", "name": "河谷家"}
   ],
   "members": [
-    {"id": "member-lead", "name": "測試組長", "email": "lead@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": null, "roles": ["教案組長"]}]},
+    {"id": "member-lead", "name": "測試組長", "email": "lead@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": null, "scope": "團本", "roles": ["教案組長"]}]},
     {"id": "member-multi", "name": "測試多家成員", "email": "multi@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": ["撰寫者", "驗收者"]}, {"cycleId": "cycle-current", "houseId": "house-river", "roles": ["撰寫者"]}]},
     {"id": "member-parent", "name": "測試家長", "email": "parent@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-sun", "roles": ["家長"]}]},
     {"id": "member-reviewer", "name": "測試驗收者", "email": "reviewer@example.test", "accountStatus": "active", "memberships": [{"cycleId": "cycle-current", "houseId": "house-river", "roles": ["驗收者"]}]},

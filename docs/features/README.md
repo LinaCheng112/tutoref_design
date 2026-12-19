@@ -4,7 +4,7 @@
 
 | ID | 範圍 | 成熟度 |
 |---|---|---|
-| [F01](F01-cycle-management.md) | 期別與時程 | Baseline/Open |
+| [F01](F01-cycle-management.md) | 期別與時程 | 產品規則 Confirmed；本輪設計已接受為 master，工程整合仍未驗證 |
 | [F02](F02-member-management.md) | 成員管理 | 部分 Confirmed |
 | [F03](F03-acceptance-criteria.md) | 驗收標準 | Baseline/Open |
 | [F04](F04-submission-tracking.md) | 教案與繳交進度 | Baseline/Open |
