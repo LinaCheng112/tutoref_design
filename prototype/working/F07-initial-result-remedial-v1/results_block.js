@@ -99,24 +99,25 @@ function openCorrectionPublish(round) {
   });
 }
 /* M3 Workflow 4–5：初驗公告為「補驗」的教案進入新的一輪初驗；第 1 輪的快照、評分、結果、公告不變 */
-const remedialCandidates = () => roundLessons('初驗').filter(l => { const r = resultOf('初驗', l.id); return r.confirmed && !r.pendingCorrection && r.publicValue === '補驗' && !inR2(l); });
-function remedialBox(busy) {
-  const c = remedialCandidates(), R = state.remedial;
-  if (!R) return c.length ? `<div class="banner info"><b>${c.length} 份教案的結果為補驗</b><button class="btn primary sm" style="margin-top:8px" ${busy ? 'disabled' : ''} onclick="openRemedial()">開啟初驗補驗（${c.length} 份）</button></div>` : '';
-  const add = c.length && !state.resultsPublished[R2] ? `<button class="btn sm" style="margin-top:8px" ${busy ? 'disabled' : ''} onclick="openRemedial(true)">加入初驗補驗（${c.length} 份）</button> ` : '';
-  return `<div class="banner info"><b>已開啟初驗補驗・${R.ids.length} 份</b><p>開啟於 ${R.at}（${esc(R.by)}）。</p>${add}<button class="btn sm" style="margin-top:8px" onclick="ui.adminTab='${R2}';ui.roundStep['${R2}']=null;renderMain()">前往初驗補驗</button></div>`;
+const remedialCandidates = (source='初驗') => roundLessons(source).filter(l=>{
+  const r=resultOf(source,l.id);return state.resultsPublished[source]&&r.confirmed&&!r.pendingCorrection&&r.publicValue==='補驗'&&latestInit(l)===source&&!isSubmitted(l,'總驗');
+});
+function remedialBox(source='初驗') {
+  const c=remedialCandidates(source),target=f07TargetRound();
+  const child=[...remedialRounds()].reverse().find(x=>Object.values(x.sources||{}).includes(source));
+  const action=c.length?`<button class="btn primary sm" onclick="openRemedial('${source}')">${target?'加入初驗補驗':'開啟初驗補驗'}（${c.length} 份）</button>`:'';
+  const view=child?`<button class="btn sm" onclick="ui.adminTab='${child.round}';ui.roundStep['${child.round}']=null;renderMain()">前往初驗補驗</button>`:'';
+  return action||view?`<div class="banner info">${action}${view}</div>`:'';
 }
-function openRemedial(adding) {
-  if (!isManager()) return;
-  const ls = remedialCandidates(); if (!ls.length) return;
-  confirmDialog({
-    sub: `${state.term}・初驗`, title: adding ? `把 ${ls.length} 份教案加入初驗補驗？` : `為 ${ls.length} 份教案開啟初驗補驗？`,
-    body: `<p style="margin-top:0">這些教案會進入新的一輪初驗，重新送件、分配與驗收；第 1 輪的結果與公告不會變動。</p><ul>${ls.map(l => `<li><b>${esc(l.title)}</b>・${l.family}家・${esc(l.author)}</li>`).join('')}</ul>`,
-    confirmLabel: adding ? '加入初驗補驗' : '開啟初驗補驗',
-    onConfirm: () => { if (!isManager()) return;
-      if (adding) state.remedial.ids.push(...ls.map(l => l.id));
-      else state.remedial = { at: stamp(), by: me().name, ids: ls.map(l => l.id), source: '初驗' };
-      ui.adminTab = R2; ui.roundStep[R2] = null; renderMain(); toast(`${adding ? '已加入' : '已開啟'}初驗補驗：${ls.length} 份`);
-    }
-  });
+function openRemedial(source='初驗') {
+  if(!isManager())return;if(typeof source!=='string')source='初驗';
+  const ls=remedialCandidates(source);if(!ls.length)return;const adding=!!f07TargetRound();
+  confirmDialog({sub:`${state.term}・${source}`,title:adding?`把 ${ls.length} 份教案加入初驗補驗？`:`為 ${ls.length} 份教案開啟初驗補驗？`,
+    body:`<p style="margin-top:0">這些教案會進入新的一輪初驗，重新送件、分配與驗收；第 1 輪的結果與公告不會變動。</p><ul>${ls.map(l=>`<li><b>${esc(l.title)}</b>・${l.family}家・${esc(l.author)}</li>`).join('')}</ul>`,
+    confirmLabel:adding?'加入初驗補驗':'開啟初驗補驗',onConfirm:()=>{
+      if(!isManager())return;const eligible=new Set(remedialCandidates(source).map(l=>l.id));const ids=ls.map(l=>l.id).filter(id=>eligible.has(id));if(!ids.length)return;
+      const target=f07TargetRound()||f07NewRound();
+      ids.forEach(id=>{if(!target.ids.includes(id)){target.ids.push(id);target.sources[id]=source;}});
+      ui.adminTab=target.round;ui.roundStep[target.round]=null;renderMain();
+    }});
 }

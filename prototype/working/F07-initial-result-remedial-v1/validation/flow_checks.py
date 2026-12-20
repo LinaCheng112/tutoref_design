@@ -7,7 +7,7 @@ path = os.path.join(HERE, '..', 'prototype.html')
 shots = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'screenshots')
 os.makedirs(shots, exist_ok=True)
 checks = []
-print("原型行為檢查；含 Open 提案 P2/P4/P6 的候選觀察，不代表產品驗收通過。")
+print("依 DEC-F07-01／02 的本機行為檢查；不代表 dev 或後端驗收。")
 
 
 def ok(name, cond, detail=''):
@@ -79,7 +79,7 @@ with sync_playwright() as p:
     ok('填理由後可以解鎖', not pg.is_disabled('#confirmGo'))
     pg.click('#confirmGo'); pg.wait_for_timeout(150)
     ok('解鎖後顯示更正中與原結果', '更正中' in row('空氣的力量').inner_text() and '原結果：通過' in row('空氣的力量').inner_text())
-    ok('解鎖後補驗按鈕停用', pg.is_disabled('button:has-text("開啟初驗補驗")'))
+    ok('個別更正不阻擋其他穩定補驗教案', not pg.is_disabled('button:has-text("開啟初驗補驗")') and ev("remedialCandidates().map(l=>l.id)")==[3,8])
     ok('驗收者仍不能修改（工作區保持鎖定）', ev("wsLocked('初驗', 2)"))
     # 撰寫者在更正公告前仍看到原結果
     ok('撰寫者仍看到原結果（通過）', ev("publishedResult(lessonById(2), '初驗')") == '通過')
@@ -193,7 +193,7 @@ with sync_playwright() as p:
     mb = ev("ann.body")
     ok('補驗結果公告不自動帶入未核准說明文案', mb == '', mb[:400])
     pg.fill('#annBody', '本機測試用公告，不是真實通知。')
-    ok('補驗結果公告預設只寄給有補驗教案的家別', sorted(ev("ann.families")) == ['利稻', '電光'], str(ev("ann.families")))
+    ok('補驗結果公告只寄受影響作者與家長', sorted(ev("annRecipients().map(m=>m.name)")) == sorted(ev("correctionRecipients(roundLessons(R2))")) and '撰寫者小美' not in ev("annRecipients().map(m=>m.name)"))
     pg.click('#modalBox button:has-text("發布公告")'); pg.wait_for_timeout(200)
     ok('補驗輪結果已公告', ev("state.resultsPublished['初驗補驗']"))
     ok('第 1 輪結果仍是補驗、公告不變', ev("publishedResult(lessonById(3), '初驗')") == '補驗')

@@ -43,6 +43,14 @@ with sync_playwright() as p:
     ev('render()')
     check('supplement CTA absent at exact cutoff', page.get_by_role('button', name='補送電光家總驗', exact=True).count()==0, 'F01-R14/R16')
     check('direct submission also rejected at cutoff', ev("doSubmitFamily('總驗','電光',me().name)")==0 and ev("JSON.stringify(submission('總驗','電光').ids)")==before, 'F01-R16')
+    # Use the existing global schedule UI; no per-lesson cutoff override.
+    ev("window.f07FixedNow=f01Now();f01Now=()=>window.f07FixedNow;ui.persona='leader';go('settings')")
+    page.locator('#f01_finalSubmit').fill('2027-01-19T23:59')
+    ev('f01SaveSchedule()')
+    check('global complete schedule can reopen final submission after old cutoff', ev("state.schedule.finalSubmit==='2027-01-19T23:59' && f01Gate('submit','總驗')===''") , 'F07-R19 + F01-R14/R17')
+    ev("ui.persona='parent';go('family',{familyRound:'總驗'});openSubmitFamily()")
+    page.locator('#confirmGo').click()
+    check('supplement uses adjusted global schedule and preserves prior lessons', ev("isSubmitted(lessonById(3),'總驗') && submission('總驗','電光').ids.includes(2)"), 'F07-R19; no per-lesson exception')
     fixture()
     ev('openSubmitFamily()')
     ev("state.term='27 夏'")
@@ -71,7 +79,7 @@ with sync_playwright() as p:
     }""")
     page.locator('#rvForm textarea[data-note]').first.fill('截止後的補驗草稿測試')
     ev('saveDraftWs()')
-    check('R2 can save a real reviewer draft after final deadlines', ev("!!recordOf(R2,3,me().name)?.draft && !recordOf(R2,3,me().name)?.submitted"), 'F07-R11/R12; inherited manual-draft model remains Baseline')
+    check('R2 can save a real reviewer draft after final deadlines', ev("!!recordOf(R2,3,me().name)?.draft && !recordOf(R2,3,me().name)?.submitted"), 'F06-R1; F07-R11/R12')
     page.locator('#rvForm input[data-item]').first.check()
     ev('completeWs()')
     page.locator('#confirmGo').click()
@@ -101,7 +109,7 @@ with sync_playwright() as p:
     check('new bulk action bar hidden until selection', page.locator('.selbar').count()==0, 'shared selection pattern; UI observation only')
     check('no browser runtime errors', not errors, 'runtime')
     browser.close()
-report={'artifact_sha256':hashlib.sha256(html.read_bytes()).hexdigest(),'environment':'Local Chrome + Playwright; synthetic data; test-only clock overrides','checks':checks,'errors':errors,'limitations':['No live backend, real mail or concurrency verification','Open P1-P7 product acceptance remains Blocked; behavioral observations do not confirm them']}
+report={'artifact_sha256':hashlib.sha256(html.read_bytes()).hexdigest(),'environment':'Local Chrome + Playwright; synthetic data; test-only clock overrides','checks':checks,'errors':errors,'limitations':['No live backend, real mail or concurrency verification','Working design acceptance pending; M4 and DQ-005 remain Open; no backend verification']}
 (out/'integration-results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(f'{sum(x["result"]=="Pass" for x in checks)}/{len(checks)} integration checks passed')
 if errors or any(x['result']!='Pass' for x in checks):raise SystemExit(1)

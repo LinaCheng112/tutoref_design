@@ -448,10 +448,13 @@ const GRADES = ['低年級', '中年級', '高年級', '低中年級', '中高�
 const ROUNDS = ['初驗', '總驗'];
 /* F07（M3）：初驗補驗是新的一輪初驗，沿用初驗送件、分配、驗收與結果發布；第 1 輪資料不變 */
 const R2 = '初驗補驗';
-const isInit = r => r === '初驗' || r === R2;
-const inR2 = l => !!state.remedial?.ids.includes(l.id);
-const latestInit = l => l && inR2(l) ? R2 : '初驗';
-const roundsOn = () => state.remedial ? ['初驗', R2, '總驗'] : ROUNDS;
+const isRemedial = r => /^初驗補驗(?: \d+)?$/.test(r);
+const isInit = r => r === '初驗' || isRemedial(r);
+const remedialRounds = () => state.remedialRounds?.length ? state.remedialRounds : state.remedial ? [state.remedial] : [];
+const inRound = (l,r) => !!remedialRounds().find(x=>x.round===r)?.ids.includes(l.id);
+const inR2 = l => remedialRounds().some(x=>x.ids.includes(l.id));
+const latestInit = l => l ? [...remedialRounds()].reverse().find(x=>x.ids.includes(l.id))?.round || '初驗' : '初驗';
+const roundsOn = () => ['初驗', ...remedialRounds().map(x=>x.round), '總驗'];
 /* 示範用：這兩位的 Email 會寄送失敗，用來試「查詢失敗與重試」 */
 const DEMO_BOUNCE = { 高子涵: '收件信箱已滿，對方伺服器退回', 黃柏翰: '找不到這個 Email 地址' };
 let NOW = '2027/01/05 20:00';
@@ -594,7 +597,7 @@ function seedState() {
     resultsPublished: { 初驗: false, 總驗: false, 初驗補驗: false },
     resultLog: { 初驗: [], 總驗: [], 初驗補驗: [] },
     publications: { 初驗: [], 總驗: [], 初驗補驗: [] },
-    remedial: null,
+    remedial: null, remedialRounds: [], submissionSnapshots: {}, taskAccess: {},
     feedback: {},
     announcements: seedAnnouncements(),
     bannerDismissed: {},
@@ -653,25 +656,25 @@ function scopeOf(l, round) {
   const s = state.scope[round][l.id];
   if (s) return s;
   if (round === '總驗') return scopeOf(l, '初驗');
-  if (round === R2) return inR2(l) ? 'included' : 'excluded';
+  if (isRemedial(round)) return inRound(l,round) ? 'included' : 'excluded';
   return l.note ? 'excluded' : 'included';
 }
 const submission = (round, f) => state.submissions[round][f] || null;
 const isSubmitted = (l, round) => !!submission(round, l.family)?.ids.includes(l.id);
 const activeRound = () => state.resultsPublished['初驗'] ? '總驗' : '初驗';
 const slidesOpen = () => activeRound() === '總驗';
-function frozen(l) { return isSubmitted(l, activeRound()) || (inR2(l) && isSubmitted(l, R2)); }
+function frozen(l) { const r=latestInit(l);return isSubmitted(l,'總驗') || (isRemedial(r) && !state.resultsPublished[r] ? isSubmitted(l,r) : isSubmitted(l,activeRound())); }
 /* 初驗補驗與總驗可同時進行：補驗輪開啟後、公告前都算進行中 */
-const isLive = round => round === R2 ? !!state.remedial && !state.resultsPublished[R2] : round === activeRound();
+const isLive = round => isRemedial(round) ? remedialRounds().some(x=>x.round===round) && !state.resultsPublished[round] : round === activeRound();
 /* 進總驗的資格：最後一輪初驗（第 1 輪或補驗輪）公告為「通過」 */
 const finalEligible = l => isSubmitted(l, '初驗') && publishedResult(l, latestInit(l)) === '通過';
 function finalGate(l) {
   if (!isSubmitted(l, '初驗') || finalEligible(l) || !state.resultsPublished['初驗']) return '';
   if (!inR2(l)) return publishedResult(l, '初驗') === '補驗' ? '待初驗補驗' : '';
-  return publishedResult(l, R2) === '補驗' ? '補驗未通過' : '初驗補驗中';
+  return publishedResult(l, latestInit(l)) === '補驗' ? '補驗未通過' : '初驗補驗中';
 }
-const famRound = (f, round) => round === R2 ? familyLessons(f).filter(inR2) : familyLessons(f);
-const famRounds = f => state.remedial && familyLessons(f).some(inR2) ? ['初驗', R2, '總驗'] : ROUNDS;
+const famRound = (f, round) => isRemedial(round) ? familyLessons(f).filter(l=>inRound(l,round)) : familyLessons(f);
+const famRounds = f => ['初驗', ...remedialRounds().filter(x=>familyLessons(f).some(l=>x.ids.includes(l.id))).map(x=>x.round), '總驗'];
 /* D9：總驗只收初驗送驗過的教案；初驗送出後才新增（或該家沒送初驗）的教案本期不進驗收 */
 function notInReview(l) {
   if (scopeOf(l, '初驗') === 'excluded' || isSubmitted(l, '初驗')) return false;
@@ -698,13 +701,13 @@ function groupItems(items) { const map = new Map(); items.forEach(i => map.set(i
 /* ---------- assignments, records, results ---------- */
 const assignment = (round, id) => state.assign[round][id] || null;
 const assignedNames = (l, round) => (assignment(round, l.id)?.reviewers || []).filter(Boolean);
-const versionFor = (l, round) => assignment(round, l.id)?.version || stdCurrent(round).version;
+const versionFor = (l, round) => isRemedial(round) ? assignment('初驗',l.id)?.version || stdCurrent('初驗').version : assignment(round,l.id)?.version || stdCurrent(round).version;
 function recordOf(round, id, name) { return state.records[round][id]?.[name] || null; }
 function upsertRecord(round, id, name, data) { state.records[round][id] = state.records[round][id] || {}; const r = state.records[round][id][name] || { submitted: false }; Object.assign(r, data); state.records[round][id][name] = r; return r; }
 const pendingReviewers = (l, round) => assignedNames(l, round).filter(n => !recordOf(round, l.id, n)?.submitted);
 const resultReady = (l, round) => assignedNames(l, round).length >= 1 && !pendingReviewers(l, round).length;
 const roundLessons = round => currentLessons().filter(l => isSubmitted(l, round));
-const roundOpen = round => round === '初驗' || (round === R2 ? !!state.remedial : !!state.resultsPublished['初驗']);
+const roundOpen = round => round === '初驗' || (isRemedial(round) ? isLive(round) || !!state.resultsPublished[round] : !!state.resultsPublished['初驗']);
 function allReviewsDone(round) { const arr = roundLessons(round); return !!state.assignPublished[round] && arr.length > 0 && arr.every(l => resultReady(l, round)); }
 function taskStatus(round, id, name) { const r = recordOf(round, id, name); return r?.submitted ? ['已完成', 'done'] : r?.draftSavedAt ? ['驗收中', 'active'] : ['待驗收', 'idle']; }
 const revisionOf = id => state.revisions[id] || null;
@@ -717,7 +720,7 @@ const publishedResult = (l, round) => state.resultsPublished[round] ? (resultOf(
 function setResultValue(round, id, v) { if (!isManager()) return; const r = state.results[round][id] || {}; state.results[round][id] = { ...r, value: v, confirmed: false, stale: false }; }
 function avgInitial(l, round = '初驗') { const v = assignedNames(l, round).map(n => recordOf(round, l.id, n)?.score).filter(x => typeof x === 'number'); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
 /* 每一輪初驗的回饋分開保存；未指定輪次時取這份教案最後一輪初驗的回饋（總驗使用） */
-const fbKey = (id, round) => (round || latestInit(lessonById(id))) === R2 ? 'r2-' + id : id;
+const fbKey = (id, round) => {const r=round||latestInit(lessonById(id));return isRemedial(r) ? (r===R2?'r2-':r+'-')+id : id;};
 const feedbackOf = (id, round) => state.feedback[fbKey(id, round)] || [];
 function feedbackSource(l, item, round) { round = round || latestInit(l); const i = assignedNames(l, round).indexOf(item.reviewer); return i >= 0 ? `驗收者 ${i + 1}` : ''; }
 function feedbackFromDraft(l, name, draft, round = '初驗') {
@@ -736,7 +739,7 @@ const ROLE_OF = r => r;
 function isForMe(a) {
   if (isManager()) return true;
   const aud = a.audience || { roles: [], families: [] }, m = me();
-  if (aud.members?.length) return aud.members.includes(m.name);
+  if(Array.isArray(aud.members))return aud.members.includes(m.name);
   const roleOk = !aud.roles.length || aud.roles.some(r => m.roles.has(r));
   const famOk = !aud.families.length || aud.families.some(f => m.families.includes(f));
   return roleOk && famOk;
@@ -744,8 +747,8 @@ function isForMe(a) {
 const isUnread = a => !isManager() && isForMe(a) && !a.readBy.includes(me().name);
 const unreadAnns = () => state.announcements.filter(isUnread);
 function markRead(id) { const a = state.announcements.find(x => x.id === id); if (a && !a.readBy.includes(me().name)) a.readBy.push(me().name); }
-function audienceLabel(a) { if (a.audience?.members?.length) return `指定成員：${a.audience.members.join('、')}`; const r = a.audience?.roles || [], f = a.audience?.families || []; return `${r.length ? r.join('、') : '全體成員'}${f.length ? `（${f.join('、')}）` : ''}`; }
-function audienceMembers(aud) { aud = aud || { roles: [], families: [] }; if (aud.members?.length) return [...aud.members]; return state.members.filter(m => !m.left && activeIds(m).some(i => (!aud.roles.length || aud.roles.some(r => i.roles.includes(r))) && (!aud.families.length || aud.families.includes(i.family)))).map(m => m.name); }
+function audienceLabel(a) { if(Array.isArray(a.audience?.members))return `指定成員：${a.audience.members.join('、')||'0 位'}`; const r = a.audience?.roles || [], f = a.audience?.families || []; return `${r.length ? r.join('、') : '全體成員'}${f.length ? `（${f.join('、')}）` : ''}`; }
+function audienceMembers(aud) { aud = aud || { roles: [], families: [] }; if(Array.isArray(aud.members))return [...aud.members]; return state.members.filter(m => !m.left && activeIds(m).some(i => (!aud.roles.length || aud.roles.some(r => i.roles.includes(r))) && (!aud.families.length || aud.families.includes(i.family)))).map(m => m.name); }
 function makeDelivery(names) { return { at: NOW_SHORT, sent: names.filter(n => !DEMO_BOUNCE[n]), failed: names.filter(n => DEMO_BOUNCE[n]).map(n => ({ name: n, email: memberByName(n)?.email || '', reason: DEMO_BOUNCE[n] })), retried: [] }; }
 /* M3-T6：管理者查看寄送失敗並重試；只重寄失敗的人 */
 function retryDelivery(id) { if (!isManager()) return; const a = state.announcements.find(x => x.id === id), d = a?.delivery; if (!d || !d.failed.length) return; const names = d.failed.map(f => f.name); d.retried.push({ at: stamp(), by: me().name, names }); d.sent.push(...names); d.failed = []; render(); toast(`已重新寄送給 ${names.length} 位`); }
@@ -834,11 +837,15 @@ $('drawerScrim').addEventListener('click', closeDrawer);
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('confirm').classList.contains('open')) return closeConfirm(); if (!$('drawer').hidden) return closeDrawer(); if ($('modal').classList.contains('open')) { if (modalGuard) modalGuard(); else closeModal(); } });
 
 /* ===================== domain actions (used by UI and by the stage builder) ===================== */
-function doSubmitFamily(round, family, by) {
-  const prev = state.submissions[round][family], ids = famRound(family, round).filter(l => willSubmit(l, round) && !prev?.ids.includes(l.id)).map(l => l.id);
-  /* 已送出的家別之後補送（例如初驗補驗通過後補送總驗）：附加到原送件，保留補送紀錄 */
-  if (prev) { prev.ids.push(...ids); (prev.added = prev.added || []).push({ at: NOW_SHORT, by: by || parentOf(family), ids }); return ids.length; }
-  state.submissions[round][family] = { at: NOW_SHORT, by: by || parentOf(family), ids };
+function doSubmitFamily(round,family,by) {
+  if(state.resultsPublished[round])return 0;
+  const prev=submission(round,family), ids=famRound(family,round).filter(l=>willSubmit(l,round)&&!prev?.ids.includes(l.id)).map(l=>l.id);
+  if(!ids.length)return 0;
+  state.submissionSnapshots ||= {}; state.submissionSnapshots[round] ||= {};
+  const snap={at:NOW_SHORT,by:by||parentOf(family),items:ids.map(id=>({id,files:clone(lessonById(id).files),revision:round==='總驗'?clone(revisionOf(id)):null,feedback:clone(feedbackOf(id,round==='總驗'?undefined:isRemedial(round)?remedialRounds().find(x=>x.round===round)?.sources?.[id]:round))}))};
+  (state.submissionSnapshots[round][family] ||= []).push(snap);
+  if(prev){prev.ids.push(...ids);(prev.added ||= []).push({at:NOW_SHORT,by:snap.by,ids:[...ids]});}
+  else state.submissions[round][family]={at:NOW_SHORT,by:snap.by,ids:[...ids]};
   return ids.length;
 }
 /* M2：每份教案至少 1 位驗收者、沒有上限；自動分配補到每份 n 人，總驗先沿用初驗的驗收者。
@@ -846,7 +853,7 @@ function doSubmitFamily(round, family, by) {
    受「不驗本人、不驗同家」限制而做不到時，也會把差距降到最小）。手動調整過的教案不會被移動。 */
 function loadMap(round) { const load = Object.fromEntries(reviewerPool().map(x => [x, 0])); roundLessons(round).forEach(l => assignedNames(l, round).forEach(x => { if (x in load) load[x]++; })); return load; }
 function loadSpread(round) { const v = Object.values(loadMap(round)); return v.length ? { max: Math.max(...v), min: Math.min(...v), total: v.reduce((a, b) => a + b, 0), n: v.length } : { max: 0, min: 0, total: 0, n: 0 }; }
-const movable = (round, l, name) => !assignment(round, l.id)?.manual && !recordOf(round, l.id, name)?.submitted && !recordOf(round, l.id, name)?.draftSavedAt;
+const movable = (round, l, name) => !state.taskAccess?.[round]?.[l.id]?.length && !(assignment(round,l.id)?.reused||[]).includes(name) && !assignment(round, l.id)?.manual && !recordOf(round, l.id, name)?.submitted && !recordOf(round, l.id, name)?.draftSavedAt;
 function balanceAssign(round) {
   const load = loadMap(round), arr = roundLessons(round); let moved = 0;
   const canGive = (from, to) => arr.find(l => { const rs = assignedNames(l, round); return rs.includes(from) && !rs.includes(to) && !autoAvoid(l, to) && movable(round, l, from); });
@@ -866,21 +873,22 @@ function balanceAssign(round) {
   }
   return moved;
 }
-function autoAssign(round, n = 2) {
-  const pool = reviewerPool(), load = loadMap(round);
-  let changed = 0;
-  // 先處理可選的驗收者最少的教案，避免最後只剩衝突的人
-  const order = [...roundLessons(round)].sort((a, b) => pool.filter(x => !autoAvoid(a, x)).length - pool.filter(x => !autoAvoid(b, x)).length || a.id - b.id);
-  order.forEach(l => {
-    if (assignment(round, l.id)?.manual) return;
-    const before = assignedNames(l, round); let cur = [...before];
-    if (round === '總驗' && !cur.length) { cur = (assignment('初驗', l.id)?.reviewers || []).filter(x => pool.includes(x) && !reviewConflict(l, x).length); cur.forEach(x => load[x]++); }
-    const need = n - cur.length;
-    if (need > 0) { const add = pool.filter(x => !cur.includes(x) && !autoAvoid(l, x)).sort((x, y) => load[x] - load[y] || pool.indexOf(x) - pool.indexOf(y)).slice(0, need); add.forEach(x => load[x]++); cur = [...cur, ...add]; }
-    if (cur.join() !== before.join()) { state.assign[round][l.id] = { reviewers: cur, version: assignment(round, l.id)?.version || stdCurrent(round).version }; changed++; }
+function autoAssign(round,n=2) {
+  const pool=reviewerPool(),load=loadMap(round);let changed=0;
+  const order=[...roundLessons(round)].sort((a,b)=>pool.filter(x=>!autoAvoid(a,x)).length-pool.filter(x=>!autoAvoid(b,x)).length||a.id-b.id);
+  order.forEach(l=>{
+    if(assignment(round,l.id)?.manual || (state.assignPublished[round] && assignedNames(l,round).length))return;
+    const before=assignedNames(l,round);let cur=[...before];
+    if(!cur.length && (isRemedial(round)||round==='總驗')){
+      const source=isRemedial(round)?remedialRounds().find(x=>x.round===round)?.sources?.[l.id]||'初驗':latestInit(l);
+      cur=assignedNames(l,source).filter(x=>pool.includes(x)&&!autoAvoid(l,x)).slice(0,n);cur.forEach(x=>load[x]++);
+    }
+    const need=Math.max(0,n-cur.length);
+    const add=pool.filter(x=>!cur.includes(x)&&!autoAvoid(l,x)).sort((x,y)=>load[x]-load[y]||pool.indexOf(x)-pool.indexOf(y)).slice(0,need);
+    add.forEach(x=>load[x]++);cur.push(...add);
+    if(cur.join()!==before.join()){state.assign[round][l.id]={reviewers:cur,version:versionFor(l,round),reused:isRemedial(round)?cur.filter(n=>assignedNames(l,remedialRounds().find(x=>x.round===round)?.sources?.[l.id]||'初驗').includes(n)):[]};changed++;}
   });
-  balanceAssign(round);
-  return changed;
+  if(!state.assignPublished[round])balanceAssign(round);return changed;
 }
 function reuseInitialAssignment() {
   let n = 0;
@@ -904,13 +912,13 @@ function completeReview(round, l, name, k = 0) {
   }
 }
 function publishTasks(round, by = '組長阿凱') {
-  state.assignSaved[round] = true; state.assignPublished[round] = true; state.publishedAt[round] = NOW_SHORT;
-  const audience = { roles: ['驗收者'], families: [] };
+  state.assignSaved[round] = true; state.assignPublished[round] = true; state.publishedAt[round] = NOW_SHORT; f07ReleaseAssignments(round,null,false);
+  const audience = {roles:[],families:[],members:uniq(roundLessons(round).flatMap(l=>assignedNames(l,round)))};
   state.announcements.unshift({ id: state.nextAnnouncementId++, title: `27 冬${round}開始：驗收任務已開放`, date: NOW.slice(0, 10), body: `${round}驗收分配已完成，驗收者請到「我的驗收任務」查看被分配的教案。`, audience, action: { type: 'review', round }, readBy: [by], delivery: makeDelivery(audienceMembers(audience)) });
 }
 function publishResults(round, by = '組長阿凱') {
   state.resultsPublished[round] = true; state.publishedAt[round + '結果'] = NOW_SHORT;
-  const annId = state.nextAnnouncementId, audience = { roles: ['撰寫者', '家長'], families: round === R2 ? uniq(roundLessons(R2).map(l => l.family)) : [] };
+  const annId=state.nextAnnouncementId,audience={roles:[],families:[],members:f07ResultRecipients(round)};
   state.announcements.unshift({ id: state.nextAnnouncementId++, title: `27 冬${round}結果公告`, date: NOW.slice(0, 10), body: `${round}結果已確認，撰寫者請到「我的驗收任務」查看回饋；家長可在「家內教案」查看本家結果。`, audience, action: { type: 'result', round }, readBy: [by], delivery: makeDelivery(audienceMembers(audience)) });
   recordFirstPublication(round, by, annId);
 }
@@ -976,7 +984,7 @@ function setStage(stage) {
   }
   if (at('final')) {
     /* 初驗補驗與總驗同時進行：01/12 開補驗輪，電光、利稻各一份 */
-    setClock('01/12 09:00'); state.remedial = { at: '01/12 09:00', by: '組長阿凱', ids: [3, 8], source: '初驗' };
+    setClock('01/12 09:00'); state.remedial = { round:R2, at:'01/12 09:00', by:'組長阿凱', ids:[3,8], source:'初驗', sources:{3:'初驗',8:'初驗'} };
     setClock('01/13 10:00'); doSubmitFamily(R2, '電光', '電光家長'); doSubmitFamily(R2, '利稻', '林小明');
     setClock('01/13 12:00'); autoAssign(R2, 2); publishTasks(R2);
     setClock('01/14 19:00');
@@ -1063,7 +1071,7 @@ ROUTES.family = function () {
   const visible = rows.filter(l => !ctx.isParent || ui.fphase === 'all' || planPhase(l, round) === ui.fphase);
   const included = all.filter(l => willSubmit(l, round)), excluded = all.filter(l => planPhase(l, round) === 'excluded');
   const late = sub && !state.resultsPublished[round] && isLive(round) && !f01Gate('submit', round) ? all.filter(l => willSubmit(l, round) && !isSubmitted(l, round)) : [];
-  const roundOpen = round === '初驗' || (round === R2 ? !!state.remedial : !!state.resultsPublished['初驗']);
+  const roundOpen = round === '初驗' || (isRemedial(round) ? !!remedialRounds().find(x=>x.round===round) : !!state.resultsPublished['初驗']);
   const writeBtn = ctx.canWrite ? `<button class="btn primary" onclick="openUpload({entry:'family'})">＋ 上傳教案</button>` : '';
   const famSwitch = m.families.length > 1 ? `<div class="seg" role="group" aria-label="切換家別">${m.families.map(f => `<button class="${f === ctx.f ? 'on' : ''}" onclick="ui.familyView='${f}';renderMain()">${f}家</button>`).join('')}</div>` : '';
   let banner;
@@ -1290,7 +1298,7 @@ ROUTES.tasks = function () {
   if (!roundsOn().includes(ui.taskRound)) ui.taskRound = activeRound();
   const m = me(), round = ui.taskRound, sections = [];
   if (has('撰寫者')) {
-    const mine = currentLessons().filter(l => l.author === m.name && (round !== R2 || inR2(l)));
+    const mine = currentLessons().filter(l => l.author === m.name && (!isRemedial(round) || inRound(l,round)));
     const rows = mine.map(l => {
       const sub = isSubmitted(l, round), scope = scopeOf(l, round), pub = publishedResult(l, round), fb = feedbackOf(l.id, isInit(round) ? round : undefined).filter(f => !f.comment), pend = fb.filter(f => f.status === '待處理').length;
       const status = scope === 'excluded' ? chip('不參與驗收', 'locked') : sub ? chip('已送出', 'done') : chip('尚未送出', 'idle');
@@ -1302,7 +1310,7 @@ ROUTES.tasks = function () {
   }
   if (has('驗收者')) {
     const open = state.assignPublished[round];
-    const tasks = currentLessons().filter(l => isSubmitted(l, round) && assignedNames(l, round).includes(m.name));
+    const tasks = currentLessons().filter(l => isSubmitted(l, round) && f07ReleasedNames(l,round).includes(m.name));
     const done = tasks.filter(l => recordOf(round, l.id, m.name)?.submitted).length, drafting = tasks.filter(l => taskStatus(round, l.id, m.name)[0] === '驗收中').length;
     const blocked = tasks.filter(l => !recordOf(round, l.id, m.name)?.submitted && reviewConflict(l, m.name).length).length;
     const body = !open ? `<div class="banner locked" style="margin:16px 18px"><b>${round}驗收任務尚未開放</b><p>尚無驗收任務。</p></div>` : `<div class="metrics" style="padding:14px 18px 0;margin:0 0 14px"><div class="metric"><small>待驗收</small><b>${tasks.length - done - drafting - blocked}<span> 份</span></b></div><div class="metric"><small>驗收中（已暫存）</small><b>${drafting}<span> 份</span></b></div><div class="metric"><small>已完成</small><b>${done}<span> 份</span></b><div class="trend">本輪共 ${tasks.length} 份</div></div></div><p class="small muted" style="margin:0 18px 12px">結果鎖定前、驗收截止前可修改。</p><div class="tbl flat" style="border-width:1px 0 0;border-radius:0"><table><thead><tr><th>教案</th><th>家別</th><th>檔案</th><th>任務狀態</th><th></th></tr></thead><tbody>${tasks.map(l => {
@@ -1320,7 +1328,7 @@ ROUTES.tasks = function () {
 /* ---------- author: result & feedback ---------- */
 const FB_STATUS = ['待處理', '部分修改', '已修改', '不修改'];
 function openAuthorLesson(id, round) {
-  const l = lessonById(id), pub = publishedResult(l, round), fb = feedbackOf(id, isInit(round) ? round : undefined), canEdit = isInit(round) && pub && !isSubmitted(l, '總驗') && !(round === '初驗' && inR2(l) && isSubmitted(l, R2));
+  const l = lessonById(id), pub = publishedResult(l, round), fb = feedbackOf(id, isInit(round) ? round : undefined), canEdit = isInit(round) && pub && !isSubmitted(l, '總驗') && !remedialRounds().some(x=>x.sources?.[id]===round && isSubmitted(l,x.round));
   const items = isInit(round) && pub ? (fb.length ? fb.map(f => `<div class="feedback-item"><div class="row between" style="align-items:flex-start"><div><b>${esc(f.criterion)}</b> ${feedbackSource(l, f, isInit(round) ? round : undefined) ? chip(feedbackSource(l, f, isInit(round) ? round : undefined), 'idle', 1) : ''}<div style="margin-top:4px">${esc(f.text)}</div></div>${f.comment ? '' : chip(f.status, f.status === '已修改' ? 'done' : f.status === '待處理' ? 'active' : f.status === '不修改' ? 'locked' : 'info', 1)}</div>${!f.comment && canEdit ? `<div class="row wrap" style="margin-top:10px"><select class="ctl" onchange="setFb(${id},${f.id},this.value,'${round}')" aria-label="處理狀態">${FB_STATUS.map(s => `<option ${s === f.status ? 'selected' : ''}>${s}</option>`).join('')}</select>${['部分修改', '不修改'].includes(f.status) ? `<input class="ctl grow" style="flex:1" placeholder="${f.status === '不修改' ? '請說明不修改的原因（必填）' : '請說明已修改與尚未修改的部分（必填）'}" value="${esc(f.reason)}" oninput="setFbReason(${id},${f.id},this.value,'${round}')">` : ''}</div>` : f.reason ? `<div class="small muted" style="margin-top:6px">處理說明：${esc(f.reason)}</div>` : ''}</div>`).join('') : '<p class="muted">這份教案沒有需要處理的回饋。</p>') : isInit(round) ? '<div class="banner locked"><b>結果尚未公告</b><p>教案組發布結果公告後，這裡會顯示驗收結果與回饋。</p></div>' : '';
   const final = round === '總驗' ? (pub ? `<div class="banner ${pub === '通過' ? 'done' : 'alert'}"><b>總驗結果：${pub}</b><p>${pub === '通過' ? `這份教案已歸檔並收錄到教案檢索。` : '請依教案組的補驗通知處理。'}</p></div>` : `<div class="banner locked"><b>${isSubmitted(l, '總驗') ? '總驗驗收中' : '尚未送出總驗'}</b><p>${isSubmitted(l, '總驗') ? '總驗修改版已隨家長送出鎖定。' : '請到「家內教案 → 總驗」按「上傳總驗修改版」：教案紙、投影片必填，學習單選填。'}</p></div>`) : '';
   openModal(`<div class="dh"><div><small>${state.term}・${round}・${l.family}家</small><b>${esc(l.title)}</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db"><div class="metrics" style="grid-template-columns:1fr 1fr"><div class="metric"><small>驗收結果</small><b style="font-size:20px">${pub || (isSubmitted(l, round) ? '驗收中' : '尚未送出')}</b></div><div class="metric"><small>${round}送出</small><b style="font-size:20px">${isSubmitted(l, round) ? submission(round, l.family).at : '—'}</b></div></div>${final}${items ? `<div class="flabel" style="margin-top:4px">${round}回饋（回饋標示驗收者 1／2，不顯示姓名與分數）</div>${items}` : ''}${canEdit ? '<p class="small muted">處理狀態會提供給總驗驗收者回顧；送出總驗後就不能再改。</p>' : ''}</div><div class="df">${finalEligible(l) && !isSubmitted(l, '總驗') && l.author === me().name ? `<button class="btn" onclick="closeModal();openRevision(${id})">上傳總驗修改版</button>` : ''}<button class="btn primary" onclick="closeModal();renderMain()">完成</button></div>`, 'md');
@@ -1400,7 +1408,7 @@ function docPreview(l, round) {
   return `<div class="pdf"><div class="small muted">${round}送出版本・${sub ? sub.at : ''}</div><h3>${esc(l.title)}</h3><div class="small">撰寫者：${esc(l.author)}　家別：${l.family}　${info(l)}</div><p style="margin:12px 0 4px"><b>課程目標</b></p><div class="ln w8"></div><div class="ln w6"></div><p style="margin:12px 0 4px"><b>課程流程</b></p><div class="ln"></div><div class="ln w8"></div><div class="ln w4"></div><div class="ln w6"></div><div class="ln"></div><p style="margin:12px 0 4px"><b>附錄</b></p><div class="ln w6"></div>${round === '總驗' ? `<p class="small" style="margin-top:14px">${l.files.slides ? chip('投影片已附', 'done', 1) : chip('投影片未附', 'alert', 1)}</p>` : ''}</div>`;
 }
 function revisionPanel(l) {
-  const r = revisionOf(l.id), sub1 = submission('初驗', l.family);
+  const r = f07SnapshotFor(l.id,'總驗')?.revision || revisionOf(l.id), sub1 = submission('初驗', l.family);
   const f = (label, file, kind) => file ? `<li><span class="ftag">${label}</span><button class="link-file" onclick="previewFile(${l.id},'${kind}')">${esc(file.name)}</button><small>${esc(file.size || '')}</small></li>` : '';
   return `<div class="rev-box"><div class="flabel" style="margin-top:0">總驗送出的檔案</div><ul class="file-list">${r?.plan ? f('教案紙・總驗版本', r.plan, '教案紙') : '<li><span class="ftag">教案紙</span><span class="small alert-t">未上傳</span></li>'}<li><span class="ftag">初驗版本</span><button class="link-file" onclick="previewFile(${l.id},'教案紙（初驗版本）')">初驗送出的教案紙</button><small>${sub1 ? sub1.at : ''}</small></li>${r?.slides ? f('投影片', r.slides, '投影片') : l.files.slides ? `<li><span class="ftag">投影片</span><button class="link-file" onclick="previewFile(${l.id},'投影片')">投影片</button></li>` : '<li><span class="ftag">投影片</span><span class="small alert-t">未附（必填）</span></li>'}${(r?.worksheets || []).map(w => f('學習單', w, '學習單')).join('') || '<li><span class="ftag">學習單</span><span class="small muted">未附（選填）</span></li>'}</ul>${r?.note ? `<div class="flabel">作者的修改說明</div><p class="small" style="margin:0">${esc(r.note)}</p>` : ''}<p class="small muted" style="margin:10px 0 0">學習單和教案紙一起判定，不另外給結果。</p></div>`;
 }
@@ -1429,7 +1437,7 @@ function completeInitial(id) {
 }
 function openFinal(l) {
   currentFinalId = l.id;
-  const name = me().name, rec = recordOf('總驗', l.id, name) || {}, readonly = ws.locked, std = stdVersion('總驗', versionFor(l, '總驗')), dis = readonly ? 'disabled' : '', fb = feedbackOf(l.id).filter(f => !f.comment);
+  const name = me().name, rec = recordOf('總驗', l.id, name) || {}, readonly = ws.locked, std = stdVersion('總驗', versionFor(l, '總驗')), dis = readonly ? 'disabled' : '', fb = (f07SnapshotFor(l.id,'總驗')?.feedback || feedbackOf(l.id)).filter(f => !f.comment);
   const imp = fb.length ? fb.map(f => `<div class="feedback-item"><div class="row between" style="align-items:flex-start"><div><b>${esc(f.criterion)}</b> ${feedbackSource(l, f) ? chip(feedbackSource(l, f) + '提出', 'idle', 1) : ''}<div style="margin-top:4px" class="small">${esc(f.text)}</div></div>${chip('作者：' + f.status, f.status === '已修改' ? 'done' : f.status === '待處理' ? 'active' : 'info', 1)}</div>${f.reason ? `<div class="small muted" style="margin-top:6px">作者處理說明：${esc(f.reason)}</div>` : ''}<div class="row" style="margin-top:8px"><span class="small muted">總驗確認</span><select class="ctl" data-imp="${f.id}" ${dis}><option value="">請選擇</option>${['已改善', '仍有問題', '接受部分修改說明', '接受不修改說明'].map(v => `<option ${rec.improvements?.[f.id] === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div></div>`).join('') : '<div class="banner done" style="margin:0"><b>初驗沒有需要追蹤的修改回饋</b><p>請直接進行教案紙與投影片檢核。</p></div>';
   const verdict = (key, label, allowNone) => { const v = rec[key] || (allowNone && !l.files.slides ? '未附' : ''); return `<section class="rv-sec" style="padding:12px 14px"><div class="row between"><h4 style="margin:0;font-size:15px">${label}</h4>${allowNone && !l.files.slides ? chip('未附', 'alert') : `<div class="rv-verdict" data-verdict="${key}">${['通過', '未通過'].map(x => `<button type="button" class="${v === x ? 'on ' : ''}${x === '通過' ? 'pass' : 'fail'}" ${dis} onclick="setVerdict(this,'${key}','${x}')">${x}</button>`).join('')}</div>`}</div><div data-reason="${key}" ${v === '未通過' ? '' : 'hidden'}><span class="rv-field">未通過原因（必填）</span><textarea class="ctl" id="rs_${key}" ${dis}>${esc(rec[key + 'Reason'] || '')}</textarea></div></section>`; };
   openModal(`<div class="dh"><div><small>${state.term}・總驗・${l.family}家</small><b>${esc(l.title)}</b></div><button class="x" onclick="tryCloseWorkspace()" aria-label="關閉">×</button></div><div class="db"><div class="split"><div>${docPreview(l, '總驗')}${revisionPanel(l)}</div><div id="rvForm" class="rv">${wsBanner(rec)}<div class="banner active"><b>總驗定位：確認初驗問題是否改善，並檢查實際上課用投影片</b><p>教案紙、投影片分別判定；未通過須填理由。</p></div><p class="rv-part">一、初驗改善追蹤</p>${imp}<p class="rv-part">二、投影片與教案紙檢核</p>${groupItems(std.items).map(([cat, items]) => `<section class="rv-sec"><div class="rv-head"><h4>${esc(cat)}</h4>${readonly ? '' : `<button class="link-btn" type="button" onclick="this.closest('.rv-sec').querySelectorAll('input').forEach(i=>i.checked=true);markDirty()">本區全部通過</button>`}</div><p class="rv-note">檢核清單供參考；請完成下方判定。</p><div class="rv-items">${items.map(it => `<label class="rv-item final"><input type="checkbox" data-check="${it.id}" ${rec.checks?.[it.id] ? 'checked' : ''} ${dis}><span>${esc(it.label)}</span><span></span></label>`).join('')}</div></section>`).join('')}<p class="rv-part">三、本輪驗收判定</p><div class="rv-grid">${verdict('plan', '教案紙判定')}${verdict('slides', '投影片判定', true)}</div><span class="rv-field">整體評語（會給作者看到，非必填）</span><textarea class="ctl" id="rvOverall" ${dis}>${esc(rec.overall || '')}</textarea></div></div></div><div class="df">${wsFoot()}</div>`, 'xl', { guard: tryCloseWorkspace });
@@ -1656,9 +1664,10 @@ function saveAssignOne(round, id) {
   if (iss.length) { $('arErr').textContent = iss.join('；'); return; }
   const prev = assignedNames(l, round), added = next.filter(n => !prev.includes(n)), removed = prev.filter(n => !next.includes(n));
   const apply = () => {
-    state.assign[round][id] = { reviewers: next, version: assignment(round, id)?.version || stdCurrent(round).version, manual: true };
+    state.assign[round][id] = { reviewers: next, version: versionFor(l,round), manual: true };
     removed.forEach(n => { if (state.records[round][id]) delete state.records[round][id][n]; });
     if (state.assignSkipped?.map?.[id]) delete state.assignSkipped.map[id];
+    if(state.assignPublished[round])f07ReleaseAssignments(round,[id]);
     closeModal(); renderMain();
     const w = assignWarns(l, next); if (w.length && !state.assignPublished[round]) { toast(`已套用；提醒：${w.join('、')}`); return; }
     toast(state.assignPublished[round] ? `已更新並通知${[...added.map(n => n + '（新任務）'), ...removed.map(n => n + '（取消）')].join('、') || '相關驗收者'}` : '已套用；完成所有調整後請按「儲存分配」');
@@ -1679,14 +1688,14 @@ function applyBatchAssign(round) {
     const next = mode === 'add' ? uniq([...assignedNames(l, round), ...ok]) : ok;
     if (bad.length) skipped.push({ l, iss: bad.map(n => `${n}（撰寫者本人）`) });
     ok.filter(n => sameFamily(l, n)).forEach(n => warned.push(`${l.title}：${n}（同家）`));
-    if (next.length) state.assign[round][l.id] = { reviewers: next, version: assignment(round, l.id)?.version || stdCurrent(round).version, manual: true };
+    if (next.length) state.assign[round][l.id] = { reviewers: next, version: versionFor(l,round), manual: true };
   });
   state.assignSkipped = skipped.length ? { round, map: Object.fromEntries(skipped.map(x => [x.l.id, x.iss])) } : null;
   ui.selAssign.clear(); closeModal(); renderMain();
   if (skipped.length || warned.length) confirmDialog({ title: skipped.length ? `已套用，${skipped.length} 份有略過的人` : '已套用，有同家驗收', body: `${skipped.length ? `<ul>${skipped.map(x => `<li><b>${esc(x.l.title)}</b>（${x.l.family}）：略過 ${x.iss.join('、')}</li>`).join('')}</ul>` : ''}${warned.length ? `<p class="small" style="margin:8px 0 4px"><b>提醒：以下是同家驗收</b>（可以儲存，表格會標示）</p><ul class="small">${warned.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}`, confirmLabel: '知道了', cancelLabel: null });
   else toast(`已套用到 ${picks.length ? '選取的教案' : ''}；完成所有調整後請按「儲存分配」`);
 }
-function autoFill(round) { const n = autoAssign(round, ui.autoN), sp = loadSpread(round); renderMain(); toast(`${n ? `已自動分配 ${n} 份（每份補到 ${ui.autoN} 人）` : `每份都已有 ${ui.autoN} 人以上`}，並平均分配：每人 ${sp.min}${sp.max !== sp.min ? `～${sp.max}` : ''} 份`); }
+function autoFill(round) { const n = autoAssign(round, ui.autoN), sp = loadSpread(round); renderMain(); if(state.assignPublished[round]){toast(`已自動分配 ${n} 份`);return;} toast(`${n ? `已自動分配 ${n} 份（每份補到 ${ui.autoN} 人）` : `每份都已有 ${ui.autoN} 人以上`}，並平均分配：每人 ${sp.min}${sp.max !== sp.min ? `～${sp.max}` : ''} 份`); }
 function doBalance(round) { const m = balanceAssign(round), sp = loadSpread(round); renderMain(); toast(m ? `已移動 ${m} 筆，現在每人 ${sp.min}${sp.max !== sp.min ? `～${sp.max}` : ''} 份` : '已經是最平均的分配（手動調整過的教案不會移動）'); }
 function loadBar(round, editable) {
   const load = loadMap(round), sp = loadSpread(round); if (!sp.total) return '';
@@ -1698,7 +1707,7 @@ function doReuse() { const n = reuseInitialAssignment(); renderMain(); toast(n ?
 function saveAssign(round) {
   const issues = roundIssues(round), missing = roundLessons(round).filter(l => !assignedNames(l, round).length);
   if (issues.length || missing.length) { confirmDialog({ title: issues.length ? `還有 ${issues.length} 份教案違反分配規則` : `還有 ${missing.length} 份教案沒有驗收者`, body: `<ul>${issues.map(x => `<li><b>${esc(x.l.title)}</b>：${x.issues.join('；')}</li>`).join('')}${missing.map(l => `<li><b>${esc(l.title)}</b>：至少要 1 位驗收者</li>`).join('')}</ul>`, confirmLabel: '回去調整', cancelLabel: null }); return; }
-  const warns = roundWarns(round), doSave = () => { ui.assignEditing = false; state.assignSaved[round] = true; state.assignSkipped = null; ui.selAssign.clear(); renderMain(); toast(`${round}分配已儲存，可以發布驗收任務`); };
+  const warns = roundWarns(round), doSave = () => { ui.assignEditing = false; state.assignSaved[round] = true; state.assignSkipped = null; ui.selAssign.clear(); if(state.assignPublished[round])f07ReleaseAssignments(round);renderMain(); toast(state.assignPublished[round]?`${round}分配已儲存`:`${round}分配已儲存，可以發布驗收任務`); };
   if (!warns.length) return doSave();
   confirmDialog({ title: `${warns.length} 份教案有同家驗收，仍要儲存？`, body: `<ul style="margin-top:0">${warns.map(x => `<li><b>${esc(x.l.title)}</b>：${x.warns.join('；')}</li>`).join('')}</ul><p class="small muted">同家驗收只提醒，不會擋下；確定沒問題就可以儲存。</p>`, confirmLabel: '仍要儲存', cancelLabel: '回去調整', onConfirm: doSave });
 }
@@ -1717,12 +1726,12 @@ function simulateOthers(round) { let n = 0; roundLessons(round).forEach((l, i) =
 
 /* ---------- ④ 結果與公告 ---------- */
 /* ---------- ④ 結果與公告（F07／M3：單筆或批次鎖定、解鎖更正、更正公告、發布紀錄、初驗補驗） ---------- */
-const canCorrect = (round, l) => isInit(round) && !isSubmitted(l, '總驗') && !(round === '初驗' && inR2(l));
-function correctBlockedWhy(round, l) { if (!isInit(round)) return ''; if (round === '初驗' && inR2(l)) return '已進入初驗補驗'; if (isSubmitted(l, '總驗')) return '已送出總驗'; return ''; }
+const canCorrect = (round,l) => isInit(round) && !isSubmitted(l,'總驗') && !remedialRounds().some(x=>x.ids.includes(l.id) && x.sources?.[l.id]===round);
+function correctBlockedWhy(round, l) { if (!isInit(round)) return ''; if (remedialRounds().some(x=>x.ids.includes(l.id) && x.sources?.[l.id]===round)) return '已進入初驗補驗'; if (isSubmitted(l, '總驗')) return '已送出總驗'; return ''; }
 function resultsPage(round) {
   const arr = roundLessons(round), R = id => resultOf(round, id), init = isInit(round), pub = state.resultsPublished[round];
   const setVals = arr.filter(l => R(l.id).value && !R(l.id).confirmed), stale = arr.filter(l => R(l.id).stale && !R(l.id).confirmed);
-  const locked = arr.filter(l => R(l.id).confirmed).length, allLocked = locked === arr.length;
+  const locked = arr.filter(l => R(l.id).confirmed).length, allLocked = locked === arr.length && (pub || f07FormalResultReady(round));
   const unlocked = arr.filter(l => R(l.id).unlocked), pending = arr.filter(l => R(l.id).confirmed && R(l.id).pendingCorrection);
   const selectable = arr.filter(l => !R(l.id).confirmed).map(l => l.id);
   const cell = l => assignedNames(l, round).map((n, i) => { const r = recordOf(round, l.id, n); const upd = r?.updatedAt ? `<small class="active-t">${r.updatedAt} 修改過</small>` : ''; return init ? `<div class="rv-res"><span>驗收者 ${i + 1}・${esc(n)}</span><b>${fmt(r?.score)}</b>${chip(r?.band || '—', bandOf(r?.score, stdVersion(round, versionFor(l, round)).scoring)[1], 1)}${upd}</div>` : `<div class="rv-res"><span>驗收者 ${i + 1}・${esc(n)}</span>教案紙 ${chip(r?.plan || '—', r?.plan === '通過' ? 'done' : 'alert', 1)} 投影片 ${chip(r?.slides || '—', r?.slides === '未通過' ? 'alert' : r?.slides === '通過' ? 'done' : 'idle', 1)}${upd}</div>`; }).join('');
@@ -1737,7 +1746,7 @@ function resultsPage(round) {
     pubBox = `<div class="banner done"><b>${round}結果已公告</b><p>公告於 ${state.publishedAt[round + '結果'] || ''}。撰寫者與家長看得到「通過／補驗」與回饋；分數與驗收者姓名不公開。${round === '總驗' ? '通過的教案已收錄到教案檢索。' : ''}</p></div>`;
     if (unlocked.length) pubBox += `<div class="banner active"><b>${unlocked.length} 份更正中</b></div>`;
     else if (pending.length) pubBox += `<div class="banner active"><b>${pending.length} 份結果已更正，尚未通知</b><button class="btn primary sm" style="margin-top:8px" onclick="openCorrectionPublish('${round}')">發布更正公告（${pending.length} 份）</button></div>`;
-    if (round === '初驗') pubBox += remedialBox(unlocked.length + pending.length > 0);
+    if (isInit(round)) pubBox += remedialBox(round);
   } else pubBox = allLocked ? `<div class="banner active"><b>全部結果已鎖定，可以公告</b><p>公告後撰寫者與家長才看得到結果${round === '初驗' ? '與回饋，撰寫者接著處理回饋並上傳總驗修改版' : ''}。</p><button class="btn primary sm" style="margin-top:8px" onclick="openAnnEditor('${round}','result')">發布${round}結果公告</button></div>` : `<div class="banner info"><b>設定每份教案的最終結果</b><p>全部結果鎖定後才能公告。</p></div>`;
   const pubs = state.publications[round];
   const pubLog = pubs.length ? `<div class="card" style="margin-top:16px;padding:0;overflow:hidden"><div class="card-head" style="padding:16px 18px 0"><div><div class="ct">發布紀錄</div></div></div><div class="tbl flat" style="border-width:1px 0 0;border-radius:0;margin-top:12px"><table><thead><tr><th>時間</th><th>類型</th><th>內容</th><th>發布者</th><th>Email 寄送</th></tr></thead><tbody>${pubs.map(p => { const a = state.announcements.find(x => x.id === p.annId), d = a?.delivery; return `<tr><td>${p.at}</td><td>${chip(p.kind, p.kind === '首次發布' ? 'done' : 'info', 1)}</td><td>${p.kind === '首次發布' ? `${p.count} 份結果` : p.items.map(i => `${esc(lessonById(i.id).title)}：${i.from} → ${i.to}`).join('<br>')}</td><td>${esc(p.by)}</td><td>${d ? `成功 ${d.sent.length}・<span class="${d.failed.length ? 'alert-t' : ''}">失敗 ${d.failed.length}</span>` : '—'}${a ? ` <button class="link small" onclick="openAnnFromPub(${a.id})">查看公告</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>` : '';
@@ -1817,26 +1826,27 @@ function openCorrectionPublish(round) {
   });
 }
 /* M3 Workflow 4–5：初驗公告為「補驗」的教案進入新的一輪初驗；第 1 輪的快照、評分、結果、公告不變 */
-const remedialCandidates = () => roundLessons('初驗').filter(l => { const r = resultOf('初驗', l.id); return r.confirmed && !r.pendingCorrection && r.publicValue === '補驗' && !inR2(l); });
-function remedialBox(busy) {
-  const c = remedialCandidates(), R = state.remedial;
-  if (!R) return c.length ? `<div class="banner info"><b>${c.length} 份教案的結果為補驗</b><button class="btn primary sm" style="margin-top:8px" ${busy ? 'disabled' : ''} onclick="openRemedial()">開啟初驗補驗（${c.length} 份）</button></div>` : '';
-  const add = c.length && !state.resultsPublished[R2] ? `<button class="btn sm" style="margin-top:8px" ${busy ? 'disabled' : ''} onclick="openRemedial(true)">加入初驗補驗（${c.length} 份）</button> ` : '';
-  return `<div class="banner info"><b>已開啟初驗補驗・${R.ids.length} 份</b><p>開啟於 ${R.at}（${esc(R.by)}）。</p>${add}<button class="btn sm" style="margin-top:8px" onclick="ui.adminTab='${R2}';ui.roundStep['${R2}']=null;renderMain()">前往初驗補驗</button></div>`;
+const remedialCandidates = (source='初驗') => roundLessons(source).filter(l=>{
+  const r=resultOf(source,l.id);return state.resultsPublished[source]&&r.confirmed&&!r.pendingCorrection&&r.publicValue==='補驗'&&latestInit(l)===source&&!isSubmitted(l,'總驗');
+});
+function remedialBox(source='初驗') {
+  const c=remedialCandidates(source),target=f07TargetRound();
+  const child=[...remedialRounds()].reverse().find(x=>Object.values(x.sources||{}).includes(source));
+  const action=c.length?`<button class="btn primary sm" onclick="openRemedial('${source}')">${target?'加入初驗補驗':'開啟初驗補驗'}（${c.length} 份）</button>`:'';
+  const view=child?`<button class="btn sm" onclick="ui.adminTab='${child.round}';ui.roundStep['${child.round}']=null;renderMain()">前往初驗補驗</button>`:'';
+  return action||view?`<div class="banner info">${action}${view}</div>`:'';
 }
-function openRemedial(adding) {
-  if (!isManager()) return;
-  const ls = remedialCandidates(); if (!ls.length) return;
-  confirmDialog({
-    sub: `${state.term}・初驗`, title: adding ? `把 ${ls.length} 份教案加入初驗補驗？` : `為 ${ls.length} 份教案開啟初驗補驗？`,
-    body: `<p style="margin-top:0">這些教案會進入新的一輪初驗，重新送件、分配與驗收；第 1 輪的結果與公告不會變動。</p><ul>${ls.map(l => `<li><b>${esc(l.title)}</b>・${l.family}家・${esc(l.author)}</li>`).join('')}</ul>`,
-    confirmLabel: adding ? '加入初驗補驗' : '開啟初驗補驗',
-    onConfirm: () => { if (!isManager()) return;
-      if (adding) state.remedial.ids.push(...ls.map(l => l.id));
-      else state.remedial = { at: stamp(), by: me().name, ids: ls.map(l => l.id), source: '初驗' };
-      ui.adminTab = R2; ui.roundStep[R2] = null; renderMain(); toast(`${adding ? '已加入' : '已開啟'}初驗補驗：${ls.length} 份`);
-    }
-  });
+function openRemedial(source='初驗') {
+  if(!isManager())return;if(typeof source!=='string')source='初驗';
+  const ls=remedialCandidates(source);if(!ls.length)return;const adding=!!f07TargetRound();
+  confirmDialog({sub:`${state.term}・${source}`,title:adding?`把 ${ls.length} 份教案加入初驗補驗？`:`為 ${ls.length} 份教案開啟初驗補驗？`,
+    body:`<p style="margin-top:0">這些教案會進入新的一輪初驗，重新送件、分配與驗收；第 1 輪的結果與公告不會變動。</p><ul>${ls.map(l=>`<li><b>${esc(l.title)}</b>・${l.family}家・${esc(l.author)}</li>`).join('')}</ul>`,
+    confirmLabel:adding?'加入初驗補驗':'開啟初驗補驗',onConfirm:()=>{
+      if(!isManager())return;const eligible=new Set(remedialCandidates(source).map(l=>l.id));const ids=ls.map(l=>l.id).filter(id=>eligible.has(id));if(!ids.length)return;
+      const target=f07TargetRound()||f07NewRound();
+      ids.forEach(id=>{if(!target.ids.includes(id)){target.ids.push(id);target.sources[id]=source;}});
+      ui.adminTab=target.round;ui.roundStep[target.round]=null;renderMain();
+    }});
 }
 
 /* ===================== 教案管理 ===================== */
@@ -2038,6 +2048,7 @@ function createTerm() {
   state.terms.unshift({ name, status: '現行期' });
   ROUNDS.forEach(r => { const c = clone(stdCurrent(r)); state.standards[r] = { versions: [{ ...c, version: 1, name: `${name}${r}評分標準`, source: `開期時沿用 ${old}`, adopted: NOW, by: '教案組管理帳號' }] }; state.stdDraft[r] = null; });
   state.term = name; state.members = [];
+  state.remedial=null;state.remedialRounds=[];state.submissionSnapshots={};state.taskAccess={};state.resultLog={初驗:[],總驗:[]};state.publications={初驗:[],總驗:[]};
   state.scope = { 初驗: {}, 總驗: {} }; state.submissions = { 初驗: {}, 總驗: {} }; state.assign = { 初驗: {}, 總驗: {} }; state.assignSaved = { 初驗: false, 總驗: false }; state.assignPublished = { 初驗: false, 總驗: false }; state.records = { 初驗: {}, 總驗: {} }; state.results = { 初驗: {}, 總驗: {} }; state.resultsPublished = { 初驗: false, 總驗: false };
   state.uploadLock = { locked: false, by: '教案組管理帳號', at: NOW };
   closeModal(); render(); toast(`已建立並切換到 ${name}；${old} 已轉為唯讀`);
@@ -2077,7 +2088,7 @@ const ANN_TEMPLATES = {
 function annText(key, round) {
   return {
     schedule: [`${state.term}${round}開始：驗收任務已開放`, `${round}驗收分配已完成，驗收者請到「我的驗收任務」查看被分配的教案。`],
-    result: [`${state.term}${round}結果公告`, round === R2 ? '' : round === '初驗' ? `初驗結果已確認。撰寫者請到「我的驗收任務」查看回饋並標記處理狀態，再到「家內教案 → 總驗」上傳總驗修改版（教案紙、投影片必填；學習單選填）；家長確認後整批送出總驗。` : `總驗結果已確認，通過的教案已收錄到教案檢索。撰寫者可在「我的驗收任務」查看結果；家長可在「家內教案」查看本家結果。`],
+    result: [`${state.term}${round}結果公告`, isRemedial(round) ? '' : round === '初驗' ? `初驗結果已確認。撰寫者請到「我的驗收任務」查看回饋並標記處理狀態，再到「家內教案 → 總驗」上傳總驗修改版（教案紙、投影片必填；學習單選填）；家長確認後整批送出總驗。` : `總驗結果已確認，通過的教案已收錄到教案檢索。撰寫者可在「我的驗收任務」查看結果；家長可在「家內教案」查看本家結果。`],
     remedial: [`${state.term}補驗通知`, '以下教案需要補驗，請相關撰寫者依回饋修改後，與家長確認重新送件的時間。'],
     general: ['', '']
   }[key];
@@ -2086,19 +2097,19 @@ let ann = null;
 function openAnnEditor(round, key) {
   round = round || activeRound();
   const tasksReady = state.assignSaved[round] && !state.assignPublished[round] && !roundIssues(round).length;
-  const arr = currentLessons().filter(l => isSubmitted(l, round)), resReady = arr.length && arr.every(l => resultOf(round, l.id).confirmed) && !state.resultsPublished[round];
+  const arr = currentLessons().filter(l => isSubmitted(l, round)), resReady = f07FormalResultReady(round);
   key = key || (tasksReady ? 'schedule' : resReady ? 'result' : 'general');
   const [title, body] = annText(key, round);
   ann = { round, key, title, body, roles: [...ANN_TEMPLATES[key].roles], families: key === 'result' && round === R2 ? uniq(roundLessons(R2).map(l => l.family)) : [], openTasks: key === 'schedule' && tasksReady, openResults: key === 'result' && !!resReady, tasksReady, resReady: !!resReady, email: true };
   renderAnnEditor();
 }
-function annRecipients() { return state.members.filter(m => !m.left && activeIds(m).some(i => (!ann.roles.length || ann.roles.some(r => i.roles.includes(r))) && (!ann.families.length || ann.families.includes(i.family)))); }
+function annRecipients(){const target=f07EditorRecipients();return target?state.members.filter(m=>!m.left&&target.includes(m.name)):state.members.filter(m=>!m.left&&activeIds(m).some(i=>(!ann.roles.length||ann.roles.some(r=>i.roles.includes(r)))&&(!ann.families.length||ann.families.includes(i.family))));}
 function renderAnnEditor() {
   const rc = annRecipients(), unconf = currentLessons().filter(l => isSubmitted(l, ann.round) && !resultOf(ann.round, l.id).confirmed).length;
   openModal(`<div class="dh"><div><small>${state.term}・先選輪次，再從常用模板開始調整</small><b>新增公告</b></div><button class="x" onclick="closeModal()" aria-label="關閉">×</button></div><div class="db">
     <span class="flabel">公告輪次</span><div class="seg" style="margin-bottom:14px">${roundsOn().map(r => `<button class="${r === ann.round ? 'on' : ''}" onclick="openAnnEditor('${r}')">${r}</button>`).join('')}</div>
     <span class="flabel">常用模板</span><div class="grid2" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">${Object.entries(ANN_TEMPLATES).map(([k, t]) => `<button class="card" style="text-align:left;padding:12px;margin:0;${k === ann.key ? 'border-color:var(--p900);background:var(--p100)' : ''}" onclick="openAnnEditor('${ann.round}','${k}')"><b style="display:block">${t.name}</b><span class="small muted">${t.desc}</span></button>`).join('')}</div>
-    <span class="flabel">公告對象</span><div class="pills" style="margin-bottom:8px"><button type="button" class="pill ${!ann.roles.length ? 'on' : ''}" onclick="ann.roles=[];renderAnnEditor()">全體成員</button>${ROLES.map(r => `<button type="button" class="pill ${ann.roles.includes(r) ? 'on' : ''}" aria-pressed="${ann.roles.includes(r)}" onclick="toggleAnnArr('roles','${r}')">${r}</button>`).join('')}</div><div class="pills sm" style="margin-bottom:8px"><span class="small muted" style="align-self:center">家別</span><button type="button" class="pill ${!ann.families.length ? 'on' : ''}" onclick="ann.families=[];renderAnnEditor()">全部家別</button>${FAMILIES.map(f => `<button type="button" class="pill ${ann.families.includes(f) ? 'on' : ''}" onclick="toggleAnnArr('families','${f}')">${f}</button>`).join('')}</div><div class="small muted" style="background:var(--b100);border-radius:8px;padding:8px 10px" aria-live="polite">預計 ${rc.length} 位成員會收到${rc.length ? `：${rc.map(m => m.name).join('、')}` : ''}</div>
+    <span class="flabel">公告對象</span>${f07EditorRecipients() ? '' : `<div class="pills" style="margin-bottom:8px"><button type="button" class="pill ${!ann.roles.length ? 'on' : ''}" onclick="ann.roles=[];renderAnnEditor()">全體成員</button>${ROLES.map(r => `<button type="button" class="pill ${ann.roles.includes(r) ? 'on' : ''}" aria-pressed="${ann.roles.includes(r)}" onclick="toggleAnnArr('roles','${r}')">${r}</button>`).join('')}</div><div class="pills sm" style="margin-bottom:8px"><span class="small muted" style="align-self:center">家別</span><button type="button" class="pill ${!ann.families.length ? 'on' : ''}" onclick="ann.families=[];renderAnnEditor()">全部家別</button>${FAMILIES.map(f => `<button type="button" class="pill ${ann.families.includes(f) ? 'on' : ''}" onclick="toggleAnnArr('families','${f}')">${f}</button>`).join('')}</div>`}<div class="small muted" style="background:var(--b100);border-radius:8px;padding:8px 10px" aria-live="polite">預計 ${rc.length} 位成員會收到${rc.length ? `：${rc.map(m => m.name).join('、')}` : ''}</div>
     <div class="hr"></div><label><span class="flabel">公告標題</span><input class="ctl full" id="annTitle" value="${esc(ann.title)}" oninput="ann.title=this.value"></label><label style="display:block;margin-top:12px"><span class="flabel">公告內容</span><textarea class="ctl" id="annBody" style="min-height:110px" oninput="ann.body=this.value">${esc(ann.body)}</textarea></label>
     <div class="hr"></div><span class="flabel">發布設定</span>
     <label class="check-label"><input type="checkbox" ${ann.email ? 'checked' : ''} onchange="ann.email=this.checked"> <span><b>寄送 Email 通知公告對象</b><br><span class="small muted">站內也會顯示未讀徽章；需要行動的公告會出現提醒條。</span></span></label>
@@ -2109,14 +2120,16 @@ function renderAnnEditor() {
 const arr0 = round => currentLessons().some(l => isSubmitted(l, round));
 function toggleAnnArr(k, v) { const a = ann[k], i = a.indexOf(v); i >= 0 ? a.splice(i, 1) : a.push(v); renderAnnEditor(); }
 function publishAnn() {
+  if(!isManager())return;
+  if(ann.openResults&&!state.resultsPublished[ann.round]&&!f07FormalResultReady(ann.round)){renderAnnEditor();return;}
   if (!ann.title.trim()) { $('annErr').textContent = '請填寫公告標題。'; return; }
   const n = annRecipients().length; if (!n) { $('annErr').textContent = '公告對象沒有任何成員，請調整角色或家別。'; return; }
   const openingTasks = ann.openTasks && ann.tasksReady && !state.assignPublished[ann.round], openingRes = ann.openResults && ann.resReady && !state.resultsPublished[ann.round];
-  if (openingTasks) { state.assignSaved[ann.round] = true; state.assignPublished[ann.round] = true; state.publishedAt[ann.round] = NOW_SHORT; }
+  if(openingTasks){state.assignSaved[ann.round]=true;state.assignPublished[ann.round]=true;state.publishedAt[ann.round]=NOW_SHORT;f07ReleaseAssignments(ann.round,null,false);}
   if (openingRes) { state.resultsPublished[ann.round] = true; state.publishedAt[ann.round + '結果'] = NOW_SHORT; }
   const action = openingTasks ? { type: 'review', round: ann.round } : (openingRes || (['result', 'remedial'].includes(ann.key) && state.resultsPublished[ann.round])) ? { type: 'result', round: ann.round } : null;
   const annId = state.nextAnnouncementId;
-  pushAnnouncement({ title: ann.title.trim(), body: ann.body.trim(), audience: { roles: [...ann.roles], families: [...ann.families] }, action, delivery: ann.email ? makeDelivery(annRecipients().map(m => m.name)) : null });
+  pushAnnouncement({ title: ann.title.trim(), body: ann.body.trim(), audience: f07EditorRecipients()?{roles:[],families:[],members:f07EditorRecipients()}:{roles:[...ann.roles],families:[...ann.families]}, action, delivery: ann.email ? makeDelivery(annRecipients().map(m => m.name)) : null });
   if (openingRes) recordFirstPublication(ann.round, me().name, annId);
   closeModal(); if (ui.route === 'admin-review') { ui.roundStep[ann.round] = null; render(); } else go('ann'); toast(`公告已發布給 ${n} 位成員${openingTasks ? '，驗收任務已開放' : ''}${openingRes ? '，結果已開放' : ''}${ann.email ? '，並排定 Email 通知' : ''}`);
 }
@@ -2178,7 +2191,7 @@ function f01Time(v) { return new Date(v).getTime(); }
 function f01Timezone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Taipei'; } catch (_) { return 'Asia/Taipei'; } }
 function f01Gate(kind, round = activeRound()) {
   if (!f01Ready()) return '本期時程尚未設定完成。';
-  if (round === R2) return '';
+  if (isRemedial(round)) return '';
   const key = (round === '初驗' ? 'initial' : 'final') + (kind === 'review' ? 'Review' : 'Submit');
   if (f01Now() >= f01Time(state.schedule[key])) return `${round}${kind === 'review' ? '驗收' : '送件'}已截止，目前不能${kind === 'review' ? '儲存或送出驗收' : '上傳、換檔或送件'}。`;
   return '';
@@ -2341,7 +2354,7 @@ createTerm = function () {
   state.stdDraft = { 初驗: null, 總驗: null };
   state.stdImport = { 初驗: { file: '', parsed: false, reviewed: false }, 總驗: { file: '', parsed: false, reviewed: false } };
   state.revised = {}; state.revisions = {}; state.publishedAt = {}; state.feedback = {};
-  state.announcements = []; state.bannerDismissed = {}; state.assignSkipped = null;
+  state.announcements = []; state.bannerDismissed = {}; state.assignSkipped = null; state.remedial=null;state.remedialRounds=[];state.submissionSnapshots={};state.taskAccess={};state.resultLog={初驗:[],總驗:[]};state.publications={初驗:[],總驗:[]};
   state.uploadLock = { locked: false, by: me().name, at: NOW };
   ui.selAssign.clear(); ui.selResults.clear(); ui.selLessons.clear(); ui.lterm = ''; ui.add = null;
   ui.stdView = 'current'; ui.familyView = null; ui.route = 'settings';
@@ -2351,15 +2364,15 @@ createTerm = function () {
 openUpload = function (opts) {
   const l = opts.edit && lessonById(opts.edit);
   if (l && !l.archived && l.term !== state.term) { f01Check({ term: l.term }); return; }
-  if ((l ? l.term === state.term : opts.entry !== 'archive') && !f01Check(null, 'submit')) return;
-  f01Base.openUpload(opts); up.f01Context = f01Context();
+  if ((l ? l.term === state.term : opts.entry !== 'archive') && !f01Check(null, 'submit',l?f07EditRound(l):activeRound())) return;
+  f01Base.openUpload(opts); if(up){up.f01Context=f01Context();up.f07Round=l?f07EditRound(l):activeRound();}
 };
 confirmUpload = function () {
-  if (!f01Check(up?.f01Context, up?.data.term === state.term ? 'submit' : null)) return;
+  if (!f01Check(up?.f01Context, up?.data.term === state.term ? 'submit' : null,up?.f07Round)) return;
   f01Base.confirmUpload();
 };
 saveEdit = function () {
-  if (!f01Check(up?.f01Context, lessonById(up.id)?.term === state.term ? 'submit' : null)) return;
+  if (!f01Check(up?.f01Context, lessonById(up.id)?.term === state.term ? 'submit' : null,up?.f07Round)) return;
   f01Base.saveEdit();
 };
 openSubmitFamily = function () { if (f01Check(null, 'submit', ui.familyRound)) f01Base.openSubmitFamily(); };
@@ -2370,7 +2383,7 @@ doSubmitFamily = function (...args) {
 openWorkspace = function (id, round) {
   const l = lessonById(id);
   if (!l || !f01Check({ term: l.term }, 'review', round)) return;
-  if (!has('驗收者') || !assignedNames(l, round).includes(me().name)) { toast('你沒有這份教案的驗收權限。'); return; }
+  if (!has('驗收者') || !f07ReleasedNames(l,round).includes(me().name)) { toast('你沒有這份教案的驗收權限。'); return; }
   f01Base.openWorkspace(id, round); if (ws) ws.f01Context = f01Context();
 };
 saveDraftWs = function (then) { if (ws && f01Check(ws.f01Context, 'review', ws.round)) f01Base.saveDraftWs(then); };
@@ -2436,6 +2449,64 @@ renderMain = function () {
   } else f01Base.renderMain();
 
 };
+/* Explicit follow-up decisions: generic remedial rounds, immutable submissions,
+   exact recipients and saved-task access. All data here is local fixture data. */
+function f07ResultRecipients(round) {
+  return correctionRecipients(roundLessons(round));
+}
+function f07EditorRecipients() {
+  if(!ann)return null;
+  if(ann.key==='result'||ann.openResults)return f07ResultRecipients(ann.round);
+  if(ann.key==='schedule'||ann.openTasks)return uniq(roundLessons(ann.round).flatMap(l=>assignedNames(l,ann.round)));
+  return null;
+}
+function f07ReleasedNames(l,round) {
+  if(!state.assignPublished[round])return [];
+  return state.taskAccess?.[round]?.[l.id] || [];
+}
+function f07ReleaseAssignments(round,ids=null,notify=true) {
+  state.taskAccess ||= {};const access=state.taskAccess[round] ||= {}, added=[];
+  (ids||roundLessons(round).map(l=>l.id)).forEach(id=>{
+    const l=lessonById(id),next=assignedNames(l,round),prev=access[id]||[];
+    next.filter(n=>!prev.includes(n)).forEach(n=>added.push(n));access[id]=[...next];
+  });
+  const names=uniq(added);if(notify&&names.length){
+    const [title,body]=annText('schedule',round);
+    pushAnnouncement({title,body,audience:{roles:[],families:[],members:names},action:{type:'review',round},delivery:makeDelivery(names)});
+  }
+}
+function f07FormalResultReady(round) {
+  const pending=remedialRounds().find(x=>x.round===round)?.ids||[];
+  if(pending.some(id=>!isSubmitted(lessonById(id),round)))return false;
+  const arr=roundLessons(round);return arr.length>0&&arr.every(l=>resultOf(round,l.id).confirmed)&&!state.resultsPublished[round];
+}
+function f07NewRound() {
+  const rounds=[...remedialRounds()],r={round:rounds.length?R2+' '+(rounds.length+1):R2,ids:[],sources:{},at:stamp(),by:me().name};
+  state.remedialRounds=rounds;state.remedialRounds.push(r);state.remedial=r;
+  for(const key of ['scope','submissions','assign','records','results','taskAccess'])state[key][r.round]={};
+  state.resultLog[r.round]=[];state.publications[r.round]=[];
+  for(const key of ['assignSaved','assignPublished','resultsPublished'])state[key][r.round]=false;
+  return r;
+}
+function f07TargetRound(){return [...remedialRounds()].reverse().find(r=>!state.resultsPublished[r.round]);}
+function f07SnapshotFor(id,round){
+  const l=lessonById(id);return (state.submissionSnapshots?.[round]?.[l.family]||[]).flatMap(x=>x.items).find(x=>x.id===id)||null;
+}
+/* Retry outcomes are injected only by tests; a failed recipient remains retryable. */
+retryDelivery=function(id){
+  if(!isManager())return;const a=state.announcements.find(x=>x.id===id),d=a?.delivery;if(!d?.failed.length)return;
+  const attempted=d.failed.map(x=>x.name),fail=new Set(state.deliveryRetryFailures||[]);
+  const succeeded=attempted.filter(n=>!fail.has(n));
+  d.sent=uniq([...d.sent,...succeeded]);d.failed=d.failed.filter(x=>fail.has(x.name));
+  d.retried.push({at:stamp(),by:me().name,names:attempted,succeeded,failed:d.failed.map(x=>x.name)});render();
+};
+const f07DocPreview=docPreview;
+docPreview=function(l,round){const snap=f07SnapshotFor(l.id,round);return f07DocPreview(snap?{...l,files:clone(snap.files)}:l,round);};
+
+function f07EditRound(l){const r=latestInit(l);return isRemedial(r)&&!state.resultsPublished[r]&&!isSubmitted(l,r)?r:'總驗';}
+setFb=function(id,fid,value,round='初驗'){if(f01Check(f01ModalContext,'submit',f07EditRound(lessonById(id))))return f01Base.setFb(id,fid,value,round);};
+setFbReason=function(id,fid,value,round='初驗'){if(f01Check(f01ModalContext,'submit',f07EditRound(lessonById(id))))return f01Base.setFbReason(id,fid,value,round);};
+
 f01DemoReset();
 const f07Fixture = new URLSearchParams(location.search).get('scenario') || 'result';
 f07SetStage(f07Fixture);

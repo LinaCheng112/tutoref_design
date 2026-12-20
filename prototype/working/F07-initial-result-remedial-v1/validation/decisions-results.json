@@ -1,0 +1,236 @@
+{
+  "artifact_sha256": "670ccd5f1cda9ea1fa5798f9fcc811c12fec310e9abf97e60f852105278b5ed9",
+  "checks": [
+    {
+      "name": "one pending correction excludes only itself",
+      "result": "Pass",
+      "basis": "F07-R15"
+    },
+    {
+      "name": "open round contains only stable candidates",
+      "result": "Pass",
+      "basis": "F07-R15"
+    },
+    {
+      "name": "source result cannot unlock after entering next round",
+      "result": "Pass",
+      "basis": "F07-R14"
+    },
+    {
+      "name": "default auto gives two eligible reviewers",
+      "result": "Pass",
+      "basis": "F05-R8/R9"
+    },
+    {
+      "name": "remedial prefers eligible source reviewers",
+      "result": "Pass",
+      "basis": "F05-R10"
+    },
+    {
+      "name": "new correction appends to open round",
+      "result": "Pass",
+      "basis": "F07-R16"
+    },
+    {
+      "name": "append preserves prior snapshot assignment and completed review",
+      "result": "Pass",
+      "basis": "F07-R16"
+    },
+    {
+      "name": "new lesson not implicitly submitted",
+      "result": "Pass",
+      "basis": "F04-R10"
+    },
+    {
+      "name": "new task hidden before assignment save",
+      "result": "Pass",
+      "basis": "F06-R4"
+    },
+    {
+      "name": "supplement creates new immutable snapshot batch",
+      "result": "Pass",
+      "basis": "F04-R9"
+    },
+    {
+      "name": "save releases only new assigned task with exact notification",
+      "result": "Pass",
+      "basis": "F05-R11/F08-R4"
+    },
+    {
+      "name": "saving again does not notify existing tasks again",
+      "result": "Pass",
+      "basis": "F08-R4"
+    },
+    {
+      "name": "balancing cannot move already released tasks",
+      "result": "Pass",
+      "basis": "F05-R11"
+    },
+    {
+      "name": "editing latest files does not mutate prior formal snapshots",
+      "result": "Pass",
+      "basis": "F04-R9"
+    },
+    {
+      "name": "result recipient preview is exact lesson authors and parents",
+      "result": "Pass",
+      "basis": "F08-R3"
+    },
+    {
+      "name": "unrelated same-family author excluded",
+      "result": "Pass",
+      "basis": "F07-R18"
+    },
+    {
+      "name": "result publication completes open remedial round",
+      "result": "Pass",
+      "basis": "F07-R11"
+    },
+    {
+      "name": "manual third initial round links its actual source",
+      "result": "Pass",
+      "basis": "F07-R21"
+    },
+    {
+      "name": "manual fourth round preserves second and third histories",
+      "result": "Pass",
+      "basis": "F07-R21"
+    },
+    {
+      "name": "consumed third-round source correction is blocked",
+      "result": "Pass",
+      "basis": "F07-R14"
+    },
+    {
+      "name": "all remedial versions bind first initial version",
+      "result": "Pass",
+      "basis": "F03-R7"
+    },
+    {
+      "name": "adopting latest standard cannot change remedial version",
+      "result": "Pass",
+      "basis": "F03-R7"
+    },
+    {
+      "name": "later remedial has no final cutoff",
+      "result": "Pass",
+      "basis": "F07-R12/F01"
+    },
+    {
+      "name": "existing remedial lesson can edit after final cutoff",
+      "result": "Pass",
+      "basis": "F07-R11/R12"
+    },
+    {
+      "name": "role loss excludes source reviewer from new remedial allocation",
+      "result": "Pass",
+      "basis": "F02-R7/F05-R10; DQ-005 unchanged"
+    },
+    {
+      "name": "single reviewer assignment can be saved",
+      "result": "Pass",
+      "basis": "F05-R8"
+    },
+    {
+      "name": "same-family manual selection warns but is allowed",
+      "result": "Pass",
+      "basis": "F05-R9"
+    },
+    {
+      "name": "typing alone is not auto saved",
+      "result": "Pass",
+      "basis": "F06-R1"
+    },
+    {
+      "name": "manual save persists draft",
+      "result": "Pass",
+      "basis": "F06-R1"
+    },
+    {
+      "name": "completed review can update before result lock",
+      "result": "Pass",
+      "basis": "F06-R1"
+    },
+    {
+      "name": "locked result keeps reviewer read only",
+      "result": "Pass",
+      "basis": "F07-R6"
+    },
+    {
+      "name": "public feedback identifies reviewers only by number",
+      "result": "Pass",
+      "basis": "F07-R23"
+    },
+    {
+      "name": "partial modification requires a reason without clearing draft",
+      "result": "Pass",
+      "basis": "F07-R24"
+    },
+    {
+      "name": "pending feedback warns without blocking draft save",
+      "result": "Pass",
+      "basis": "F07-R24"
+    },
+    {
+      "name": "confirmed pending feedback draft saves",
+      "result": "Pass",
+      "basis": "F07-R24"
+    },
+    {
+      "name": "parent submission warns about pending feedback",
+      "result": "Pass",
+      "basis": "F07-R24"
+    },
+    {
+      "name": "pending feedback does not block formal final submission",
+      "result": "Pass",
+      "basis": "F07-R24"
+    },
+    {
+      "name": "manual retry retains failed recipient and records result",
+      "result": "Pass",
+      "basis": "F08-R5"
+    },
+    {
+      "name": "already successful recipients not retried",
+      "result": "Pass",
+      "basis": "F08-R1"
+    },
+    {
+      "name": "empty exact recipient set is never broadcast",
+      "result": "Pass",
+      "basis": "F08-R3"
+    },
+    {
+      "name": "published final does not offer supplement",
+      "result": "Pass",
+      "basis": "F07-R19"
+    },
+    {
+      "name": "direct supplement after final publication is also rejected",
+      "result": "Pass",
+      "basis": "F07-R19"
+    },
+    {
+      "name": "new cycle clears active remedial rounds and snapshots",
+      "result": "Pass",
+      "basis": "F01-R3/F09"
+    },
+    {
+      "name": "old cycle retains remedial snapshot history",
+      "result": "Pass",
+      "basis": "F01/F04-R9"
+    },
+    {
+      "name": "no browser runtime errors",
+      "result": "Pass",
+      "basis": "runtime"
+    }
+  ],
+  "errors": [],
+  "environment": "Local Chrome + Python Playwright; synthetic fixtures, test-only clock overrides",
+  "limitations": [
+    "No live backend, real files, real mail, concurrency or durable storage verification",
+    "Working design not yet accepted; M4 and DQ-005 remain Open"
+  ]
+}

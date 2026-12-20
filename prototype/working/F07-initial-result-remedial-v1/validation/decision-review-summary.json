@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-20",
+  "rule_source": "DEC-F07-02",
+  "artifact_sha256": "670ccd5f1cda9ea1fa5798f9fcc811c12fec310e9abf97e60f852105278b5ed9",
+  "environment": "Local Chrome + Python Playwright; synthetic fixtures, test-only clock overrides",
+  "flow_checks": {
+    "passed": 57,
+    "total": 57
+  },
+  "decisions_checks": {
+    "passed": 45,
+    "total": 45
+  },
+  "integration_checks": {
+    "passed": 22,
+    "total": 22
+  },
+  "render_checks": {
+    "renders": 728,
+    "failures": 0,
+    "pageerrors": []
+  },
+  "local_links": {
+    "documents": 120,
+    "local_targets_checked": 508,
+    "missing": []
+  },
+  "anchors": {
+    "anchors_checked": 198,
+    "missing": []
+  },
+  "hashes": {
+    "build.py": "c9f736bab7c9b766b2295ca51304877733e1dcbf0ca3bde2ec84c38946a22405",
+    "decisions.py": "2c657c5ce84555038a780490647fe8ebc641e4e5d5f930de8b9cc3773e1acddf",
+    "decisions.js": "332ade8264705d01b1a2fbd5b8254b8a4a5c59898a0344437fec0987f2a7fc40",
+    "results_block.js": "6d23bf09be302831095060ee3c0d05e90ac48ce937ea2cdc0a0dabb2887484a6",
+    "validation/flow_checks.py": "064333ffcffee19be24d32215e127143b9a76b174616ffba85504319ca385a4b",
+    "validation/smoke_checks.py": "6f3d472519845136b4f469fb1e114a0977fdb4896e21e58b722953d138a046b6",
+    "validation/decisions_checks.py": "6f34e189484d346076debfaffea8a877feae55219937efab5d677f88482fcc2b",
+    "validation/integration_checks.py": "1834f31d93c093a7b513d2adad257e986a5edacc4cafed47d6faab14cdf6023a"
+  },
+  "baseline_master_sha256": "75bfa1a311aa40d67e212f967c9c788fd5455597639a50b0ef8993b122d5f244",
+  "protected_artifacts": "source/master/skills unchanged; accepted registry baseline unchanged",
+  "product_status": {
+    "working": "Pending design acceptance; no promotion",
+    "DQ-005": "Open; F02-B Blocked",
+    "M4": "Open; post-final-publication disposition Blocked",
+    "DQ-016": "Open; announcement retained this round"
+  },
+  "limitations": [
+    "No live backend, real files, real mail, concurrency or durable storage verification",
+    "Working design not yet accepted; M4 and DQ-005 remain Open",
+    "Desktop and 390px screenshots inspected; narrow sidebar issue inherited; no usability acceptance",
+    "No live backend, real mail, real file contents, concurrency, dev or production verification"
+  ],
+  "test_harness_note": "The added schedule-extension case first used a moving test clock tied to the edited deadline; fixed to a constant device time and rerun. Product artifact did not change for that harness fix.",
+  "tested_integration_script_sha256": "77648e11a915a162e3ac615b3d4f155e44b27eb78d321a936f6cfc49c6913b5f",
+  "metadata_correction": "The added schedule-extension case first used a moving test clock tied to the edited deadline; fixed to a constant device time and rerun. Product artifact did not change for that harness fix. After the pass, only that separate draft-save basis string was updated to F06-R1; original tested script hash retained."
+}

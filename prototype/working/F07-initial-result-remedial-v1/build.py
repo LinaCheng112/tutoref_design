@@ -400,5 +400,8 @@ rep("""  f01Base.closeModal();
   if (restore) {""", """  f01Base.closeModal(); f01ModalContext = null;
   if (restore) {""")
 
+import runpy
+src = runpy.run_path(str(HERE / 'decisions.py'))['apply'](src, HERE)
+
 path.write_text(src, encoding='utf-8')
 print('built', path)

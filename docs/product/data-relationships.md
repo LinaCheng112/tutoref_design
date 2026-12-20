@@ -12,7 +12,7 @@ Cycle
   ├─ Schedule
   ├─ AcceptanceCriteria
   ├─< LessonPlan
-  └─< Round (initial/final/remedial) [Baseline/Open]
+  └─< Round (initial/final/remedial) [F07 Confirmed scope; other Open]
         ├─ SubmissionSnapshot >─ LessonPlanVersion
         ├─ RubricVersion
         ├─< ReviewAssignment >─ Member(驗收者)
@@ -23,7 +23,7 @@ LessonPlan
   └─< Version / Attachment / FinalArchiveVersion
 ```
 
-`Round`、不可變送件快照、鎖定 rubric version、改派歷史、publication 與最終歸檔來源來自 v15/初始 Milestone Baseline。這不是資料庫 schema，也不表示全部仍適用。
+`Round`、快照與 publication 原來自 v15／初始 Milestone；本輪初驗多輪、不可變正式快照、首次初驗標準參照已依 F07／F04／F03 確認。改派歷史與最終歸檔的其他細節仍 Baseline/Open。這是概念關係，不是資料庫 schema。
 
 ## 已知規則
 
@@ -38,10 +38,10 @@ LessonPlan
 - 同期多家時，驗收者角色是每家一份或全期一份？
 - LessonPlan 的作者、家別、期別與版本模型為何？
 - 前一期資料全部保存、停止寫入、舊驗收 UI 暫時隱藏；公開教案檢索及收藏保留。`Confirmed · SRC-F01-REVIEW`；未來回看模型仍待定。
-- 初驗補驗是獨立的新 initial round、連結來源輪次並保留舊紀錄（Confirmed · F07-R10–R11）；實體 schema、更多補驗輪及 M4 模型仍 Open。
-- assignment 是固定 A/B、可變集合，或由輪次設定？
+- 初驗補驗是獨立的新 initial round、連結來源輪次並保留舊紀錄（Confirmed · F07-R10–R11）；更多補驗輪已由 DEC-F07-02 確認；各輪參照來源輪、首次初驗標準、不可變正式快照；實體 schema 與 M4 仍 Open。
+- assignment 為可調整集合，至少 1 位、自動預設 2 位（Confirmed · F05-R8）；其他 schema 留工程設計。
 - 初驗結果 publication 與公告須一起建立並避免重送重複（Confirmed · F07-R9）；通知派送與 transaction／重試狀態的後端設計仍需對接，不把單頁原型當已實作。
-- current file、送件快照、總驗快照與最終歸檔版的權威順序？
+- 最新草稿不改已送快照，各輪正式快照為該輪驗收來源（Confirmed · F04-R9）；最終歸檔版優先序仍待 M4／M5。
 
 ## 團本範圍
 

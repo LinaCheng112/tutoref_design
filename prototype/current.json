@@ -1,13 +1,13 @@
 {
   "current": {
-    "title": "目前設計基準：F01、團本與文案精簡",
-    "version": "prototype master 2026-12-20",
-    "contentCommit": "42f0c15",
-    "path": "master/prototype.html",
-    "sha256": "75bfa1a311aa40d67e212f967c9c788fd5455597639a50b0ef8993b122d5f244",
-    "scope": "完整產品原型；本輪主要修改 F01、團本身分與介面文案。其餘功能仍可能是 Baseline／Open。",
-    "status": "master 已接受（限接受紀錄範圍）",
-    "workflowNote": "F01 第 5 步設計接受已完成，可供第 6 步工程接手；工程實作／dev 測試／部署尚未宣稱完成。"
+    "title": "F07 初驗結果與多輪補驗：本輪工作副本",
+    "version": "F07 working v1 · DEC-F07-02",
+    "contentCommit": null,
+    "path": "working/F07-initial-result-remedial-v1/prototype.html",
+    "sha256": "670ccd5f1cda9ea1fa5798f9fcc811c12fec310e9abf97e60f852105278b5ed9",
+    "scope": "本輪初驗結果、多輪補驗、追加快照、分配與通知；F01–F09 明列聯動已同步。M4 與 DQ-005 仍 Open。已接受 master 保留作比較基準。",
+    "status": "working 待設計接受；不是 prototype master",
+    "workflowNote": "第 3–4 步：組員走查 working 與案例；第 5 步設計接受／升 master 尚未完成，工程與 dev 驗收另行進行。"
   },
   "baseline": {
     "title": "設計基準：prototype master 2026-12-20",
