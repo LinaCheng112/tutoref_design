@@ -44,4 +44,4 @@
 
 工作台／current.json 指向本 master；working 保留為來源快照。F07 builder 固定讀取已存在的 F01 working（含 hash 檢查）再套本輪 patch，避免對新 master 重複套用 F07。後續新設計另開 working，不能直接在此 master 探索。
 
-第 5 步設計接受完成，可進第 6 步工程接手。此次只升 prototype master；Git main／PR 合併與正式部署未獲授權，PR 保持未合併。
+第 5 步設計接受完成，可進第 6 步工程接手。本紀錄的升版授權僅涉及 prototype master；使用者後續另行授權「確認完 PR 描述無誤就可以合併」，Git main 的實際狀態見 [PR #4](https://github.com/LinaCheng112/tutoref_design/pull/4)。正式部署仍未授權，設計接受與合併不代表工程完成。

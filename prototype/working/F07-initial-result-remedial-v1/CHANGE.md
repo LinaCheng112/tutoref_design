@@ -1,6 +1,6 @@
 # F07 初驗結果與多輪補驗 working v1
 
-狀態：**已接受並升 prototype master 的來源 working**（2026-12-20，使用者明確指示）。[接受範圍](../../master/ACCEPTANCE.md) 僅限本輪；未合併、未部署。保留此 HTML 來源快照，不在這份已接受版本直接探索新設計。
+狀態：**已接受並升 prototype master 的來源 working**（2026-12-20，使用者明確指示）。[接受範圍](../../master/ACCEPTANCE.md) 僅限本輪；Git 合併狀態見 [PR #4](https://github.com/LinaCheng112/tutoref_design/pull/4)，尚未部署。保留此 HTML 來源快照，不在這份已接受版本直接探索新設計。
 
 ## 版本與來源
 
