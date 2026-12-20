@@ -5,11 +5,11 @@ description: Validate a Tutoref change through controlled role-and-state scenari
 
 # UX Validation & Handoff：確認做對，整理工程接手資料
 
-使用時機：已有畫面提案或 working，準備驗證／交付。已有交付包就更新；沒有就從 spec、CHANGE 與實際畫面建立，**不要求先有交付包才能驗證**。
+使用時機：已有畫面提案或 working，需要整理案例、執行走查或準備交付。依本輪請求選擇產出，不預設三件事全部執行；**不要求先有交付包才能驗證**。
 
 ## 驗證
 
-讀本輪 scope、跨功能影響摘要、相關 spec／案例／假資料與 [審查指引](../../docs/ui/critique-guide.md)。先提出有證據的 UX 問題、建議與理由，不只要求使用者找錯。需要原則時讀 [精簡索引](../feature-refinement-mentor/references/uiux/index.md) 和相關 Markdown，不預載百科。
+先讀本輪 scope、跨功能影響摘要及相關 spec。只整理案例時讀必要案例／fixture 定義，不啟動環境；執行走查時才載入實際假資料與 [審查指引](../../docs/ui/critique-guide.md)。走查時主動提出有證據的 UX 問題、建議與理由，不只要求使用者找錯。需要原則時讀 [精簡索引](../feature-refinement-mentor/references/uiux/index.md) 和相關 Markdown，不預載百科。
 
 依影響摘要選跨功能銜接及與改動相關的主要任務、權限、缺項／失敗及複雜資料情境；涉及寫入再看取消／重複／回復。每個 test case 記 **版本與環境、角色、前置資料、操作步驟、預期、實際結果／證據**。產品預期只取有來源的規則；Open 記 Blocked 或 Question，不由測試腳本反推定案。
 
@@ -17,9 +17,9 @@ description: Validate a Tutoref change through controlled role-and-state scenari
 
 ## 產出與交付
 
-1. 更新 [測試案例](../../docs/validation/test-cases.md) 的預期；本輪執行結果留一份紀錄，不在每份文件重貼同一結果。
-2. 完成 **一份 change package**：目的／範圍、Confirmed 規則與來源、working 版本／路徑、資料與例外、test cases／實際結果、Open／工程限制與下一步。規則全文指向 spec，畫面指向 working，避免複製三份。
-3. 告訴使用者工程師實際收到哪些檔案、哪些可開始實作、哪些只能先討論，以及待誰決定。可以先交付已確認部分，不必等整個 Fxx 全部定案。
+1. 整理案例時沿用 [測試案例](../../docs/validation/test-cases.md)，只有本輪規則／範圍改變才更新相應預期；結果未執行記未測。獲授權執行時，本輪結果留一份紀錄，不在每份文件重貼同一結果。
+2. 需要工程交付時才建立／更新 **一份 change package**：目的／範圍、Confirmed 規則與來源、working 版本／路徑、資料與例外、test cases／實際結果、Open／工程限制與下一步。規則全文指向 spec，畫面指向 working，避免複製三份。
+3. 交付時告訴使用者應交給工程師哪些檔案、哪些可開始實作、哪些只能先討論，以及待誰決定；未實際傳送不能聲稱工程師已收到。可以先交付已確認部分，不必等整個 Fxx 全部定案。
 4. commit／push 依已有授權；merge 與 master promotion 需各自符合授權和接受門檻。不得自行發送訊息給開發。
 
 具體格式見 [F01 交付包](../../docs/examples/change-package-F01.md) 與 [可照做的 test cases](../../docs/validation/F01-test-case-examples.md)。正式環境未測就明寫未測；已知產品阻擋不可用通過數掩蓋。

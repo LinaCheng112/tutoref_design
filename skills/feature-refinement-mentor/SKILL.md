@@ -29,7 +29,7 @@ description: Guide Tutoref requirement discussions from a feature name, Fxx ID, 
 
 純討論維持唯讀；看不到原型則先用可得資料分析並標示缺口，不假裝驗證完成。完整接手方式見 [三階段流程](../README.md)，真實交付見 [F01 交付包](../../docs/examples/change-package-F01.md)。
 
-查目前版本先讀 `prototype/current.json`；人類從 [團隊工作台](../../index.html) 開啟。使用者指定版本仍優先，並說明與推薦版本的差異。最新 working 不是已接受 master；文件 HEAD 不一定是原型內容版本。
+人類從 [團隊工作台](../../index.html) 開啟目前原型；使用者指定版本與推薦版本不同時說明差異。最新 working 不是已接受 master；文件 HEAD 不一定是原型內容版本。
 
 ## 協作角色與交接
 
@@ -38,6 +38,6 @@ description: Guide Tutoref requirement discussions from a feature name, Fxx ID, 
 ## 本輪停止點與檢核
 
 整理本階段產出時讀 [產出模板與 review checklist](references/output-guide.md)，輸出前依它自查；沿用既有紀錄，不載入其他 skills 的模板。共同讀取／驗證範圍依 [最小載入與停止點](../../docs/collaboration/ai-rules.md#先說這輪做到哪裡)。
-首輪交出現況、UX 建議與整批待決問題即等待回答；沒有修改授權不產生 working 或測試腳本。回答已確認問題時只補新差異，不從頭重查整個 repo。
+首輪交出現況、跨功能影響、UX 建議與整批待決問題；有待決問題就等回答，尚無設計授權則停在討論。已無阻擋且已有明確設計授權時交 Designer，不為套模板重問或等待。沒有修改授權不產生 working 或測試腳本。回答已確認問題時只補新差異，不從頭重查整個 repo。
 
 需了解 F01 跨功能分析的具體做法時，按需讀 [F01 例子](references/f01-dependencies.md)；其他功能不預載這份範例。

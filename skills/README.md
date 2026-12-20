@@ -8,7 +8,7 @@ AI 工作順序：**Mentor → Designer → Validation & Handoff**。使用者�
 |---|---|---|---|---|
 | 只有需求或想優化功能 | [Feature Refinement Mentor](feature-refinement-mentor/SKILL.md) | 功能名／spec 路徑 | 聊天中的範圍、跨功能影響、來源、Confirmed/Open、擬改流程 | 組員確認範圍並授權設計 |
 | 要看可操作畫面 | [Prototype & UI Designer](prototype-ui-designer/SKILL.md) | 沿用範圍與規則 | spec＋working HTML＋簡短 CHANGE | 有可驗證版本 |
-| 要確認結果、交工程 | [UX Validation & Handoff](ux-validation-handoff/SKILL.md) | spec、working、CHANGE | test cases＋結果＋一份 change package | 工程看得懂範圍、可重跑、知道阻擋 |
+| 要整理案例、確認結果或交工程 | [UX Validation & Handoff](ux-validation-handoff/SKILL.md) | spec、working、CHANGE | 按請求產出案例／結果；需交工程才整理一份 change package | 本輪案例可照做；交付時工程知道範圍、證據及阻擋 |
 | 任一階段來源互斥 | [Spec Reconciler](spec-reconciler/SKILL.md) | 互斥說法或路徑 | 一張衝突表；需追蹤才更新 DQ／spec | 回原階段，不另開固定關卡 |
 
 沒有交付包也能開始設計和驗證；由最後階段整理。不要每階段重寫一份 spec／交付包。真正權威：規則在 spec，畫面在 working，預期在 test case，本輪執行結果與工程入口在 change package。
@@ -25,7 +25,7 @@ Codex／Claude／純聊天共用相同 SKILL.md，實際載入見 [AI 規則](..
 
 ## 小題怎麼避免每次跑很久
 
-只要求釐清就先做 Mentor，主動讀主功能及相關 feature、追查上下游依賴，交出現況／影響／建議／整批問題後等回答；不自動做原型和完整驗證。已授權後才接著做下一階段。局部修正只重跑相關任務與必要回歸；涉及權限、資料與共用流程仍需足夠驗證。四個 skills 不是每次全部載入。
+只要求釐清就先做 Mentor，主動讀主功能及相關 feature、追查上下游依賴，交出現況／影響／建議／整批問題；有待決就等回答，尚未授權設計則停在討論，已無阻擋且明確授權就接著做；不自動做原型和完整驗證。已授權後才接著做下一階段。局部修正只重跑相關任務與必要回歸；涉及權限、資料與共用流程仍需足夠驗證。四個 skills 不是每次全部載入。
 
 AI 的 [產出模板與 review checklist](../docs/collaboration/skill-output-templates.md) 已備好；組員不用先填表。規則、畫面、案例、交付包各保留一份，不每一步重新寫一套。若覺得慢，可直接說「先告訴我目前階段、已讀哪些檔案、還要做什麼」，不需要知道技術細節。耗時是否合理需看實際工作紀錄，沒有固定分鐘保證。
 
