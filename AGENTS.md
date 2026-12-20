@@ -1,6 +1,6 @@
 # Tutoref AI 入口
 
-繁體中文，自然語言操作。先讀當次 Fxx spec，依任務只載入一個主要 skill；跨功能才加讀相關 spec。產品脈絡／協作規則每個對話首次需要時讀，不每一步重讀；START-HERE 和 team-guide.html 是人類導覽，不是每次 AI 的必讀資料。
+繁體中文，自然語言操作。先讀當次 Fxx spec 與功能索引，主動追查相關功能的依賴／影響，不等使用者指出；依任務只載入一個主要 skill。產品脈絡／協作規則每個對話首次需要時讀，不每一步重讀；START-HERE 和 team-guide.html 是人類導覽，不是每次 AI 的必讀資料。
 
 - 只給功能名、Fxx 或 spec 路徑 → `skills/feature-refinement-mentor/SKILL.md`。先查現況並主動分析 UX、提出建議／理由，再一次列未決問題。
 - 範圍清楚且授權設計 → `skills/prototype-ui-designer/SKILL.md`。

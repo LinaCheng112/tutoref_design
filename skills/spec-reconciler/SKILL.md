@@ -27,3 +27,8 @@ description: Reconcile conflicting Tutoref user stories, meeting notes, prototyp
 ## 協作角色與交接
 
 任一協作角色都可提出來源衝突；由 AI 整理，回第 2 步的產品規則由 UIUX 組員自行決定，開發補技術事實；不新增組長審核。記錄要標原本停在哪一步、待誰決定、結束後交回誰，不另創固定審核關卡。 人類入口：[團隊工作台](../../index.html)。
+
+## 本輪停止點與檢核
+
+整理本階段產出時讀 [產出模板與 review checklist](references/output-guide.md)，輸出前依它自查；沿用既有紀錄，不載入其他 skills 的模板。共同讀取／驗證範圍依 [最小載入與停止點](../../docs/collaboration/ai-rules.md#先說這輪做到哪裡)。
+只處理阻擋本輪的衝突並回原階段；若使用者尚未定案，交出衝突表與整批問題後等待，不掃描所有歷史 DQ。

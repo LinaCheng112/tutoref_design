@@ -9,9 +9,9 @@ description: Create or revise a Tutoref functional UI proposal from an approved 
 
 ## 輸入與必讀
 
-沿用 Mentor 的本輪範圍，讀相關 spec、UI 元件／patterns 與 working CHANGE。找不到正式交付包時，在 CHANGE 記最小範圍／來源即可，**不先要求完成一份交付包才能開始畫**。
+沿用 Mentor 的本輪範圍與跨功能影響摘要，讀主功能及受影響 spec、UI 元件／patterns 與 working CHANGE；若直接進入設計或摘要缺漏，先依 [跨功能依賴追查](../../docs/collaboration/ai-rules.md#需求釐清必做追查跨功能依賴) 補查相關規則，不只看目前頁面。找不到正式交付包時，在 CHANGE 記最小範圍／來源即可，**不先要求完成一份交付包才能開始畫**。
 
-**自己必讀** [原則索引](../feature-refinement-mentor/references/uiux/index.md) 與相關詞條 Markdown，即使已收到 Mentor 摘要。不要預載百科 HTML／JSON／PDF。先白話解釋問題、首選改法、原則與取捨，再在授權範圍實作；視覺判斷需畫面證據。
+**必須讀過** [原則索引](../feature-refinement-mentor/references/uiux/index.md) 與相關詞條 Markdown，只收到 Mentor 摘要不算已讀；同一對話已完整讀過且未變更的原文可沿用，不機械地重讀。不要預載百科 HTML／JSON／PDF。先白話解釋問題、首選改法、原則與取捨，再在授權範圍實作；視覺判斷需畫面證據。
 
 ## 實作
 
@@ -32,3 +32,8 @@ description: Create or revise a Tutoref functional UI proposal from an approved 
 ## 協作角色與交接
 
 完整角色流程第 3 步：組員主責、組長可共作；交給原型走查者的是 spec＋working＋CHANGE，不是只交一個 HTML。若開發提出 UX 問題回這步，規則問題回第 2 步；不要把每次回報當成新需求重跑全部。 人類入口：[團隊工作台](../../index.html)。
+
+## 本輪停止點與檢核
+
+整理本階段產出時讀 [產出模板與 review checklist](references/output-guide.md)，輸出前依它自查；沿用既有紀錄，不載入其他 skills 的模板。共同讀取／驗證範圍依 [最小載入與停止點](../../docs/collaboration/ai-rules.md#先說這輪做到哪裡)。
+完成授權的 working／CHANGE 及相稱檢查後回報可試範圍；只有已有走查／交付授權才續做 Validation，不為本輪畫面修改預先跑完整歷史測試。
