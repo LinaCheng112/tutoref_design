@@ -1,17 +1,17 @@
 {
   "current": {
-    "title": "目前設計基準：F01、團本與文案精簡",
-    "version": "prototype master 2026-12-20",
-    "contentCommit": "42f0c15",
+    "title": "目前設計基準：F07 初驗結果與多輪補驗",
+    "version": "prototype master F07 · 2026-12-20",
+    "contentCommit": "a3b5216",
     "path": "master/prototype.html",
-    "sha256": "75bfa1a311aa40d67e212f967c9c788fd5455597639a50b0ef8993b122d5f244",
-    "scope": "完整產品原型；本輪主要修改 F01、團本身分與介面文案。其餘功能仍可能是 Baseline／Open。",
+    "sha256": "c7e62f06b2bedf1cc707c6466b59f111abb67aaf1ef97396f0412a5c4c913fee",
+    "scope": "已接受 F07 初驗結果與多輪補驗，以及 F03–F08 明列聯動；繼承前版 F01／團本／文案。接受範圍見 master/ACCEPTANCE.md；DQ-005、M4、公告移除仍 Open。",
     "status": "master 已接受（限接受紀錄範圍）",
-    "workflowNote": "F01 第 5 步設計接受已完成，可供第 6 步工程接手；工程實作／dev 測試／部署尚未宣稱完成。"
+    "workflowNote": "第 5 步 F07 設計接受及 prototype master 升版完成，可供第 6 步工程接手；工程實作、dev 測試與部署尚未宣稱完成。"
   },
   "baseline": {
-    "title": "設計基準：prototype master 2026-12-20",
+    "title": "設計基準：prototype master F07 · 2026-12-20",
     "path": "master/prototype.html",
-    "status": "F01／團本／文案接受範圍見 ACCEPTANCE.md；其他功能仍為 Baseline／Open。"
+    "status": "F07 及明列相依範圍已接受；前版 F01／團本／文案延續。其他 Baseline/Open 依 ACCEPTANCE.md 保留。"
   }
 }

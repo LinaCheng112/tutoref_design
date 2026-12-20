@@ -1,5 +1,8 @@
 # 2026-12-20 工作台與完整角色流程交付
 
+> 歷史紀錄，內容反映當時狀態。DQ-010／011／013 後續由 [DEC-F07-02](../sources/F07-decisions-20261220.md) 解決；現況以 living specs 與 decision queue 為準，不改寫當時測試結果。
+
+
 歷史交付紀錄：本節描述 ad19320 工作台交付時狀態。其後使用者已授權 prototype master 升版，目前接受範圍見 [master 接受紀錄](../../prototype/master/ACCEPTANCE.md)。
 
 

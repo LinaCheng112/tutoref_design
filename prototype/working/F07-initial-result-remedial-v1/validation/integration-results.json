@@ -1,0 +1,111 @@
+{
+  "artifact_sha256": "35574a8be215379157fbfeec00b07ffab551a674bb32130976af2923f4a841be",
+  "environment": "Local Chrome + Playwright; synthetic data; test-only clock overrides",
+  "checks": [
+    {
+      "name": "default product page hides stage tools",
+      "result": "Pass",
+      "basis": "F01-R20"
+    },
+    {
+      "name": "simulation buttons stay outside product UI",
+      "result": "Pass",
+      "basis": "F01-R20"
+    },
+    {
+      "name": "late eligible lesson is not already submitted",
+      "result": "Pass",
+      "basis": "fixture precondition"
+    },
+    {
+      "name": "supplement available before deadline",
+      "result": "Pass",
+      "basis": "F07-R13 + F01-R16"
+    },
+    {
+      "name": "crossing deadline during confirmation preserves saved submission",
+      "result": "Pass",
+      "basis": "F01-R16/R17"
+    },
+    {
+      "name": "rejected write does not display success",
+      "result": "Pass",
+      "basis": "F01-R16; functional correctness"
+    },
+    {
+      "name": "supplement CTA absent at exact cutoff",
+      "result": "Pass",
+      "basis": "F01-R14/R16"
+    },
+    {
+      "name": "direct submission also rejected at cutoff",
+      "result": "Pass",
+      "basis": "F01-R16"
+    },
+    {
+      "name": "old-term confirmation rejected without changing submission",
+      "result": "Pass",
+      "basis": "F01-R13"
+    },
+    {
+      "name": "before-cutoff supplement appends once and keeps previous lessons",
+      "result": "Pass",
+      "basis": "F07-R13 + F01-R16"
+    },
+    {
+      "name": "R2 has no deadline while final submission remains closed",
+      "result": "Pass",
+      "basis": "F07-R12; F01-R16"
+    },
+    {
+      "name": "R2 does not bypass complete schedule prerequisite",
+      "result": "Pass",
+      "basis": "F01-R11; F07-R12 only removes cutoff"
+    },
+    {
+      "name": "R2 can actually submit after final deadlines",
+      "result": "Pass",
+      "basis": "F07-R11/R12; confirmed core only"
+    },
+    {
+      "name": "R2 can save a real reviewer draft after final deadlines",
+      "result": "Pass",
+      "basis": "F07-R11/R12; inherited manual-draft model remains Baseline"
+    },
+    {
+      "name": "R2 reviewer completion is not gated by final deadline",
+      "result": "Pass",
+      "basis": "F07-R11/R12"
+    },
+    {
+      "name": "non-manager actions cannot mutate result, remedial or delivery data",
+      "result": "Pass",
+      "basis": "F07-R1/R2/R5; F08-R1"
+    },
+    {
+      "name": "non-manager cannot open audit drawer or management dialogs",
+      "result": "Pass",
+      "basis": "F07-R1/R2"
+    },
+    {
+      "name": "identity change while confirmation is open cannot unlock",
+      "result": "Pass",
+      "basis": "F07-R2; existing F01 actor-context guard"
+    },
+    {
+      "name": "new bulk action bar hidden until selection",
+      "result": "Pass",
+      "basis": "shared selection pattern; UI observation only"
+    },
+    {
+      "name": "no browser runtime errors",
+      "result": "Pass",
+      "basis": "runtime"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "No live backend, real mail or concurrency verification",
+    "Open P1-P7 product acceptance remains Blocked; behavioral observations do not confirm them"
+  ]
+}

@@ -8,9 +8,9 @@
 | [F02](F02-member-management.md) | 成員管理 | 部分 Confirmed |
 | [F03](F03-acceptance-criteria.md) | 驗收標準 | Baseline/Open |
 | [F04](F04-submission-tracking.md) | 教案與繳交進度 | Baseline/Open |
-| [F05](F05-review-assignment.md) | 驗收分配 | Baseline/Open |
-| [F06](F06-review-workspace.md) | 執行驗收 | Open |
-| [F07](F07-revision-and-rereview.md) | 修正與重驗 | Open |
+| [F05](F05-review-assignment.md) | 驗收分配 | 人數／同家／補驗沿用及補送釋出 Confirmed；其他 Baseline/Open |
+| [F06](F06-review-workspace.md) | 執行驗收 | 手動暫存／鎖定前更新及補驗版本 Confirmed；其他 Baseline/Open |
+| [F07](F07-revision-and-rereview.md) | 修正與重驗 | M3 及本輪 19 題已確認；多輪補驗設計已接受並升 prototype master（限接受紀錄範圍）；M4／公告移除仍 Open |
 | [F08](F08-notifications-and-attention.md) | 通知與待辦 | Open |
 | [F09](F09-history-and-reporting.md) | 歷史與報表 | Baseline/Open |
 

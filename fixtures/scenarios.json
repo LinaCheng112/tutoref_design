@@ -31,6 +31,14 @@
     {"id": "S02-04A", "actors": ["member-lead"], "focus": ["member-reviewer-unassigned", "lesson-ready"]},
     {"id": "S02-04B", "actors": ["member-lead"], "focus": ["member-reviewer", "lesson-ready", "assignment-open"], "openDecision": "DQ-005"},
     {"id": "S04-01", "actors": ["member-parent"], "focus": ["lesson-ready", "lesson-excluded"]},
-    {"id": "S05-01", "actors": ["member-lead"], "focus": ["lesson-ready", "member-multi", "member-reviewer"]}
-  ]
+    {"id": "S05-01", "actors": ["member-lead"], "focus": ["lesson-ready", "member-multi", "member-reviewer"]},
+    {"id": "S07-08", "fixtureSet": "f07Working", "stage": "result", "setup": "lesson IDs 2 correction pending; 3 and 8 stable remedial", "ruleSource": "DEC-F07-02", "setupScript": "prototype/working/F07-initial-result-remedial-v1/validation/decisions_checks.py"},
+    {"id": "S07-09", "fixtureSet": "f07Working", "stage": "result", "setup": "3 and 8, then 8 remedial repeatedly; standard v99 test adoption", "ruleSource": "DEC-F07-02", "setupScript": "prototype/working/F07-initial-result-remedial-v1/validation/decisions_checks.py"},
+    {"id": "S05-03", "fixtureSet": "f07Working", "stage": "result", "setup": "3 author self; 2 same-family 陳怡君; source reviewer loses role before new allocation", "ruleSource": "DEC-F07-02", "setupScript": "prototype/working/F07-initial-result-remedial-v1/validation/decisions_checks.py"},
+    {"id": "S06-03", "fixtureSet": "f07Working", "stage": "result", "setup": "3 assigned and released to 驗收者一", "ruleSource": "DEC-F07-02", "setupScript": "prototype/working/F07-initial-result-remedial-v1/validation/decisions_checks.py"},
+    {"id": "S07-10", "fixtureSet": "f07Working", "stage": "result", "setup": "2 published feedback; draft/reason variants before final cutoff", "ruleSource": "DEC-F07-02", "setupScript": "prototype/working/F07-initial-result-remedial-v1/validation/decisions_checks.py"},
+    {"id": "S08-02", "fixtureSet": "f07Working", "stage": "result", "setup": "announcement with 2 failed recipients; one retry remains failed", "ruleSource": "DEC-F07-02", "setupScript": "prototype/working/F07-initial-result-remedial-v1/validation/decisions_checks.py"},
+    {"id": "S07-11", "fixtureSet": "f07Working", "stage": "done", "setup": "final published versus pre-publication cutoff; global schedule adjustment", "ruleSource": "DEC-F07-02", "setupScripts": ["prototype/working/F07-initial-result-remedial-v1/validation/decisions_checks.py", "prototype/working/F07-initial-result-remedial-v1/validation/integration_checks.py"]}
+  ],
+  "f07Working": {"artifact": "prototype/working/F07-initial-result-remedial-v1/prototype.html", "fixtureEntry": "f07SetStage", "default": "result", "clock": "2027-01-12T12:00 browser local; tests override f01Now only", "notice": "Inline working seed is the F07 executable fixture; top-level generic fixtures are not auto-imported. All data synthetic."}
 }
