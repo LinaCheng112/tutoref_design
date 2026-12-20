@@ -2,7 +2,7 @@
   "current": {
     "title": "F07 初驗結果與多輪補驗：本輪工作副本",
     "version": "F07 working v1 · DEC-F07-02",
-    "contentCommit": null,
+    "contentCommit": "9923cfa",
     "path": "working/F07-initial-result-remedial-v1/prototype.html",
     "sha256": "670ccd5f1cda9ea1fa5798f9fcc811c12fec310e9abf97e60f852105278b5ed9",
     "scope": "本輪初驗結果、多輪補驗、追加快照、分配與通知；F01–F09 明列聯動已同步。M4 與 DQ-005 仍 Open。已接受 master 保留作比較基準。",
