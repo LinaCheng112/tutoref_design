@@ -2,7 +2,7 @@
   "current": {
     "title": "目前設計基準：F07 初驗結果與多輪補驗",
     "version": "prototype master F07 · 2026-12-20",
-    "contentCommit": null,
+    "contentCommit": "a3b5216",
     "path": "master/prototype.html",
     "sha256": "c7e62f06b2bedf1cc707c6466b59f111abb67aaf1ef97396f0412a5c4c913fee",
     "scope": "已接受 F07 初驗結果與多輪補驗，以及 F03–F08 明列聯動；繼承前版 F01／團本／文案。接受範圍見 master/ACCEPTANCE.md；DQ-005、M4、公告移除仍 Open。",
