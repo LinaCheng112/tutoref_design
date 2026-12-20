@@ -38,9 +38,9 @@ LessonPlan
 - 同期多家時，驗收者角色是每家一份或全期一份？
 - LessonPlan 的作者、家別、期別與版本模型為何？
 - 前一期資料全部保存、停止寫入、舊驗收 UI 暫時隱藏；公開教案檢索及收藏保留。`Confirmed · SRC-F01-REVIEW`；未來回看模型仍待定。
-- initial/final/補驗是同一種 Round 還是不同資料模型？
+- 初驗補驗是獨立的新 initial round、連結來源輪次並保留舊紀錄（Confirmed · F07-R10–R11）；實體 schema、更多補驗輪及 M4 模型仍 Open。
 - assignment 是固定 A/B、可變集合，或由輪次設定？
-- publication、announcement、notification 是否同 transaction/同狀態？
+- 初驗結果 publication 與公告須一起建立並避免重送重複（Confirmed · F07-R9）；通知派送與 transaction／重試狀態的後端設計仍需對接，不把單頁原型當已實作。
 - current file、送件快照、總驗快照與最終歸檔版的權威順序？
 
 ## 團本範圍

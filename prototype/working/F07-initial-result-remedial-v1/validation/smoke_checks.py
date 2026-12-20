@@ -10,6 +10,7 @@ with sync_playwright() as p:
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('file://' + os.path.abspath(path))
+    pg.evaluate("f01Now = () => new Date('2027-01-12T12:00').getTime()")
     out = pg.evaluate("""() => {
       const fails = []; let n = 0;
       const tryR = (tag, fn) => { try { fn(); n++; } catch (e) { fails.push(tag + ' :: ' + e.message); } };
@@ -34,3 +35,6 @@ with sync_playwright() as p:
         print('  ', f)
     print('pageerrors:', errs[:10])
     b.close()
+
+if out["fails"] or errs:
+    raise SystemExit(1)

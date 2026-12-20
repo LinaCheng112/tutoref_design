@@ -19,6 +19,8 @@ def rep(old, new, count=1):
     src = src.replace(old, new)
 
 
+rep("<title>Tutoref Prototype Master｜2026-12-20</title>", "<title>Tutoref F07 Working｜初驗結果與補驗</title>")
+
 # ---------------------------------------------------------------- constants
 rep("const ROUNDS = ['初驗', '總驗'];",
     "const ROUNDS = ['初驗', '總驗'];\n"
@@ -69,7 +71,7 @@ rep("const roundOpen = round => round === '初驗' || !!state.resultsPublished['
 # results: 撰寫者／家長只看到「已公告的值」，更正公告前維持原結果
 rep("const publishedResult = (l, round) => state.resultsPublished[round] && resultOf(round, l.id).confirmed ? resultOf(round, l.id).value : '';",
     "const publishedResult = (l, round) => state.resultsPublished[round] ? (resultOf(round, l.id).publicValue || '') : '';\n"
-    "function setResultValue(round, id, v) { const r = state.results[round][id] || {}; state.results[round][id] = { ...r, value: v, confirmed: false, stale: false }; }")
+    "function setResultValue(round, id, v) { if (!isManager()) return; const r = state.results[round][id] || {}; state.results[round][id] = { ...r, value: v, confirmed: false, stale: false }; }")
 rep("function avgInitial(l) { const v = assignedNames(l, '初驗').map(n => recordOf('初驗', l.id, n)?.score)",
     "function avgInitial(l, round = '初驗') { const v = assignedNames(l, round).map(n => recordOf(round, l.id, n)?.score)")
 rep("const feedbackOf = id => state.feedback[id] || [];\nfunction feedbackSource(l, item) { const i = assignedNames(l, '初驗').indexOf(item.reviewer);",
@@ -91,7 +93,7 @@ rep("function pushAnnouncement(a) {",
     "function audienceMembers(aud) { aud = aud || { roles: [], families: [] }; if (aud.members?.length) return [...aud.members]; return state.members.filter(m => !m.left && activeIds(m).some(i => (!aud.roles.length || aud.roles.some(r => i.roles.includes(r))) && (!aud.families.length || aud.families.includes(i.family)))).map(m => m.name); }\n"
     "function makeDelivery(names) { return { at: NOW_SHORT, sent: names.filter(n => !DEMO_BOUNCE[n]), failed: names.filter(n => DEMO_BOUNCE[n]).map(n => ({ name: n, email: memberByName(n)?.email || '', reason: DEMO_BOUNCE[n] })), retried: [] }; }\n"
     "/* M3-T6：管理者查看寄送失敗並重試；只重寄失敗的人 */\n"
-    "function retryDelivery(id) { const a = state.announcements.find(x => x.id === id), d = a?.delivery; if (!d || !d.failed.length) return; const names = d.failed.map(f => f.name); d.retried.push({ at: stamp(), by: me().name, names }); d.sent.push(...names); d.failed = []; render(); toast(`已重新寄送給 ${names.length} 位`); }\n"
+    "function retryDelivery(id) { if (!isManager()) return; const a = state.announcements.find(x => x.id === id), d = a?.delivery; if (!d || !d.failed.length) return; const names = d.failed.map(f => f.name); d.retried.push({ at: stamp(), by: me().name, names }); d.sent.push(...names); d.failed = []; render(); toast(`已重新寄送給 ${names.length} 位`); }\n"
     "function deliveryHtml(a) {\n"
     "  const d = a.delivery; if (!d || !isManager()) return '';\n"
     "  return `<div class=\"banner ${d.failed.length ? 'alert' : 'done'}\" style=\"margin:12px 0 0\"><div class=\"row between\" style=\"align-items:center\"><b>Email 寄送：成功 ${d.sent.length} 位・失敗 ${d.failed.length} 位</b>${d.failed.length ? `<button class=\"btn sm primary\" onclick=\"retryDelivery(${a.id})\">重試失敗的 ${d.failed.length} 位</button>` : ''}</div>${d.failed.length ? `<ul style=\"margin:6px 0 0\">${d.failed.map(f => `<li><span style=\"font-weight:700\">${esc(f.name)}</span>・${esc(f.email)}：${esc(f.reason)}</li>`).join('')}</ul><p>已成功的不會重寄。</p>` : ''}${d.retried.length ? `<p>已重試：${d.retried.map(r => `${r.at}（${r.names.length} 位）`).join('、')}</p>` : ''}</div>`;\n"
@@ -192,7 +194,7 @@ rep("""  if (scopeOf(l, round) === 'excluded') return chip('不參與驗收', 'l
   if (notInReview(l)) return `${chip('本期不進驗收', 'idle')}<small>初驗送出後才新增</small>`;
   if (round === '總驗' && finalGate(l) && !isSubmitted(l, round)) return chip(finalGate(l), finalGate(l) === '補驗未通過' ? 'alert' : 'active');
   const sub = submission(round, l.family);
-  if (sub && !isSubmitted(l, round) && willSubmit(l, round) && isLive(round) && !state.resultsPublished[round]) return chip('可補送', 'active');""")
+  if (sub && !isSubmitted(l, round) && willSubmit(l, round) && isLive(round) && !state.resultsPublished[round] && !f01Gate('submit', round)) return chip('可補送', 'active');""")
 rep("""  if (fz) paper += own && round === activeRound() ? `<small class="lock-note">${LOCK_SVG}已送驗，已鎖定</small>` : '';
   else if (own && ctx.canWrite && round === '總驗' && round === activeRound() && isSubmitted(l, '初驗')) paper +=""",
     """  if (fz) paper += own && isLive(round) ? `<small class="lock-note">${LOCK_SVG}已送驗，已鎖定</small>` : '';
@@ -212,10 +214,10 @@ rep("""  const ctx = famCtx(), round = ui.familyRound, all = familyLessons(ctx.f
 rep("""  const included = all.filter(l => willSubmit(l, round)), excluded = all.filter(l => !willSubmit(l, round));
   const roundOpen = round === '初驗' || state.resultsPublished['初驗'];""",
     """  const included = all.filter(l => willSubmit(l, round)), excluded = all.filter(l => planPhase(l, round) === 'excluded');
-  const late = sub && !state.resultsPublished[round] && isLive(round) ? all.filter(l => willSubmit(l, round) && !isSubmitted(l, round)) : [];
+  const late = sub && !state.resultsPublished[round] && isLive(round) && !f01Gate('submit', round) ? all.filter(l => willSubmit(l, round) && !isSubmitted(l, round)) : [];
   const roundOpen = round === '初驗' || (round === R2 ? !!state.remedial : !!state.resultsPublished['初驗']);""")
 rep("""  const bar = ctx.isParent && roundOpen && !sub && round === activeRound() ? `""",
-    """  const bar = ctx.isParent && late.length ? `<div class="sticky-bar"><div class="sum"><span>初驗補驗通過・可補送 <b>${late.length}</b> 份</span></div><button class="btn primary" onclick="openSubmitFamily()">補送${ctx.f}家${round}</button></div>` : ctx.isParent && roundOpen && !sub && isLive(round) ? `""")
+    """  const bar = ctx.isParent && late.length ? `<div class="sticky-bar"><div class="sum"><span>可補送 <b>${late.length}</b> 份</span></div><button class="btn primary" onclick="openSubmitFamily()">補送${ctx.f}家${round}</button></div>` : ctx.isParent && roundOpen && !sub && isLive(round) ? `""")
 rep("""`<div class="tabs" role="tablist">${ROUNDS.map(r => `<button class="${r === round ? 'on' : ''}" onclick="ui.familyRound='${r}';renderMain()">${r}</button>`).join('')}</div>""",
     """`<div class="tabs" role="tablist">${famRounds(ctx.f).map(r => `<button class="${r === round ? 'on' : ''}" onclick="ui.familyRound='${r}';renderMain()">${r}</button>`).join('')}</div>""")
 rep("""  const keys = (ui.fphase === 'all' ? Object.keys(PHASES) : [ui.fphase]).filter(k => ui.fphase !== 'all' || familyLessons(ctx.f).some(l => planPhase(l, round) === k));""",
@@ -248,6 +250,7 @@ rep("""    confirmLabel: `確認並送出${ctx.f}家${round}`, cancelLabel: '返
     onConfirm: () => {
       const btn = $('confirmGo'); if (btn) btn.disabled = true;
       const n = doSubmitFamily(round, ctx.f, me().name);
+      if (!n) return;
       renderMain(); toast(`已${prev ? '補送' : '送出'}${ctx.f}家${round}：${n} 份進入驗收`);""")
 
 # ---------------------------------------------------------------- 我的驗收任務
@@ -350,7 +353,7 @@ rep("""<div class="ann-body">${esc(a.body)}""",
 rep("""    if (has('撰寫者')) { const mine = currentLessons().filter(l => l.author === m.name && publishedResult(l, round)); if (mine.length) { const p = round === '初驗' ? mine.reduce((t, l) => t + feedbackOf(l.id).filter(""",
     """    if (has('撰寫者')) { const mine = currentLessons().filter(l => l.author === m.name && publishedResult(l, round)); if (mine.length) { const p = isInit(round) ? mine.reduce((t, l) => t + feedbackOf(l.id, round).filter(""")
 rep("""    result: [`${state.term}${round}結果公告`, round === '初驗' ? `""",
-    """    result: [`${state.term}${round}結果公告`, round === R2 ? '初驗補驗結果已確認。撰寫者請到「我的驗收任務」查看結果與回饋；通過的教案請到「家內教案 → 總驗」上傳總驗修改版，由家長補送總驗。' : round === '初驗' ? `""")
+    """    result: [`${state.term}${round}結果公告`, round === R2 ? '' : round === '初驗' ? `""")
 rep("""  ann = { round, key, title, body, roles: [...ANN_TEMPLATES[key].roles], families: [],""",
     """  ann = { round, key, title, body, roles: [...ANN_TEMPLATES[key].roles], families: key === 'result' && round === R2 ? uniq(roundLessons(R2).map(l => l.family)) : [],""")
 rep("""<span class="flabel">公告輪次</span><div class="seg" style="margin-bottom:14px">${ROUNDS.map(""",
@@ -369,22 +372,28 @@ rep("""function f01Gate(kind, round = activeRound()) {
   if (round === R2) return '';""")
 rep("completeInitial = function (id) { if (ws && f01Check(ws.f01Context, 'review', '初驗')) f01Base.completeInitial(id); };",
     "completeInitial = function (id) { if (ws && f01Check(ws.f01Context, 'review', ws.round)) f01Base.completeInitial(id); };")
-# 示範進度：F01 隱藏了這個選單，因為直接重建階段會被時程檢查擋下。
-# 這個 working 版本重新開放，切換時用 F01 的建置模式重建資料並套用示範時程，保留目前角色與頁面。
+# Fixtures may be selected by URL/test code, never by a product-stage toolbar.
 rep("""renderProtobar = function () {
   f01Base.renderProtobar(); $('stageSel').closest('label').style.display = 'none';
 };""", """function f07SetStage(stage) {
+  if (!Object.prototype.hasOwnProperty.call(STAGES, stage)) throw new Error('Unknown F07 fixture');
   const keep = { persona: ui.persona, route: ui.route };
   f01Building = true; try { f01Base.setStage(stage); } finally { f01Building = false; }
-  state.schedule = { initialSubmit: '2027-01-08T23:59', initialReview: '2027-01-10T23:59', finalSubmit: '2027-01-15T23:59', finalReview: '2027-01-20T23:59' };
+  state.schedule = { initialSubmit: '2027-01-08T23:59', initialReview: '2027-01-10T23:59', finalSubmit: '2027-01-18T23:59', finalReview: '2027-01-20T23:59' };
   state.cycleHistory = {}; f01OldTerm = null; f01Opening = null;
   ui.persona = keep.persona; ui.route = navAvailable(keep.route) ? keep.route : defaultRoute(); render();
 }
 renderProtobar = function () {
-  f01Base.renderProtobar();
-  $('stageSel').onchange = e => { f07SetStage(e.target.value); toast(`示範進度：${STAGES[ui.stage]}（資料已重設到這個階段）`); };
+  f01Base.renderProtobar(); $('stageSel').closest('label').style.display = 'none';
 };""")
+# Hide inherited test buttons too; scripts can prepare data without product UI.
+src = src.replace('</style>', '.proto { display:none !important; }\n</style>', 1)
+rep("f01DemoReset();\n\n</script>", """f01DemoReset();
+const f07Fixture = new URLSearchParams(location.search).get('scenario') || 'result';
+f07SetStage(f07Fixture);
+ui.persona = 'leader'; go('admin-review', { adminTab: '初驗' }); ui.roundStep['初驗'] = 'results'; render();
 
+</script>""")
 
 # 關閉視窗後清掉該視窗的操作身分；否則換角色後，「模擬其餘驗收完成」等操作會被上一個視窗的身分擋下
 rep("""  f01Base.closeModal();

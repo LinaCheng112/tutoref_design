@@ -1,0 +1,35 @@
+{
+  "client_date": "2026-12-20",
+  "artifact_sha256": "c5a39731cfbf062174a0d7bad4918ad66565a58a529beb5e892554a00f720999",
+  "main_base": "b99807010fea3cb718e93efd4174d43e4e966a67",
+  "raw_import_commit": "eea315cbe2390a60da39b97476f60c7365b4c7a5",
+  "flow_checks": {
+    "passed": 57,
+    "total": 57,
+    "scope": "Confirmed paths plus Open candidate observations; not whole-product acceptance"
+  },
+  "render_checks": {
+    "renders": 728,
+    "failures": 0,
+    "pageerrors": []
+  },
+  "integration_checks": {
+    "passed": 20,
+    "total": 20
+  },
+  "product_acceptance": {
+    "F07_P1_to_P7": "Blocked / Open",
+    "DQ_005": "Open; F02-B Blocked",
+    "prototype_master": "unchanged / not promoted"
+  },
+  "hashes": {
+    "build.py": "b45fd8d5b15256e9bdf076a46d435f5b8cece54d38465682d6ecfe5f1ba5dafc",
+    "results_block.js": "2b00776f6bd32711b789bc9ba656a0c39916777b5a0a58658b2056545baeb66e",
+    "validation/flow_checks.py": "83c9dac23840c3ce8f15a00c90e3fd6a366a47ecaf1fe8d1aa55a9e53979d6cd",
+    "validation/smoke_checks.py": "6f3d472519845136b4f469fb1e114a0977fdb4896e21e58b722953d138a046b6",
+    "validation/integration_checks.py": "73b62148295c12ba27984e8ed45989ec387f5972b4767fcbf67be06d22357c69"
+  },
+  "behavior_test_artifact_sha256": "35574a8be215379157fbfeec00b07ffab551a674bb32130976af2923f4a841be",
+  "metadata_only_delta": "After full behavior tests, changed only browser <title> from Master to F07 Working; all other HTML/CSS/JS bytes identical. Independent local Chrome title/stage-visibility check passed.",
+  "metadata_check": "Pass"
+}

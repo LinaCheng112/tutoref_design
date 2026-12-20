@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutoref Prototype Master｜2026-12-20</title>
+<title>Tutoref F07 Working｜初驗結果與補驗</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -407,6 +407,7 @@ textarea.ctl { width: 100%; min-height: 80px; resize: vertical; line-height: 1.6
 .tbl tr.row-warn td:first-child { box-shadow: inset 3px 0 0 var(--p700); }
 .warn-note { margin-top: 4px; font-size: 12px; color: var(--active); font-weight: 600; }
 
+.proto { display:none !important; }
 </style>
 <style>
 .f01-caption {margin:4px 0 0}
@@ -713,7 +714,7 @@ const revComplete = l => !revMissing(l).length;
 const stamp = () => `${NOW_SHORT.slice(0, 6)}${clockNow()}`;
 const resultOf = (round, id) => state.results[round][id] || { value: '', confirmed: false };
 const publishedResult = (l, round) => state.resultsPublished[round] ? (resultOf(round, l.id).publicValue || '') : '';
-function setResultValue(round, id, v) { const r = state.results[round][id] || {}; state.results[round][id] = { ...r, value: v, confirmed: false, stale: false }; }
+function setResultValue(round, id, v) { if (!isManager()) return; const r = state.results[round][id] || {}; state.results[round][id] = { ...r, value: v, confirmed: false, stale: false }; }
 function avgInitial(l, round = '初驗') { const v = assignedNames(l, round).map(n => recordOf(round, l.id, n)?.score).filter(x => typeof x === 'number'); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
 /* 每一輪初驗的回饋分開保存；未指定輪次時取這份教案最後一輪初驗的回饋（總驗使用） */
 const fbKey = (id, round) => (round || latestInit(lessonById(id))) === R2 ? 'r2-' + id : id;
@@ -747,7 +748,7 @@ function audienceLabel(a) { if (a.audience?.members?.length) return `指定成�
 function audienceMembers(aud) { aud = aud || { roles: [], families: [] }; if (aud.members?.length) return [...aud.members]; return state.members.filter(m => !m.left && activeIds(m).some(i => (!aud.roles.length || aud.roles.some(r => i.roles.includes(r))) && (!aud.families.length || aud.families.includes(i.family)))).map(m => m.name); }
 function makeDelivery(names) { return { at: NOW_SHORT, sent: names.filter(n => !DEMO_BOUNCE[n]), failed: names.filter(n => DEMO_BOUNCE[n]).map(n => ({ name: n, email: memberByName(n)?.email || '', reason: DEMO_BOUNCE[n] })), retried: [] }; }
 /* M3-T6：管理者查看寄送失敗並重試；只重寄失敗的人 */
-function retryDelivery(id) { const a = state.announcements.find(x => x.id === id), d = a?.delivery; if (!d || !d.failed.length) return; const names = d.failed.map(f => f.name); d.retried.push({ at: stamp(), by: me().name, names }); d.sent.push(...names); d.failed = []; render(); toast(`已重新寄送給 ${names.length} 位`); }
+function retryDelivery(id) { if (!isManager()) return; const a = state.announcements.find(x => x.id === id), d = a?.delivery; if (!d || !d.failed.length) return; const names = d.failed.map(f => f.name); d.retried.push({ at: stamp(), by: me().name, names }); d.sent.push(...names); d.failed = []; render(); toast(`已重新寄送給 ${names.length} 位`); }
 function deliveryHtml(a) {
   const d = a.delivery; if (!d || !isManager()) return '';
   return `<div class="banner ${d.failed.length ? 'alert' : 'done'}" style="margin:12px 0 0"><div class="row between" style="align-items:center"><b>Email 寄送：成功 ${d.sent.length} 位・失敗 ${d.failed.length} 位</b>${d.failed.length ? `<button class="btn sm primary" onclick="retryDelivery(${a.id})">重試失敗的 ${d.failed.length} 位</button>` : ''}</div>${d.failed.length ? `<ul style="margin:6px 0 0">${d.failed.map(f => `<li><span style="font-weight:700">${esc(f.name)}</span>・${esc(f.email)}：${esc(f.reason)}</li>`).join('')}</ul><p>已成功的不會重寄。</p>` : ''}${d.retried.length ? `<p>已重試：${d.retried.map(r => `${r.at}（${r.names.length} 位）`).join('、')}</p>` : ''}</div>`;
@@ -1025,7 +1026,7 @@ function statusChip(l, round) {
   if (notInReview(l)) return `${chip('本期不進驗收', 'idle')}<small>初驗送出後才新增</small>`;
   if (round === '總驗' && finalGate(l) && !isSubmitted(l, round)) return chip(finalGate(l), finalGate(l) === '補驗未通過' ? 'alert' : 'active');
   const sub = submission(round, l.family);
-  if (sub && !isSubmitted(l, round) && willSubmit(l, round) && isLive(round) && !state.resultsPublished[round]) return chip('可補送', 'active');
+  if (sub && !isSubmitted(l, round) && willSubmit(l, round) && isLive(round) && !state.resultsPublished[round] && !f01Gate('submit', round)) return chip('可補送', 'active');
   if (!sub) return chip('本輪納入', 'active');
   if (!isSubmitted(l, round)) return chip('本期不進驗收', 'idle');
   const r = publishedResult(l, round);
@@ -1061,7 +1062,7 @@ ROUTES.family = function () {
   const rows = all.filter(l => l.title.toLowerCase().includes(ui.fq.toLowerCase()) && (!ui.fcat || l.category === ui.fcat) && (!ui.fauthor || l.author === ui.fauthor));
   const visible = rows.filter(l => !ctx.isParent || ui.fphase === 'all' || planPhase(l, round) === ui.fphase);
   const included = all.filter(l => willSubmit(l, round)), excluded = all.filter(l => planPhase(l, round) === 'excluded');
-  const late = sub && !state.resultsPublished[round] && isLive(round) ? all.filter(l => willSubmit(l, round) && !isSubmitted(l, round)) : [];
+  const late = sub && !state.resultsPublished[round] && isLive(round) && !f01Gate('submit', round) ? all.filter(l => willSubmit(l, round) && !isSubmitted(l, round)) : [];
   const roundOpen = round === '初驗' || (round === R2 ? !!state.remedial : !!state.resultsPublished['初驗']);
   const writeBtn = ctx.canWrite ? `<button class="btn primary" onclick="openUpload({entry:'family'})">＋ 上傳教案</button>` : '';
   const famSwitch = m.families.length > 1 ? `<div class="seg" role="group" aria-label="切換家別">${m.families.map(f => `<button class="${f === ctx.f ? 'on' : ''}" onclick="ui.familyView='${f}';renderMain()">${f}家</button>`).join('')}</div>` : '';
@@ -1071,7 +1072,7 @@ ROUTES.family = function () {
   else banner = !sub ? `<div class="banner active"><b>${round}尚未送出</b><p>由家長確認送驗名單並送出。${ctx.canWrite ? (round === '總驗' ? '請先處理初驗回饋，再用「上傳總驗修改版」上傳教案紙與投影片（必填），學習單選填。' : '初驗只收教案紙。') : ''}</p></div>` : state.resultsPublished[round] ? `<div class="banner done"><b>${round}結果已公布</b><p>${ctx.canWrite ? '自己教案的結果與回饋請到「我的驗收任務」查看；' : ''}這裡不顯示各教案的驗收結果。</p></div>` : `<div class="banner locked"><b>${ctx.f}家已送出${round}</b><p>送驗的教案與檔案已鎖定，可查看送出時的版本。</p></div>`;
   const metrics = ctx.isParent ? `<div class="metrics">${Object.keys(PHASES).map(k => `<div class="metric"><small>${PHASES[k]}</small><b>${all.filter(l => planPhase(l, round) === k).length}<span> 份</span></b></div>`).join('')}</div>` : '';
   const filters = `<div class="toolbar"><label class="fl grow">搜尋教案名稱<input class="ctl" id="fq" value="${esc(ui.fq)}" placeholder="輸入教案名稱…" oninput="ui.fq=this.value;renderFamilyContent()"></label><label class="fl">類別<select class="ctl" onchange="ui.fcat=this.value;renderFamilyContent()"><option value="">全部類別</option>${uniq(all.map(l => l.category)).map(c => `<option ${c === ui.fcat ? 'selected' : ''}>${c}</option>`).join('')}</select></label><label class="fl">撰寫者<select class="ctl" onchange="ui.fauthor=this.value;renderFamilyContent()"><option value="">全部撰寫者</option>${uniq(all.map(l => l.author)).map(c => `<option ${c === ui.fauthor ? 'selected' : ''}>${c}</option>`).join('')}</select></label>${ctx.isParent ? `<label class="fl">分組<select class="ctl" onchange="ui.fphase=this.value;renderFamilyContent()"><option value="all">全部分組</option>${Object.entries(PHASES).map(([k, v]) => `<option value="${k}" ${k === ui.fphase ? 'selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}<span class="small muted" id="fcount" style="margin-left:auto;align-self:center">顯示 ${visible.length} / ${all.length} 份</span></div>`;
-  const bar = ctx.isParent && late.length ? `<div class="sticky-bar"><div class="sum"><span>初驗補驗通過・可補送 <b>${late.length}</b> 份</span></div><button class="btn primary" onclick="openSubmitFamily()">補送${ctx.f}家${round}</button></div>` : ctx.isParent && roundOpen && !sub && isLive(round) ? `<div class="sticky-bar"><div class="sum"><span>本輪送出 <b>${included.length}</b> 份</span><span class="muted">｜</span><span>不參與 <b>${excluded.length}</b> 份</span></div><button class="btn primary" onclick="openSubmitFamily()" ${included.length ? '' : 'disabled title="本輪待驗收 0 份時不能送出"'}>送出${ctx.f}家${round}</button></div>` : '';
+  const bar = ctx.isParent && late.length ? `<div class="sticky-bar"><div class="sum"><span>可補送 <b>${late.length}</b> 份</span></div><button class="btn primary" onclick="openSubmitFamily()">補送${ctx.f}家${round}</button></div>` : ctx.isParent && roundOpen && !sub && isLive(round) ? `<div class="sticky-bar"><div class="sum"><span>本輪送出 <b>${included.length}</b> 份</span><span class="muted">｜</span><span>不參與 <b>${excluded.length}</b> 份</span></div><button class="btn primary" onclick="openSubmitFamily()" ${included.length ? '' : 'disabled title="本輪待驗收 0 份時不能送出"'}>送出${ctx.f}家${round}</button></div>` : '';
   const note = ctx.isParent ? '分組篩選只改變顯示，送件範圍以「本輪待驗收」為準。每份教案可在「本輪納入」與「不參與驗收」之間切換。' : ctx.canWrite ? '自己的教案置頂並標示「我的教案」。可查看全家教案；只能上傳與編輯自己的教案。送驗名單由家長決定。' : '可查看本家所有教案與檔案；上傳與編輯由撰寫者操作，送驗由家長處理。';
   return pageHead('家內教案', `${state.term}・${ctx.f}家・${round}${ctx.isParent ? '・家長' : ''}`, famSwitch + writeBtn) +
     `<div class="tabs" role="tablist">${famRounds(ctx.f).map(r => `<button class="${r === round ? 'on' : ''}" onclick="ui.familyRound='${r}';renderMain()">${r}</button>`).join('')}</div>${lockBanner()}${banner}${!roundOpen ? '' : metrics + filters}${!roundOpen ? '' : `<div id="planContent">${familyContentHtml(ctx, round, visible)}</div><p class="small muted" style="margin-top:10px">${note}</p>`}${bar}`;
@@ -1114,6 +1115,7 @@ function openSubmitFamily() {
     onConfirm: () => {
       const btn = $('confirmGo'); if (btn) btn.disabled = true;
       const n = doSubmitFamily(round, ctx.f, me().name);
+      if (!n) return;
       renderMain(); toast(`已${prev ? '補送' : '送出'}${ctx.f}家${round}：${n} 份進入驗收`);
     }
   });
@@ -1733,42 +1735,48 @@ function resultsPage(round) {
   let pubBox;
   if (pub) {
     pubBox = `<div class="banner done"><b>${round}結果已公告</b><p>公告於 ${state.publishedAt[round + '結果'] || ''}。撰寫者與家長看得到「通過／補驗」與回饋；分數與驗收者姓名不公開。${round === '總驗' ? '通過的教案已收錄到教案檢索。' : ''}</p></div>`;
-    if (unlocked.length) pubBox += `<div class="banner active"><b>${unlocked.length} 份更正中</b><p>重新鎖定後，再發布更正公告。</p></div>`;
-    else if (pending.length) pubBox += `<div class="banner active"><b>${pending.length} 份結果已更正，尚未通知</b><p>發布更正公告後，撰寫者與家長才會看到新結果。</p><button class="btn primary sm" style="margin-top:8px" onclick="openCorrectionPublish('${round}')">發布更正公告（${pending.length} 份）</button></div>`;
+    if (unlocked.length) pubBox += `<div class="banner active"><b>${unlocked.length} 份更正中</b></div>`;
+    else if (pending.length) pubBox += `<div class="banner active"><b>${pending.length} 份結果已更正，尚未通知</b><button class="btn primary sm" style="margin-top:8px" onclick="openCorrectionPublish('${round}')">發布更正公告（${pending.length} 份）</button></div>`;
     if (round === '初驗') pubBox += remedialBox(unlocked.length + pending.length > 0);
   } else pubBox = allLocked ? `<div class="banner active"><b>全部結果已鎖定，可以公告</b><p>公告後撰寫者與家長才看得到結果${round === '初驗' ? '與回饋，撰寫者接著處理回饋並上傳總驗修改版' : ''}。</p><button class="btn primary sm" style="margin-top:8px" onclick="openAnnEditor('${round}','result')">發布${round}結果公告</button></div>` : `<div class="banner info"><b>設定每份教案的最終結果</b><p>全部結果鎖定後才能公告。</p></div>`;
   const pubs = state.publications[round];
   const pubLog = pubs.length ? `<div class="card" style="margin-top:16px;padding:0;overflow:hidden"><div class="card-head" style="padding:16px 18px 0"><div><div class="ct">發布紀錄</div></div></div><div class="tbl flat" style="border-width:1px 0 0;border-radius:0;margin-top:12px"><table><thead><tr><th>時間</th><th>類型</th><th>內容</th><th>發布者</th><th>Email 寄送</th></tr></thead><tbody>${pubs.map(p => { const a = state.announcements.find(x => x.id === p.annId), d = a?.delivery; return `<tr><td>${p.at}</td><td>${chip(p.kind, p.kind === '首次發布' ? 'done' : 'info', 1)}</td><td>${p.kind === '首次發布' ? `${p.count} 份結果` : p.items.map(i => `${esc(lessonById(i.id).title)}：${i.from} → ${i.to}`).join('<br>')}</td><td>${esc(p.by)}</td><td>${d ? `成功 ${d.sent.length}・<span class="${d.failed.length ? 'alert-t' : ''}">失敗 ${d.failed.length}</span>` : '—'}${a ? ` <button class="link small" onclick="openAnnFromPub(${a.id})">查看公告</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>` : '';
-  return `${pubBox}<div class="toolbar"><span class="small muted">${arr.length} 份・${locked} 份已鎖定${stale.length ? `・<span class="alert-t">${stale.length} 份需重新確認</span>` : ''}</span><span style="flex:1"></span><button class="btn primary" onclick="lockResults('${round}')" ${setVals.length ? '' : 'disabled'}>確認並鎖定結果${setVals.length ? `（${setVals.length}）` : ''}</button></div>${selectable.length ? `<div class="row between selbar"><span><b>已選 ${ui.selResults.size} 份</b></span><span class="row"><select class="ctl" id="batchResult" ${ui.selResults.size ? '' : 'disabled'}><option value="">選擇最終結果</option><option>通過</option><option>補驗</option></select><button class="btn primary sm" ${ui.selResults.size ? '' : 'disabled'} onclick="batchResult('${round}')">套用</button><button class="btn sm" ${ui.selResults.size ? '' : 'disabled'} onclick="lockResults('${round}',[...ui.selResults])">鎖定所選</button></span></div>` : ''}<div class="tbl"><table><thead><tr><th class="cb">${headCheck(selectable, ui.selResults, 'toggleAllResults')}</th><th>教案</th><th>各驗收者結果</th>${init ? '<th>平均加權分數</th><th>系統篩選</th>' : '<th>初驗回饋處理</th>'}<th>最終結果</th></tr></thead><tbody>${arr.map(l => { const std = stdVersion(round, versionFor(l, round)), avg = init ? avgInitial(l, round) : null, [band, kind] = avg == null ? ['—', 'idle'] : bandOf(avg, std.scoring), fb = feedbackOf(l.id).filter(f => !f.comment), fbDone = fb.filter(f => f.status !== '待處理').length; return `<tr class="${R(l.id).stale && !R(l.id).confirmed ? 'row-issue' : ''}"><td class="cb"><input type="checkbox" ${ui.selResults.has(l.id) ? 'checked' : ''} ${selectable.includes(l.id) ? '' : 'disabled'} onchange="this.checked?ui.selResults.add(${l.id}):ui.selResults.delete(${l.id});renderMain()" aria-label="選取 ${esc(l.title)}"></td><td><b>${esc(l.title)}</b><small>${l.family}・${esc(l.category)}</small></td><td>${cell(l)}</td>${init ? `<td><b>${fmt(avg)}</b></td><td>${avg == null ? '—' : chip(band, kind, 1)}</td>` : `<td>${fb.length ? chip(`${fbDone}/${fb.length}`, fbDone < fb.length ? 'active' : 'done', 1) : '<span class="small muted">—</span>'}</td>`}<td>${finalCell(l)}</td></tr>`; }).join('')}</tbody></table></div>${pubLog}`;
+  return `${pubBox}<div class="toolbar"><span class="small muted">${arr.length} 份・${locked} 份已鎖定${stale.length ? `・<span class="alert-t">${stale.length} 份需重新確認</span>` : ''}</span><span style="flex:1"></span><button class="btn primary" onclick="lockResults('${round}')" ${setVals.length ? '' : 'disabled'}>確認並鎖定結果${setVals.length ? `（${setVals.length}）` : ''}</button></div>${selectable.length && ui.selResults.size ? `<div class="row between selbar"><span><b>已選 ${ui.selResults.size} 份</b></span><span class="row"><select class="ctl" id="batchResult" ${ui.selResults.size ? '' : 'disabled'}><option value="">選擇最終結果</option><option>通過</option><option>補驗</option></select><button class="btn primary sm" ${ui.selResults.size ? '' : 'disabled'} onclick="batchResult('${round}')">套用</button><button class="btn sm" ${ui.selResults.size ? '' : 'disabled'} onclick="lockResults('${round}',[...ui.selResults])">鎖定所選</button></span></div>` : ''}<div class="tbl"><table><thead><tr><th class="cb">${headCheck(selectable, ui.selResults, 'toggleAllResults')}</th><th>教案</th><th>各驗收者結果</th>${init ? '<th>平均加權分數</th><th>系統篩選</th>' : '<th>初驗回饋處理</th>'}<th>最終結果</th></tr></thead><tbody>${arr.map(l => { const std = stdVersion(round, versionFor(l, round)), avg = init ? avgInitial(l, round) : null, [band, kind] = avg == null ? ['—', 'idle'] : bandOf(avg, std.scoring), fb = feedbackOf(l.id).filter(f => !f.comment), fbDone = fb.filter(f => f.status !== '待處理').length; return `<tr class="${R(l.id).stale && !R(l.id).confirmed ? 'row-issue' : ''}"><td class="cb"><input type="checkbox" ${ui.selResults.has(l.id) ? 'checked' : ''} ${selectable.includes(l.id) ? '' : 'disabled'} onchange="this.checked?ui.selResults.add(${l.id}):ui.selResults.delete(${l.id});renderMain()" aria-label="選取 ${esc(l.title)}"></td><td><b>${esc(l.title)}</b><small>${l.family}・${esc(l.category)}</small></td><td>${cell(l)}</td>${init ? `<td><b>${fmt(avg)}</b></td><td>${avg == null ? '—' : chip(band, kind, 1)}</td>` : `<td>${fb.length ? chip(`${fbDone}/${fb.length}`, fbDone < fb.length ? 'active' : 'done', 1) : '<span class="small muted">—</span>'}</td>`}<td>${finalCell(l)}</td></tr>`; }).join('')}</tbody></table></div>${pubLog}`;
 }
 function batchResult(round) {
+  if (!isManager()) return;
   const v = $('batchResult').value; if (!v) { toast('請先選擇最終結果'); return; }
   const ok = [...ui.selResults].map(lessonById).filter(l => !resultOf(round, l.id).confirmed);
-  confirmDialog({ title: `將 ${ok.length} 份教案的${round}結果設為「${v}」？`, body: `<p class="small muted" style="margin-top:0">${ok.map(l => esc(l.title)).join('、')}</p><p class="small">設定後仍可修改；按「確認並鎖定結果」後才會鎖定。</p>`, confirmLabel: '套用', onConfirm: () => { ok.forEach(l => setResultValue(round, l.id, v)); ui.selResults.clear(); renderMain(); toast(`已設定 ${ok.length} 份為「${v}」`); } });
+  confirmDialog({ title: `將 ${ok.length} 份教案的${round}結果設為「${v}」？`, body: `<p class="small muted" style="margin-top:0">${ok.map(l => esc(l.title)).join('、')}</p><p class="small">設定後仍可修改；按「確認並鎖定結果」後才會鎖定。</p>`, confirmLabel: '套用', onConfirm: () => { if (!isManager()) return; ok.forEach(l => setResultValue(round, l.id, v)); ui.selResults.clear(); renderMain(); toast(`已設定 ${ok.length} 份為「${v}」`); } });
 }
 /* ids 有值＝鎖定所選；任一份不合法就整批不鎖定（M3-T2） */
 function lockResults(round, ids) {
+  if (!isManager()) return;
   const pool = ids ? ids.map(lessonById).filter(l => !resultOf(round, l.id).confirmed) : roundLessons(round).filter(l => resultOf(round, l.id).value && !resultOf(round, l.id).confirmed);
   const bad = pool.map(l => ({ l, why: !resultOf(round, l.id).value ? '尚未設定結果' : resultOf(round, l.id).stale ? '需重新確認' : '' })).filter(x => x.why);
-  if (ids && bad.length) { confirmDialog({ title: `${bad.length} 份還不能鎖定`, body: `<ul style="margin-top:0">${bad.map(x => `<li><b>${esc(x.l.title)}</b>：${x.why}</li>`).join('')}</ul><p class="small muted">這次沒有鎖定任何教案。</p>`, confirmLabel: '回去處理', cancelLabel: null }); return; }
+  if (ids && bad.length) { confirmDialog({ title: `${bad.length} 份結果需要重新確認`, body: `<ul style="margin-top:0">${bad.map(x => `<li><b>${esc(x.l.title)}</b>：${x.why}</li>`).join('')}</ul>`, confirmLabel: '回去處理', cancelLabel: null }); return; }
   if (bad.length) { confirmDialog({ title: `${bad.length} 份結果需要重新確認`, body: `<p style="margin-top:0">驗收者在你設定結果後修改了驗收：</p><ul>${bad.map(x => `<li><b>${esc(x.l.title)}</b></li>`).join('')}</ul><p class="small muted">請看過新的驗收內容後，在「最終結果」重新選一次，再鎖定。</p>`, confirmLabel: '回去確認', cancelLabel: null }); return; }
   if (!pool.length) return;
   const pass = pool.filter(l => resultOf(round, l.id).value === '通過').length;
-  confirmDialog({ title: `確認並鎖定 ${pool.length} 份${round}結果？`, body: `<div class="banner alert" style="margin-top:0"><b>${isInit(round) ? '鎖定後要「解鎖更正」才能修改' : '鎖定後就不能再修改'}</b><p>通過 ${pass} 份、補驗 ${pool.length - pass} 份。驗收者也不能再修改這些教案的驗收。</p></div><p class="small muted">鎖定不等於公開：撰寫者與家長要等你發布結果公告後才看得到。</p>`, confirmLabel: ids ? '鎖定所選' : '確認並鎖定結果', onConfirm: () => { pool.forEach(l => applyLock(round, l.id)); if (ids) ui.selResults.clear(); renderMain(); toast(`已鎖定 ${pool.length} 份${round}結果`); } });
+  confirmDialog({ title: `確認並鎖定 ${pool.length} 份${round}結果？`, body: `<div class="banner alert" style="margin-top:0">${isInit(round) ? '' : '<b>鎖定後就不能再修改</b>'}<p>通過 ${pass} 份、補驗 ${pool.length - pass} 份。驗收者也不能再修改這些教案的驗收。</p></div><p class="small muted">鎖定不等於公開：撰寫者與家長要等你發布結果公告後才看得到。</p>`, confirmLabel: ids ? '鎖定所選' : '確認並鎖定結果', onConfirm: () => { if (!isManager()) return; pool.forEach(l => applyLock(round, l.id)); if (ids) ui.selResults.clear(); renderMain(); toast(`已鎖定 ${pool.length} 份${round}結果`); } });
 }
 function applyLock(round, id) {
+  if (!isManager()) return;
   const r = state.results[round][id]; r.confirmed = true; r.reviewLocked = true; r.stale = false;
   if (r.unlocked) { state.resultLog[round].push({ id, type: 'relock', at: stamp(), by: me().name, from: r.unlocked.from, to: r.value }); r.pendingCorrection = !!state.resultsPublished[round] && !!r.publicValue && r.publicValue !== r.value; delete r.unlocked; }
 }
 /* M3-T4：解鎖需理由，留下原值、新值與理由；只解鎖組長的最終結果，不開放驗收者修改 */
 function openUnlock(round, id) {
-  const l = lessonById(id), r = resultOf(round, id), shown = state.resultsPublished[round] && r.publicValue;
+  if (!isManager()) return;
+  const l = lessonById(id), r = resultOf(round, id);
+  if (!l || !r.confirmed || !canCorrect(round, l)) return;
+  const shown = state.resultsPublished[round] && r.publicValue;
   window._unlockReason = '';
   confirmDialog({
     sub: `${state.term}・${round}`, title: `解鎖『${esc(l.title)}』的${round}結果？`,
     body: `<p style="margin-top:0">解鎖後可以修改最終結果，改完要重新鎖定。</p>${shown ? '<div class="banner info"><p style="margin:0">這份結果已公告；發布更正公告前，撰寫者與家長仍看到原結果。</p></div>' : ''}<dl class="kv" style="margin-bottom:14px"><dt>目前結果</dt><dd>${r.value}</dd></dl><label><span class="flabel">更正理由（必填，會留在更正紀錄）</span><textarea class="ctl full" id="unlockReason" rows="3" oninput="window._unlockReason=this.value;$('confirmGo').disabled=!this.value.trim()"></textarea></label>`,
     confirmLabel: '解鎖',
-    onConfirm: () => {
+    onConfirm: () => { if (!isManager()) return;
       const reason = (window._unlockReason || '').trim(); if (!reason) return;
       const res = state.results[round][id]; res.confirmed = false; res.unlocked = { from: res.value, reason, at: stamp(), by: me().name };
       state.resultLog[round].push({ id, type: 'unlock', at: stamp(), by: me().name, from: res.value, reason });
@@ -1778,6 +1786,7 @@ function openUnlock(round, id) {
   $('confirmGo').disabled = true;
 }
 function openResultLog(round, id) {
+  if (!isManager()) return;
   const l = lessonById(id), log = state.resultLog[round].filter(e => e.id === id);
   const act = { unlock: '解鎖', relock: '重新鎖定', notify: '發布更正公告' }, val = e => e.type === 'unlock' ? `原為 ${e.from}` : e.from === e.to ? `維持 ${e.to}` : `${e.from} → ${e.to}`;
   openDrawer(`<div class="dh"><div><small>${state.term}・${round}</small><b>「${esc(l.title)}」更正紀錄</b></div><button class="x" onclick="closeDrawer()" aria-label="關閉">×</button></div><div class="db"><div class="tbl flat"><table><thead><tr><th>時間</th><th>操作人</th><th>動作</th><th>結果</th><th>更正理由</th></tr></thead><tbody>${log.map(e => `<tr><td>${e.at}</td><td>${esc(e.by)}</td><td>${act[e.type]}</td><td>${val(e)}</td><td>${e.reason ? esc(e.reason) : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table></div></div>`);
@@ -1789,6 +1798,7 @@ function correctionRecipients(ls) {
 }
 /* 更正公告：只寄給被更正教案的撰寫者與該家家長；更正理由不寫進公告 */
 function openCorrectionPublish(round) {
+  if (!isManager()) return;
   const ls = roundLessons(round).filter(l => resultOf(round, l.id).confirmed && resultOf(round, l.id).pendingCorrection);
   if (!ls.length) return;
   const items = ls.map(l => ({ id: l.id, from: resultOf(round, l.id).publicValue, to: resultOf(round, l.id).value }));
@@ -1797,7 +1807,7 @@ function openCorrectionPublish(round) {
     sub: `${state.term}・${round}`, title: `發布更正公告給 ${rc.length} 位？`, size: '',
     body: `<div class="flabel" style="margin-top:0">公告內容</div><div class="card" style="margin:0 0 14px;padding:12px 14px"><b>${esc(title)}</b><div class="small" style="white-space:pre-line;margin-top:6px">${esc(body)}</div></div><dl class="kv"><dt>對象</dt><dd>${rc.map(esc).join('、')}</dd><dt>通知方式</dt><dd>站內公告與 Email</dd></dl>`,
     confirmLabel: '發布更正公告',
-    onConfirm: () => {
+    onConfirm: () => { if (!isManager()) return;
       const annId = state.nextAnnouncementId;
       pushAnnouncement({ title, body, audience: { roles: [], families: [], members: rc }, action: { type: 'result', round }, delivery: makeDelivery(rc) });
       items.forEach(i => { const r = state.results[round][i.id]; r.publicValue = r.value; r.pendingCorrection = false; state.resultLog[round].push({ id: i.id, type: 'notify', at: stamp(), by: me().name, from: i.from, to: i.to }); });
@@ -1810,17 +1820,18 @@ function openCorrectionPublish(round) {
 const remedialCandidates = () => roundLessons('初驗').filter(l => { const r = resultOf('初驗', l.id); return r.confirmed && !r.pendingCorrection && r.publicValue === '補驗' && !inR2(l); });
 function remedialBox(busy) {
   const c = remedialCandidates(), R = state.remedial;
-  if (!R) return c.length ? `<div class="banner info"><b>${c.length} 份教案的結果為補驗</b>${busy ? '<p>請先完成更正與更正公告。</p>' : ''}<button class="btn primary sm" style="margin-top:8px" ${busy ? 'disabled' : ''} onclick="openRemedial()">開啟初驗補驗（${c.length} 份）</button></div>` : '';
+  if (!R) return c.length ? `<div class="banner info"><b>${c.length} 份教案的結果為補驗</b><button class="btn primary sm" style="margin-top:8px" ${busy ? 'disabled' : ''} onclick="openRemedial()">開啟初驗補驗（${c.length} 份）</button></div>` : '';
   const add = c.length && !state.resultsPublished[R2] ? `<button class="btn sm" style="margin-top:8px" ${busy ? 'disabled' : ''} onclick="openRemedial(true)">加入初驗補驗（${c.length} 份）</button> ` : '';
   return `<div class="banner info"><b>已開啟初驗補驗・${R.ids.length} 份</b><p>開啟於 ${R.at}（${esc(R.by)}）。</p>${add}<button class="btn sm" style="margin-top:8px" onclick="ui.adminTab='${R2}';ui.roundStep['${R2}']=null;renderMain()">前往初驗補驗</button></div>`;
 }
 function openRemedial(adding) {
+  if (!isManager()) return;
   const ls = remedialCandidates(); if (!ls.length) return;
   confirmDialog({
     sub: `${state.term}・初驗`, title: adding ? `把 ${ls.length} 份教案加入初驗補驗？` : `為 ${ls.length} 份教案開啟初驗補驗？`,
     body: `<p style="margin-top:0">這些教案會進入新的一輪初驗，重新送件、分配與驗收；第 1 輪的結果與公告不會變動。</p><ul>${ls.map(l => `<li><b>${esc(l.title)}</b>・${l.family}家・${esc(l.author)}</li>`).join('')}</ul>`,
     confirmLabel: adding ? '加入初驗補驗' : '開啟初驗補驗',
-    onConfirm: () => {
+    onConfirm: () => { if (!isManager()) return;
       if (adding) state.remedial.ids.push(...ls.map(l => l.id));
       else state.remedial = { at: stamp(), by: me().name, ids: ls.map(l => l.id), source: '初驗' };
       ui.adminTab = R2; ui.roundStep[R2] = null; renderMain(); toast(`${adding ? '已加入' : '已開啟'}初驗補驗：${ls.length} 份`);
@@ -2066,7 +2077,7 @@ const ANN_TEMPLATES = {
 function annText(key, round) {
   return {
     schedule: [`${state.term}${round}開始：驗收任務已開放`, `${round}驗收分配已完成，驗收者請到「我的驗收任務」查看被分配的教案。`],
-    result: [`${state.term}${round}結果公告`, round === R2 ? '初驗補驗結果已確認。撰寫者請到「我的驗收任務」查看結果與回饋；通過的教案請到「家內教案 → 總驗」上傳總驗修改版，由家長補送總驗。' : round === '初驗' ? `初驗結果已確認。撰寫者請到「我的驗收任務」查看回饋並標記處理狀態，再到「家內教案 → 總驗」上傳總驗修改版（教案紙、投影片必填；學習單選填）；家長確認後整批送出總驗。` : `總驗結果已確認，通過的教案已收錄到教案檢索。撰寫者可在「我的驗收任務」查看結果；家長可在「家內教案」查看本家結果。`],
+    result: [`${state.term}${round}結果公告`, round === R2 ? '' : round === '初驗' ? `初驗結果已確認。撰寫者請到「我的驗收任務」查看回饋並標記處理狀態，再到「家內教案 → 總驗」上傳總驗修改版（教案紙、投影片必填；學習單選填）；家長確認後整批送出總驗。` : `總驗結果已確認，通過的教案已收錄到教案檢索。撰寫者可在「我的驗收任務」查看結果；家長可在「家內教案」查看本家結果。`],
     remedial: [`${state.term}補驗通知`, '以下教案需要補驗，請相關撰寫者依回饋修改後，與家長確認重新送件的時間。'],
     general: ['', '']
   }[key];
@@ -2407,15 +2418,15 @@ function f01TryOldSave() {
   if (!f01Check({ term: f01OldTerm })) $('f01StaleError').textContent = '目前已切換期別。未儲存內容沒有寫入；已保存草稿仍留在舊期。';
 }
 function f07SetStage(stage) {
+  if (!Object.prototype.hasOwnProperty.call(STAGES, stage)) throw new Error('Unknown F07 fixture');
   const keep = { persona: ui.persona, route: ui.route };
   f01Building = true; try { f01Base.setStage(stage); } finally { f01Building = false; }
-  state.schedule = { initialSubmit: '2027-01-08T23:59', initialReview: '2027-01-10T23:59', finalSubmit: '2027-01-15T23:59', finalReview: '2027-01-20T23:59' };
+  state.schedule = { initialSubmit: '2027-01-08T23:59', initialReview: '2027-01-10T23:59', finalSubmit: '2027-01-18T23:59', finalReview: '2027-01-20T23:59' };
   state.cycleHistory = {}; f01OldTerm = null; f01Opening = null;
   ui.persona = keep.persona; ui.route = navAvailable(keep.route) ? keep.route : defaultRoute(); render();
 }
 renderProtobar = function () {
-  f01Base.renderProtobar();
-  $('stageSel').onchange = e => { f07SetStage(e.target.value); toast(`示範進度：${STAGES[ui.stage]}（資料已重設到這個階段）`); };
+  f01Base.renderProtobar(); $('stageSel').closest('label').style.display = 'none';
 };
 renderMain = function () {
   if (!navAvailable(ui.route)) ui.route = defaultRoute();
@@ -2426,6 +2437,9 @@ renderMain = function () {
 
 };
 f01DemoReset();
+const f07Fixture = new URLSearchParams(location.search).get('scenario') || 'result';
+f07SetStage(f07Fixture);
+ui.persona = 'leader'; go('admin-review', { adminTab: '初驗' }); ui.roundStep['初驗'] = 'results'; render();
 
 </script>
 </body>

@@ -7,6 +7,7 @@ path = os.path.join(HERE, '..', 'prototype.html')
 shots = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'screenshots')
 os.makedirs(shots, exist_ok=True)
 checks = []
+print("原型行為檢查；含 Open 提案 P2/P4/P6 的候選觀察，不代表產品驗收通過。")
 
 
 def ok(name, cond, detail=''):
@@ -20,13 +21,14 @@ with sync_playwright() as p:
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('file://' + os.path.abspath(path))
+    pg.evaluate("f01Now = () => new Date('2027-01-12T12:00').getTime()")
     ev = pg.evaluate
 
     def persona(k):
         pg.select_option('#personaSel', k); pg.wait_for_timeout(150)
 
     def stage(k):
-        pg.select_option('#stageSel', k); pg.wait_for_timeout(250)
+        pg.evaluate('(stage) => f07SetStage(stage)', k); pg.wait_for_timeout(250)
 
     def shot(name):
         pg.screenshot(path=f'{shots}/{name}.png', full_page=False)
@@ -49,7 +51,7 @@ with sync_playwright() as p:
     row('網路世界放大鏡').locator('input[type=checkbox]').check()
     pg.click('button:has-text("鎖定所選")'); pg.wait_for_timeout(150)
     txt = confirm_text()
-    ok('批次鎖定遇到需重新確認的教案會整批擋下', '還不能鎖定' in txt and '需重新確認' in txt and '這次沒有鎖定任何教案' in txt, txt[:200])
+    ok('批次鎖定遇到需重新確認的教案會整批擋下', '結果需要重新確認' in txt and '需重新確認' in txt, txt[:200])
     shot('01-batch-lock-blocked')
     pg.click('#confirmGo')
     ok('整批都沒有鎖定', ev("roundLessons('初驗').filter(l => resultOf('初驗', l.id).confirmed).length") == before)
@@ -57,7 +59,7 @@ with sync_playwright() as p:
     row('空氣的力量').locator('input[type=checkbox]').uncheck()
     row('電光的秘密').locator('input[type=checkbox]').check()
     pg.click('button:has-text("鎖定所選")'); pg.wait_for_timeout(150)
-    ok('鎖定所選的確認視窗提到解鎖更正', '解鎖更正' in confirm_text())
+    ok('初驗鎖定確認不誤稱管理者永遠不能修改', '鎖定後就不能再修改' not in confirm_text() and '驗收者也不能再修改' in confirm_text())
     pg.click('#confirmGo'); pg.wait_for_timeout(150)
     ok('只鎖定所選的 2 份', ev("[1,3].every(id => resultOf('初驗', id).confirmed) && !resultOf('初驗', 2).confirmed"))
     shot('02-lock-selected-done')
@@ -181,7 +183,7 @@ with sync_playwright() as p:
     else:
         ok('補驗輪有可切換的示範驗收者', False, str(names))
     persona('leader'); ev("go('admin-review', { adminTab: '初驗補驗' }); ui.roundStep['初驗補驗'] = 'progress'; render();")
-    pg.click('button:has-text("模擬其餘驗收完成")'); pg.wait_for_timeout(150)
+    ev("simulateOthers('初驗補驗')"); pg.wait_for_timeout(150)
     if pg.locator('#confirmGo').is_visible(): pg.click('#confirmGo'); pg.wait_for_timeout(150)
     ev("ui.roundStep['初驗補驗'] = 'results'; render();")
     row('電光的秘密').locator('select').select_option('通過'); pg.wait_for_timeout(100)
@@ -189,7 +191,8 @@ with sync_playwright() as p:
     pg.click('button:has-text("確認並鎖定結果")'); pg.wait_for_timeout(150); pg.click('#confirmGo'); pg.wait_for_timeout(150)
     pg.click('button:has-text("發布初驗補驗結果公告")'); pg.wait_for_timeout(200)
     mb = ev("ann.body")
-    ok('補驗結果公告使用補驗輪文案', '通過的教案請到「家內教案 → 總驗」上傳總驗修改版，由家長補送總驗。' in mb, mb[:400])
+    ok('補驗結果公告不自動帶入未核准說明文案', mb == '', mb[:400])
+    pg.fill('#annBody', '本機測試用公告，不是真實通知。')
     ok('補驗結果公告預設只寄給有補驗教案的家別', sorted(ev("ann.families")) == ['利稻', '電光'], str(ev("ann.families")))
     pg.click('#modalBox button:has-text("發布公告")'); pg.wait_for_timeout(200)
     ok('補驗輪結果已公告', ev("state.resultsPublished['初驗補驗']"))
@@ -231,3 +234,6 @@ with sync_playwright() as p:
     b.close()
 
 print(f"\n{sum(c[1] for c in checks)} / {len(checks)} passed")
+
+if not checks or not all(c[1] for c in checks):
+    raise SystemExit(1)

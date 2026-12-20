@@ -10,7 +10,7 @@
 | [F04](F04-submission-tracking.md) | 教案與繳交進度 | Baseline/Open |
 | [F05](F05-review-assignment.md) | 驗收分配 | Baseline/Open |
 | [F06](F06-review-workspace.md) | 執行驗收 | Open |
-| [F07](F07-revision-and-rereview.md) | 修正與重驗 | 初驗結果發布與初驗補驗（M3）Confirmed；working 待驗證與第 5 步接受；總驗更正／補驗仍 Open |
+| [F07](F07-revision-and-rereview.md) | 修正與重驗 | M3 明確決策依來源為 Confirmed；P1–P7 Open／產品驗收 Blocked，working 未接受；M4 仍 Open |
 | [F08](F08-notifications-and-attention.md) | 通知與待辦 | Open |
 | [F09](F09-history-and-reporting.md) | 歷史與報表 | Baseline/Open |
 
