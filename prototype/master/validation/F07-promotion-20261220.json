@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-20",
+  "scope": "F07 prototype master promotion; no Git main merge or deployment",
+  "working_content_commit": "9923cfa83dd163efa5c2ccaa8493d251f75668c5",
+  "working_sha256": "670ccd5f1cda9ea1fa5798f9fcc811c12fec310e9abf97e60f852105278b5ed9",
+  "master_sha256": "c7e62f06b2bedf1cc707c6466b59f111abb67aaf1ef97396f0412a5c4c913fee",
+  "checks": [
+    {
+      "name": "accepted working hash matches recorded 124-check artifact",
+      "result": "Pass"
+    },
+    {
+      "name": "only title differs between master and accepted working",
+      "result": "Pass"
+    },
+    {
+      "name": "pinned F01 baseline rebuild preserves accepted working bytes",
+      "result": "Pass"
+    },
+    {
+      "name": "registry current and baseline both point to promoted master",
+      "result": "Pass"
+    },
+    {
+      "name": "actual master page identifies itself as F07 master",
+      "result": "Pass"
+    },
+    {
+      "name": "default master renders result management without internal tools",
+      "result": "Pass"
+    },
+    {
+      "name": "actual master opens isolated remedial round",
+      "result": "Pass"
+    },
+    {
+      "name": "actual master role-round-route render matrix has no failures",
+      "result": "Pass"
+    },
+    {
+      "name": "single hub interaction checks pass for master entry",
+      "result": "Pass"
+    },
+    {
+      "name": "hub links to accepted master without pending-working label",
+      "result": "Pass"
+    },
+    {
+      "name": "no master or hub runtime errors",
+      "result": "Pass"
+    }
+  ],
+  "master_render_matrix": {
+    "renders": 728,
+    "failures": []
+  },
+  "hub": {
+    "checks": [
+      {
+        "name": "nine linked role handoff steps exist",
+        "result": "Pass"
+      },
+      {
+        "name": "ux sees owned steps and other handoffs remain visible",
+        "result": "Pass"
+      },
+      {
+        "name": "lead sees owned steps and other handoffs remain visible",
+        "result": "Pass"
+      },
+      {
+        "name": "dev sees owned steps and other handoffs remain visible",
+        "result": "Pass"
+      },
+      {
+        "name": "all role view resets highlighting",
+        "result": "Pass"
+      },
+      {
+        "name": "flow selection opens matching instructions",
+        "result": "Pass"
+      },
+      {
+        "name": "real F01 example is initially collapsed",
+        "result": "Pass"
+      },
+      {
+        "name": "example can expand",
+        "result": "Pass"
+      },
+      {
+        "name": "example can collapse",
+        "result": "Pass"
+      },
+      {
+        "name": "all nine role prompts are available",
+        "result": "Pass"
+      },
+      {
+        "name": "copy prompt works without touching real clipboard",
+        "result": "Pass"
+      },
+      {
+        "name": "clipboard denial selects complete prompt for manual copy",
+        "result": "Pass"
+      },
+      {
+        "name": "wiki starts unloaded in same hub",
+        "result": "Pass"
+      },
+      {
+        "name": "step keyword opens embedded wiki at correct anchor",
+        "result": "Pass"
+      },
+      {
+        "name": "current prototype is a direct actionable link",
+        "result": "Pass"
+      },
+      {
+        "name": "implementation rework and rule return paths are explicit",
+        "result": "Pass"
+      },
+      {
+        "name": "no hub runtime errors",
+        "result": "Pass"
+      }
+    ],
+    "errors": []
+  },
+  "runtime_errors": [],
+  "builder_sha256": "76f43b1180a308ead0b234c9a5ed819f9ba0a13c6fb1c90500bbddb999d2838a",
+  "check_script_sha256": "4a3b2eeaa9027e7856ad54317da553d89b4b4a9038ebed501df6cb4b40434f99",
+  "prior_working_evidence": "prototype/working/F07-initial-result-remedial-v1/validation/decision-review-summary.json",
+  "limitations": [
+    "Only browser title changed from the accepted working; 124 prior business checks remain working evidence, not claimed rerun on master",
+    "DQ-005/F02-B, M4 and announcement removal remain Open in the recorded scope",
+    "No backend, real mail/files, concurrency, dev, production, full accessibility or mobile usability acceptance"
+  ]
+}

@@ -1,10 +1,10 @@
 # F07 初驗結果與多輪補驗 working v1
 
-狀態：**Working／待設計接受**。依本輪直接回答同步規則與互動；未升 master、未合併、未部署。畫面不放內部討論或教學。
+狀態：**已接受並升 prototype master 的來源 working**（2026-12-20，使用者明確指示）。[接受範圍](../../master/ACCEPTANCE.md) 僅限本輪；未合併、未部署。保留此 HTML 來源快照，不在這份已接受版本直接探索新設計。
 
 ## 版本與來源
 
-- 基準 main `b998070`；已接受 master SHA-256 `75bfa1a311aa40d67e212f967c9c788fd5455597639a50b0ef8993b122d5f244`，內容未變。
+- 基準 main `b998070`；升版前 F01 master SHA-256 `75bfa1a311aa40d67e212f967c9c788fd5455597639a50b0ef8993b122d5f244`，內容未變。
 - 原始朋友 20 檔：`eea315c`；首次整合覆核：`ef6e408`。歷史來源／當時提案與驗證可由這兩個 commit 追溯。
 - 本輪 HTML SHA-256：`670ccd5f1cda9ea1fa5798f9fcc811c12fec310e9abf97e60f852105278b5ed9`。
 - 原來源：[M3 摘要](../../../docs/sources/F07-m3-review-20261220.md)；本輪權威：[19 題＋公告保留回答](../../../docs/sources/F07-decisions-20261220.md)（DEC-F07-02）。規則索引：[F07-R1–R26](../../../docs/features/F07-revision-and-rereview.md)。
@@ -24,7 +24,7 @@
 
 ## 怎麼試
 
-由根目錄 [團隊工作台](../../../index.html) 開目前推薦 working；已接受 master 另保留為比較基準。本輪工作副本與正式站不同。
+由根目錄 [團隊工作台](../../../index.html) 開目前已接受 master；本 working 只保留為來源快照與重建對照。本輪工作副本與正式站不同。
 
 1. 開 [初驗已公告](prototype.html?scenario=result)，角色預覽選教案組長。在初驗「結果與公告」開啟補驗；有更正中的單份教案時，其他穩定候選仍能開輪。
 2. 切電光家長／家長＋驗收者的利稻身分，各在家內教案的補驗分頁送件。
@@ -39,7 +39,7 @@ fixture 日期是 2027 年 1 月，本機測試明確覆寫時鐘；產品仍依
 
 ## 文案與設計範圍
 
-四組具體核准文案沿用；第 19 題接受現有最小動作／狀態標籤。新增輪次只以輪次名稱區分，不放規格／Open／設計原理解說。補驗結果公告本文由操作者填，不自動塞說明長文。未授權的新文案不添加；畫面整體仍待設計接受。
+四組具體核准文案沿用；第 19 題接受現有最小動作／狀態標籤。新增輪次只以輪次名稱區分，不放規格／Open／設計原理解說。補驗結果公告本文由操作者填，不自動塞說明長文。未授權的新文案不添加；本輪明列畫面已接受；其他頁面與未列範圍仍 Baseline/Open。
 
 ## 未決與實作限制
 
@@ -51,6 +51,6 @@ fixture 日期是 2027 年 1 月，本機測試明確覆寫時鐘；產品仍依
 
 ## 重建與驗證
 
-`python3 -I prototype/working/F07-initial-result-remedial-v1/build.py` 從 master，加上 results_block.js 與 decisions.py／decisions.js 產生。替換錨點數量不符會失敗，master 不寫入；新幫手與各輪狀態皆在 working 範圍。
+`python3 -I prototype/working/F07-initial-result-remedial-v1/build.py` 從固定 F01 working（hash 檢查並還原舊 master title），加上 results_block.js 與 decisions.py／decisions.js 產生；不對已升版的新 master 重複套 patch。替換錨點數量不符會失敗，master 不寫入；新幫手與各輪狀態皆在 working 範圍。
 
 本輪實際結果唯一入口：[validation](validation/README.md)。歷史結果保留原版本，不冒充本輪；工程接手用 [交付包](../../../docs/examples/change-package-F07.md)、[案例](../../../docs/validation/test-cases.md#dec-f07-02-跨功能回歸)。

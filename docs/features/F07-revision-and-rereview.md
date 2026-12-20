@@ -105,9 +105,9 @@
 
 ## 原型與驗證
 
-- 原型：[F07-initial-result-remedial-v1](../../prototype/working/F07-initial-result-remedial-v1/CHANGE.md)（working，未接受）。
+- 原型：[目前 prototype master](../../prototype/master/prototype.html)，[接受範圍與證據](../../prototype/master/ACCEPTANCE.md)；[F07 working 來源](../../prototype/working/F07-initial-result-remedial-v1/CHANGE.md) 保留，不再是待接受提案。
 - 案例：[test cases · F07](../validation/test-cases.md#f07-初驗結果發布與初驗補驗)。
 
 ## 本次整合覆核
 
-原始來源與歷史測試結果保留。示範進度及模擬按鈕不在產品畫面顯示，假資料由測試或獨立 URL 情境選取；不更動已接受 master。來源明列核准的四組說明保留，概括核准不能推定所有後加說明均已獲准；移除重複解說，未核准文案／候選規則記於 [CHANGE](../../prototype/working/F07-initial-result-remedial-v1/CHANGE.md)。本輪交付範圍與驗證見 [F07 整合交付包](../examples/change-package-F07.md)。
+原始來源與歷史測試結果保留。示範進度及模擬按鈕不在產品畫面顯示，假資料由測試或獨立 URL 情境選取；本輪使用者明確接受並授權後升為 master，未列範圍仍 Baseline/Open。來源明列核准的四組說明保留，概括核准不能推定所有後加說明均已獲准；移除重複解說，未核准文案／候選規則記於 [CHANGE](../../prototype/working/F07-initial-result-remedial-v1/CHANGE.md)。本輪交付範圍與驗證見 [F07 整合交付包](../examples/change-package-F07.md)。

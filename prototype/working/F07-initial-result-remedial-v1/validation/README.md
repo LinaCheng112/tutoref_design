@@ -1,5 +1,8 @@
 # F07 working 驗證
 
+> 後續狀態：2026-12-20 使用者明確接受本輪並授權升 master，見 [接受紀錄](../../../master/ACCEPTANCE.md)。下方數字與 JSON 是升版前 working 的實測證據，原 hash／當時狀態不回寫；本次 master 路徑驗證另外保存。
+
+
 本輪依 DEC-F07-02，只開本機 working HTML，用固定假資料及測試時鐘，不連 dev／正式站、不寄真實 Email。產品仍使用裝置時間。
 
 ## 本輪結果（2026-12-20）
@@ -35,4 +38,4 @@ python3 prototype/working/F07-initial-result-remedial-v1/validation/smoke_checks
 
 單頁記憶體只存假檔案中繼資料；後端交易、並行／冪等、實際檔案不可變版本、永久保存、跨使用者權限及真實 Email 皆未驗。dev／正式站未測。
 
-工作副本待設計接受，未升 master、未合併、未部署。DQ-005 Open／F02-B Blocked；M4 公告後處置、總驗更正／補驗與歸檔撤回仍 Open／相關產品驗收 Blocked；公告移除 DQ-016 Open，本輪保留。規則已確認不等於畫面與工程都已接受。
+此報告執行當時工作副本待接受，未升 master；後續已接受範圍見頁首 promotion 連結，PR／部署仍未執行。DQ-005 Open／F02-B Blocked；M4 公告後處置、總驗更正／補驗與歸檔撤回仍 Open／相關產品驗收 Blocked；公告移除 DQ-016 Open，本輪保留。規則已確認不等於畫面與工程都已接受。

@@ -1,12 +1,12 @@
-# F07 交付包：本輪決策後的 working
+# F07 交付包：已接受的 prototype master
 
-目前：**規則已按本輪直接回答更新；working 待設計接受，未升 master、未合併、未部署**。此包用於 UIUX 走查與工程評估，不代表已送給開發或已排入實作。
+目前：**本輪明列設計已由使用者接受並升 prototype master；PR 未合併、未部署**。可供工程接手已確認範圍，不代表已送給開發或已排入實作。接受與未決隔離見 [ACCEPTANCE.md](../../prototype/master/ACCEPTANCE.md)。
 
 ## 交付與接手
 
 - 規則：[F07](../features/F07-revision-and-rereview.md) R1–R26；相依：[F01](../features/F01-cycle-management.md)、[F02](../features/F02-member-management.md)、[F03](../features/F03-acceptance-criteria.md)、[F04](../features/F04-submission-tracking.md)、[F05](../features/F05-review-assignment.md)、[F06](../features/F06-review-workspace.md)、[F08](../features/F08-notifications-and-attention.md)、[F09](../features/F09-history-and-reporting.md)。只按規則列的 Confirmed 範圍實作。
 - 來源：[19 題＋公告保留回答](../sources/F07-decisions-20261220.md)；朋友原始摘要仍保留。P2 全輪阻擋、P4 家別群發、P5 不沿用來源驗收者已被本輪直接決策取代。
-- 畫面：[working HTML](../../prototype/working/F07-initial-result-remedial-v1/prototype.html)；版本、hash、重建及人類步驟：[CHANGE](../../prototype/working/F07-initial-result-remedial-v1/CHANGE.md)。根目錄工作台推薦此 working，master 另保留作已接受基準。
+- 畫面：[prototype master](../../prototype/master/prototype.html)；版本、來源 hash 與接受範圍：[接受紀錄](../../prototype/master/ACCEPTANCE.md)。根目錄工作台推薦 master；[working CHANGE](../../prototype/working/F07-initial-result-remedial-v1/CHANGE.md) 保留來源與人類操作步驟。
 - 驗證預期：[TC-F07-02–16／TC-F05-03／TC-F06-02／TC-F08-02](../validation/test-cases.md#f07-初驗結果發布與初驗補驗)；受控資料：[fixtures](../../fixtures/README.md)；**本輪執行結果／hash／限制以 [validation](../../prototype/working/F07-initial-result-remedial-v1/validation/README.md) 為準**，此包不重貼測試數字。
 
 ## 這輪包含
@@ -21,4 +21,4 @@
 - 開發需驗正式檔案不可變版本、資料表與來源輪參照、交易／並行／冪等、通知去重、權限與永久保存。單頁記憶體 guard 和假寄送不是後端保證；dev／正式站未測。
 - 窄畫面側欄、鍵盤／輔助科技、真人任務尚未完整驗收；目前結果不等於整體易用性接受。
 
-下一步：組員依案例走查 working、回報 UX；組長第 5 步接受具體設計範圍後才能按升版規則升 master。工程可先評估上述 Confirmed 範圍與技術缺口；規則問題回第 2 步、畫面問題回第 3 步。此 PR 仍不合併。
+下一步：第 5 步接受已完成，工程依 master、spec 與案例接手第 6 步；依 dev 結果回報程式／UX／規則問題，組長在第 8 步確認實作 UX。交接不等於工程已收到或已部署；規則問題回第 2 步、畫面問題回第 3 步。此 PR 仍不合併。

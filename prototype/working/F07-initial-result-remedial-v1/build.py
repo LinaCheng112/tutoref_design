@@ -1,13 +1,20 @@
-"""Rebuild the F07 working prototype from prototype master.
+"""Rebuild the accepted F07 working from the pinned F01 baseline.
 
-Usage (from the repo root): python3 -I prototype/working/F07-initial-result-remedial-v1/build.py
-Reads prototype/master/prototype.html, applies the F07 changes, writes prototype.html next to this file.
-Every replacement asserts the exact number of matches, so a changed master fails loudly instead of silently.
+Usage: python3 -I prototype/working/F07-initial-result-remedial-v1/build.py
+The accepted master may advance. Never apply the same patch on top of a newer master.
 """
 from pathlib import Path
+import hashlib
 
 HERE = Path(__file__).resolve().parent
-src = (HERE.parents[1] / 'master' / 'prototype.html').read_text(encoding='utf-8')
+BASE = HERE.parent / 'F01-cycle-management-v1' / 'prototype.html'
+base_bytes = BASE.read_bytes()
+if hashlib.sha256(base_bytes).hexdigest() != '433d8b558da7c5fda91ec8a1cd6cbfca289b937fd4e67307c41c6616b18b999f':
+    raise SystemExit('Pinned F01 baseline changed; restore or explicitly migrate the build baseline')
+src = base_bytes.decode('utf-8')
+src = src.replace('<title>Tutoref F01｜開期流程工作副本</title>', '<title>Tutoref Prototype Master｜2026-12-20</title>', 1)
+if hashlib.sha256(src.encode('utf-8')).hexdigest() != '75bfa1a311aa40d67e212f967c9c788fd5455597639a50b0ef8993b122d5f244':
+    raise SystemExit('Pinned baseline is not the accepted pre-F07 master')
 path = HERE / 'prototype.html'
 
 
