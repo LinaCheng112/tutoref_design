@@ -1,6 +1,6 @@
 # UI/UX critique guide
 
-每次 critique 只針對 change package，先走 scenario，再看單張畫面。輸出問題、證據、影響與建議，不用「感覺怪」作結論。
+每次 critique 針對本輪範圍，已有 change package 就沿用；沒有則從 spec／CHANGE 與畫面開始。完整任務走查先走 scenario，再看單張畫面；局部視覺審查可先看相關畫面。輸出問題、證據、影響與建議，不用「感覺怪」作結論。
 
 ## 1. 任務與脈絡
 
@@ -22,7 +22,7 @@
 
 ## 4. 完整狀態
 
-至少看：default、loading、empty、error、no permission、disabled、success、long content、many items、multi-house、no role。只做 happy path 不算完成。
+依本輪變更挑選相關狀態：default、loading、empty、error、no permission、disabled、success、long content、many items、multi-house、no role。這是候選清單，不要求每次全部執行。涉及寫入／權限／不可逆行為，要驗證相關失敗與邊界；單純間距調整不重跑所有業務流程。未涵蓋的必要情境明列限制，不能聲稱全站驗收完成。
 
 ## 5. 可近用與內容
 

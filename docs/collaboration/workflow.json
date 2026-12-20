@@ -23,11 +23,11 @@
       "title": "整理這輪需求",
       "skill": "Feature Refinement Mentor",
       "input": "功能名稱或 Fxx spec；目前原型",
-      "action": "用一句需求開始。AI 先讀現況與原則、主動分析 UX，再一次提出真正未決的問題。",
-      "output": "本輪範圍草案＋建議／問題清單",
+      "action": "用一句需求開始。AI 主動讀主功能及相關 feature、追查依賴與影響，再依現況與設計原則分析 UX，一次提出真正未決的問題。",
+      "output": "本輪範圍草案＋跨功能影響＋建議／問題清單",
       "receiver": "UIUX 組員進入第 2 步；開發可提早補可行性",
       "gate": "問題有背景、已知規則不重問，組員可一次回答並決定方向。",
-      "prompt": "請帶我優化＿＿＿＿。先看現況與 UX 問題，再一次列出需要我決定的問題。",
+      "prompt": "請帶我優化＿＿＿＿。先讀主功能及相關 feature，整理現況、跨功能影響與 UX 建議，再一次列出需要我決定的問題。",
       "wiki": "mental-models"
     },
     {
@@ -49,7 +49,7 @@
       "title": "製作可操作的設計",
       "skill": "Prototype & UI Designer",
       "input": "第 2 步同意的範圍；spec 與目前 working",
-      "action": "AI 重讀相關原則、沿用元件與配色。更新這輪 spec／working，必要說明先核准，教學留在工作台和聊天。",
+      "action": "AI 讀過相關原則（同一對話已讀且未變更可沿用）、沿用元件與配色。更新這輪 spec／working，必要說明先核准，教學留在工作台和聊天。",
       "output": "spec＋working＋CHANGE",
       "receiver": "一起走查的 UIUX 成員；開發／測試可加入",
       "gate": "入口、成功、取消與相關例外可走；Open 不偽裝定案，版本可識別。",

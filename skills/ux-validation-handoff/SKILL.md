@@ -9,9 +9,9 @@ description: Validate a Tutoref change through controlled role-and-state scenari
 
 ## 驗證
 
-讀本輪 scope、相關 spec／案例／假資料與 [審查指引](../../docs/ui/critique-guide.md)。先提出有證據的 UX 問題、建議與理由，不只要求使用者找錯。需要原則時讀 [精簡索引](../feature-refinement-mentor/references/uiux/index.md) 和相關 Markdown，不預載百科。
+讀本輪 scope、跨功能影響摘要、相關 spec／案例／假資料與 [審查指引](../../docs/ui/critique-guide.md)。先提出有證據的 UX 問題、建議與理由，不只要求使用者找錯。需要原則時讀 [精簡索引](../feature-refinement-mentor/references/uiux/index.md) 和相關 Markdown，不預載百科。
 
-選與改動相關的主要任務、權限、缺項／失敗及複雜資料情境；涉及寫入再看取消／重複／回復。每個 test case 記 **版本與環境、角色、前置資料、操作步驟、預期、實際結果／證據**。產品預期只取有來源的規則；Open 記 Blocked 或 Question，不由測試腳本反推定案。
+依影響摘要選跨功能銜接及與改動相關的主要任務、權限、缺項／失敗及複雜資料情境；涉及寫入再看取消／重複／回復。每個 test case 記 **版本與環境、角色、前置資料、操作步驟、預期、實際結果／證據**。產品預期只取有來源的規則；Open 記 Blocked 或 Question，不由測試腳本反推定案。
 
 區分三件事：可觀察的功能結果、專業設計判斷、真正使用者任務證據。13 個頁面能 render 不是 13 個任務完成，本機假資料 Pass 不代表 dev／正式站／後端交易通過。歷史結果不替代目前版本。根據來源核對新增文案與共用樣式，檢查相鄰畫面有無重複後果；團本等局部範圍不能污染其他模型。
 
@@ -31,3 +31,8 @@ description: Validate a Tutoref change through controlled role-and-state scenari
 完整角色流程第 4–5 步由組員／AI 走查並交包、組長接受；第 7 步也可協助測試成員整理 dev 結果。工程成員可按案例測試而不用此 skill。交付包要寫交給誰、接受範圍、測試版本和回報路徑：程式缺陷→開發第 6 步，UX→組員第 3 步，規則→組員第 2 步；修正後複測。UX 接受不替代工程部署權責，也不宣稱流程 6–9 已完成。 人類入口：[團隊工作台](../../index.html)。
 
 已接受後若 UX／規則改動，回原設計／決策步驟，同步 spec／案例、重新驗證並接受新範圍；不能直接把修正中的 working 覆蓋已接受 master。單純程式缺陷依原預期修復並複測，不要求重新走完整產品決策。交接紀錄只標目前待誰／下一動作，不另建一套任務管理系統。
+
+## 本輪停止點與檢核
+
+整理本階段產出時讀 [產出模板與 review checklist](references/output-guide.md)，輸出前依它自查；沿用既有紀錄，不載入其他 skills 的模板。共同讀取／驗證範圍依 [最小載入與停止點](../../docs/collaboration/ai-rules.md#先說這輪做到哪裡)。
+先選與改動有關的案例及風險，記下為何需要擴大；不把所有歷史腳本當每次必跑。只要求整理案例時不宣稱執行，也不自動跑環境。完成授權驗證／交付後停止，升版仍需獨立接受與授權。

@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TB
   subgraph ux["UIUX 組員"]
-    S1["1. 整理這輪需求<br/>交出：本輪範圍草案＋建議／問題清單"]
+    S1["1. 整理這輪需求<br/>交出：本輪範圍草案＋跨功能影響＋建議／問題清單"]
     S2["2. 確認方向與產品規則<br/>交出：確認規則／來源＋Open＋設計範圍"]
     S3["3. 製作可操作的設計<br/>交出：spec＋working＋CHANGE"]
     S4["4. 走查設計與整理交付包<br/>交出：交付包：規則／原型／案例／結果／限制"]
@@ -39,7 +39,7 @@ flowchart TB
 
 | 步驟／主責 | 使用什麼 | 收到什麼 | 交出什麼／交給誰 |
 |---|---|---|---|
-| 1. 整理這輪需求／UIUX 組員 | Feature Refinement Mentor | 功能名稱或 Fxx spec；目前原型 | 本輪範圍草案＋建議／問題清單 → UIUX 組員進入第 2 步；開發可提早補可行性 |
+| 1. 整理這輪需求／UIUX 組員 | Feature Refinement Mentor | 功能名稱或 Fxx spec；目前原型 | 本輪範圍草案＋跨功能影響＋建議／問題清單 → UIUX 組員進入第 2 步；開發可提早補可行性 |
 | 2. 確認方向與產品規則／UIUX 組員 | 沿用 Mentor；來源互斥才用 Spec Reconciler | 第 1 步問題與方案；開發／業務補充 | 確認規則／來源＋Open＋設計範圍 → 負責設計的 UIUX 組員（可同一人接著做） |
 | 3. 製作可操作的設計／UIUX 組員 | Prototype & UI Designer | 第 2 步同意的範圍；spec 與目前 working | spec＋working＋CHANGE → 一起走查的 UIUX 成員；開發／測試可加入 |
 | 4. 走查設計與整理交付包／UIUX 組員 | UX Validation & Handoff | 第 3 步 spec／working；本輪受控假資料 | 交付包：規則／原型／案例／結果／限制 → UIUX 組長接受設計；開發／測試先讀包提疑問 |
