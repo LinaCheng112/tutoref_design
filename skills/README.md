@@ -1,6 +1,6 @@
-# 四個 skills 在完整角色流程中的位置
+# 設計與驗收技能在完整角色流程中的位置
 
-人類只用 [團隊工作台](../index.html)，可看三種角色的完整交接。AI 的三階段對應步驟 1–2 的 Mentor、3 的 Designer、4–5 的 Validation & Handoff；開發／測試在 6–9 依工程流程執行，不需要從頭跑四個 skills。
+人類只用 [團隊工作台](../index.html)，可看三種角色的完整交接。AI 的三階段對應步驟 1–2 的 Mentor、3 的 Designer、4–5 的 Validation & Handoff；開發／測試在 6–9 依工程流程執行，可直接使用自主驗收技能。
 
 AI 工作順序：**Mentor → Designer → Validation & Handoff**。使用者不需每次指定 skill；AI 在換階段時簡短說明「現在做什麼、將交出什麼」。同一聊天沿用上一步內容和授權，不重填 prompt。
 
@@ -9,6 +9,7 @@ AI 工作順序：**Mentor → Designer → Validation & Handoff**。使用者�
 | 只有需求或想優化功能 | [Feature Refinement Mentor](feature-refinement-mentor/SKILL.md) | 功能名／spec 路徑 | 聊天中的範圍、跨功能影響、來源、Confirmed/Open、擬改流程 | 組員確認範圍並授權設計 |
 | 要看可操作畫面 | [Prototype & UI Designer](prototype-ui-designer/SKILL.md) | 沿用範圍與規則 | spec＋working HTML＋簡短 CHANGE | 有可驗證版本 |
 | 要整理案例、確認結果或交工程 | [UX Validation & Handoff](ux-validation-handoff/SKILL.md) | spec、working、CHANGE | 按請求產出案例／結果；需交工程才整理一份 change package | 本輪案例可照做；交付時工程知道範圍、證據及阻擋 |
+| 本機或 dev 自主驗收、複測、依讀者整理既有結果 | [Autonomous QA](autonomous-qa/SKILL.md) | 目標環境與版本，或指定的既有報告 | 同一份報告分列 UI/UX 觀察、開發缺陷與待補測項目，交回第 7–8 步 |
 | 任一階段來源互斥 | [Spec Reconciler](spec-reconciler/SKILL.md) | 互斥說法或路徑 | 一張衝突表；需追蹤才更新 DQ／spec | 回原階段，不另開固定關卡 |
 
 沒有交付包也能開始設計和驗證；由最後階段整理。不要每階段重寫一份 spec／交付包。真正權威：規則在 spec，畫面在 working，預期在 test case，本輪執行結果與工程入口在 change package。
