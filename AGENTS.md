@@ -4,6 +4,7 @@
 
 - 只給功能名、Fxx 或 spec 路徑 → `skills/feature-refinement-mentor/SKILL.md`。先查現況並主動分析 UX、提出建議／理由，再一次列未決問題。
 - 範圍清楚且授權設計 → `skills/prototype-ui-designer/SKILL.md`。
+- 本機／dev M2、M3 自主驗收、工程複測，或將既有驗收結果整理給 UI/UX 端、開發端 → `skills/autonomous-qa/SKILL.md`。預設同份報告分兩端，只要求整理時不重跑。先報告，確認後才修復。
 - 有畫面要驗證／工程交付 → `skills/ux-validation-handoff/SKILL.md`。
 - 只有來源衝突時 → `skills/spec-reconciler/SKILL.md`，之後回原階段。
 

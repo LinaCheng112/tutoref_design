@@ -1,0 +1,13 @@
+{
+  "name": "tutoref-dev-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "m3": "node m3.mjs",
+    "e2e": "bash local/start.sh",
+    "test": "node --test report.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
